@@ -27,6 +27,8 @@ was before the restructure.
 | `EXECUTION_PLAN.md` | `docs/EXECUTION_PLAN.md` | Dated plan (2026-07-13), superseded; git history keeps it | 3.2 |
 | `NEXT_WEEK_PLAN.md` | `docs/NEXT_WEEK_PLAN.md` | Dated plan (2026-07-16), superseded; git history keeps it | 3.2 |
 | `SESSION_LOG_2026-07-14.md` | `docs/SESSION_LOG_2026-07-14.md` | One-day session log | 3.2 |
+| `NSF_TRAINING.md` | `docs/NSF_TRAINING.md` (briefly `docs/guides/`) | Terse V0 DeltaAI runbook; merged into `docs/guides/DELTAAI_TRAINING.md` | 3.6 |
+| `NSF_TUTORIAL.md` | `docs/NSF_TUTORIAL.md` (briefly `docs/guides/`) | Step-by-step DeltaAI tutorial; merged into `docs/guides/DELTAAI_TRAINING.md` | 3.6 |
 
 ## Notes
 

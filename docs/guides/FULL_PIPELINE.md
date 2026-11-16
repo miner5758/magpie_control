@@ -8,7 +8,7 @@
 [DATA_STANDARD.md](DATA_STANDARD.md) (the 6-step data method), [V0_ANALYSIS.md](../reports/V0_ANALYSIS.md)
 (V0 post-mortem), [V1_data_research.md](../reports/V1_data_research.md) (literature review),
 [V0_V1_COMPARISON.md](../reports/V0_V1_COMPARISON.md) (measured comparison),
-[NSF_TRAINING.md](NSF_TRAINING.md) (cluster runbook).*
+[NSF_TRAINING.md](DELTAAI_TRAINING.md) (cluster runbook).*
 
 ---
 
