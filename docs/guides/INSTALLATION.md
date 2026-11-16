@@ -32,7 +32,7 @@ SAM3 runs in its own Python 3.12 venv. Its packages must NOT go into the ROS env
 
 ```bash
 python3.12 -m venv ~/sam3_env
-~/sam3_env/bin/pip install -r sam3_requirements.txt
+~/sam3_env/bin/pip install -r servers/sam3/requirements.txt
 ```
 
 Build ROS2 packages:

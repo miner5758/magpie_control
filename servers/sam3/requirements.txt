@@ -8,7 +8,7 @@
 #   python3.12 -m venv ~/sam3_env
 #   ~/sam3_env/bin/pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
 #   cd /home/user/sam3 && ~/sam3_env/bin/pip install -e .
-#   ~/sam3_env/bin/pip install -r sam3_requirements.txt
+#   ~/sam3_env/bin/pip install -r servers/sam3/requirements.txt
 #
 # HuggingFace access (gated model — one-time):
 #   HF_HUB_OFFLINE=0 ~/sam3_env/bin/huggingface-cli login

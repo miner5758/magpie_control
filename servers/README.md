@@ -2,7 +2,7 @@
 
 Each model pins **older torch/CUDA** than the main env (torch 2.10+cu128), so each
 runs in its **own venv** and is called over a Unix socket — same pattern as SAM3
-(`~/sam3_env` + `scripts/sam3_infer.py`). The adapters in `socket_detector.py` are
+(`~/sam3_env` + `servers/sam3/sam3_infer.py`). The adapters in `socket_detector.py` are
 thin clients; the model runs in a bridge process.
 
 > ⚠️ **Calibration first.** Every detector outputs a grasp *pose* the arm must reach.

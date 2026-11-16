@@ -25,11 +25,11 @@ those caches feed an alternate conditioning path this checkpoint doesn't use.
 ## Run it
 1. **Start the server** (its own uv venv, GPU, ~3 GB VRAM):
    ```bash
-   bash scripts/run_graspgenx_server.sh          # gripper=magpie, port=5557
+   bash servers/graspgenx/run_graspgenx_server.sh          # gripper=magpie, port=5557
    ```
 2. **Smoke-test the bridge** (from the magpie env, no arm):
    ```bash
-   python3 scripts/grasp_detectors/smoke_test_graspgenx.py
+   python3 tools/diagnostics/smoke_test_graspgenx.py
    ```
 3. **Use it in the pickup**: set `GRASP_METHOD = 'graspgenx'` then run the Full Pickup cell.
    The dispatch in the pickup maps it to `socket_detector.graspgenx()` → `graspgenx_zmq.py`.

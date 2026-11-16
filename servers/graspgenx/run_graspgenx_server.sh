@@ -8,7 +8,7 @@
 # The model lives in its own uv venv (~/GraspGenX/.venv); the magpie pickup talks to it
 # over ZMQ via scripts/grasp_detectors/graspgenx_zmq.py (GRASP_METHOD='graspgenx').
 #
-# Usage:   bash scripts/run_graspgenx_server.sh   [PORT]   [GRIPPER]
+# Usage:   bash servers/graspgenx/run_graspgenx_server.sh   [PORT]   [GRIPPER]
 #   PORT     default 5557
 #   GRIPPER  default magpie  (any name under ~/GraspGenX/assets/x_grippers/)
 #
