@@ -237,3 +237,77 @@ def test_every_case_has_a_snapshot():
 @pytest.mark.parametrize("case_name", sorted(SNAPSHOT_CASES))
 def test_prompt_matches_snapshot(case_name):
     assert SNAPSHOT_CASES[case_name]() == load_snapshots()[case_name]
+
+
+# ── The same prompts rendered from magpie_control.prompts (rollout step 7.3) ───
+
+from magpie_control.prompts import dg_bbox_detection, dg_grasp_descriptor  # noqa: E402
+from magpie_control.prompts.autograsp import force_estimation, grasp_angle, grasp_judge, object_naming  # noqa: E402
+
+RANK_CANDIDATES = [("PCA-short", 30.0), ("PCA-long", 120.0), ("GGX-1", 45.4), ("GGX-2", 80.6)]
+RANK_LETTERS = ["A", "B", "C", "D"]
+
+
+def module_grasp_strategy(major_m, minor_m):
+    return grasp_angle.grasp_strategy_prompt(OBJECT_NAME, major_m, minor_m, major_m / max(minor_m, 1e-6))
+
+
+def module_angle_rank(candidate_count):
+    parts = []
+    for index, (label, angle_deg) in enumerate(RANK_CANDIDATES[:candidate_count]):
+        parts.append(grasp_angle.angle_rank_option_caption(index + 1, RANK_LETTERS[index], angle_deg))
+    parts.append(grasp_angle.angle_rank_prompt(OBJECT_NAME, RANK_LETTERS[:candidate_count]))
+    return PART_SEPARATOR.join(parts)
+
+
+def module_judge(result, stiffness, history_counts):
+    if history_counts is None:
+        history_note = ""
+    else:
+        history_note = grasp_judge.orientation_history_note(*history_counts)
+    return grasp_judge.grasp_judge_prompt(result["object"], result["grasp_strategy"], result["grasp_angle_deg"],
+                                          result["held"], grasp_judge.stiffness_note(stiffness), history_note)
+
+
+MODULE_CASES = {
+    "grasp_strategy__elongated": partial(module_grasp_strategy, 0.0834, 0.0412),
+    "grasp_strategy__long_thin": partial(module_grasp_strategy, 0.1500, 0.0300),
+    "angle_verify": partial(grasp_angle.angle_verify_prompt, OBJECT_NAME),
+    "angle_rank__2_candidates": partial(module_angle_rank, 2),
+    "angle_rank__3_candidates": partial(module_angle_rank, 3),
+    "angle_rank__4_candidates": partial(module_angle_rank, 4),
+    "object_naming": partial(str, object_naming.OBJECT_NAMING_PROMPT),
+    "better_description": partial(str, object_naming.BETTER_DESCRIPTION_PROMPT),
+    "grasp_descriptor_system": partial(str, force_estimation.GRASP_DESCRIPTOR_SYSTEM_PROMPT),
+    "grasp_descriptor_user": partial(force_estimation.grasp_descriptor_user_prompt, OBJECT_NAME),
+    "object_spec_lookup": partial(force_estimation.object_spec_lookup_prompt, OBJECT_NAME),
+    "judge_caption_before": partial(grasp_judge.caption_before_close, 1),
+    "judge_caption_close": partial(grasp_judge.caption_at_close, 2),
+    "judge_caption_held": partial(grasp_judge.caption_after_lift, 3),
+    "judge_caption_pca": partial(grasp_judge.caption_pca_plot, 4),
+    "judge_caption_axis": partial(grasp_judge.caption_closing_axis, 5),
+    "judge_history_note": partial(grasp_judge.orientation_history_note, 3, 5),
+    "judge_stiffness_rigid": partial(grasp_judge.stiffness_note, 1200.0),
+    "judge_stiffness_soft": partial(grasp_judge.stiffness_note, 150.0),
+    "judge__held_rigid_history": partial(module_judge, RESULT_HELD, 1200.0, (3, 5)),
+    "judge__dropped_no_notes": partial(module_judge, RESULT_DROPPED, None, None),
+    "dg_descriptor_system": partial(str, dg_grasp_descriptor.DG_DESCRIPTOR_PROMPT),
+    "dg_descriptor_user": partial(dg_grasp_descriptor.dg_descriptor_user_prompt, OBJECT_NAME),
+    "dg_bbox_detection": partial(dg_bbox_detection.dg_bbox_detection_prompt, OBJECT_NAME),
+}
+
+
+def test_every_snapshot_has_a_module_renderer():
+    assert sorted(MODULE_CASES) == sorted(load_snapshots())
+
+
+@pytest.mark.parametrize("case_name", sorted(MODULE_CASES))
+def test_module_prompt_matches_snapshot(case_name):
+    assert MODULE_CASES[case_name]() == load_snapshots()[case_name]
+
+
+def test_soft_threshold_boundary_matches_the_notebook_rule():
+    # cell 9 treated k >= 400 as rigid; k just under is soft; None gives no note
+    assert grasp_judge.stiffness_note(400.0).startswith("This object is RIGID")
+    assert grasp_judge.stiffness_note(399.9).startswith("This object is SOFT")
+    assert grasp_judge.stiffness_note(None) == ""
