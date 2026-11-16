@@ -12,11 +12,6 @@ ft_sensor_node:
     port: 49152
     poll_rate: 50             # Hz; valid: 5, 10, 20, 50, 100, 250, 500
 
-tactile_sensor_node:
-  ros__parameters:
-    enable: false
-    auto_detect_ports: true
-
 deligrasp_node:
   ros__parameters:
     object_query: "object"        # text prompt for detector (used when use_llm=false)

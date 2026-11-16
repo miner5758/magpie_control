@@ -39,15 +39,6 @@ def generate_launch_description():
         parameters=[LaunchConfiguration('gripper_config')],
     )
     
-    # Tactile Sensor Node (optional)
-    tactile_sensor_node = Node(
-        package='magpie_control',
-        executable='tactile_sensor_node',
-        name='tactile_sensor_node',
-        output='screen',
-        parameters=[LaunchConfiguration('gripper_config')],
-    )
-    
     # UR5 Node
     ur5_node = Node(
         package='magpie_control',
@@ -71,7 +62,6 @@ def generate_launch_description():
         gripper_config_file,
         gripper_node,
         ft_sensor_node,
-        tactile_sensor_node,
         ur5_node,
         deligrasp_node,
     ])

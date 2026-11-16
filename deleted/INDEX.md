@@ -21,3 +21,24 @@ was before the restructure.
 | `realsense_device_manager.py` | `src/magpie_control/realsense_device_manager.py` | Used only by `realsense_wrapper.py`; the only other user of pyrealsense2, which drops out of the dependencies | 2.7 |
 | `flesh.png` | `src/magpie_control/flesh.png` | Image referenced nowhere in the repo | 2.8 |
 | `settings.json` | `.vscode/settings.json` | One machine's VS Code settings (`/home/user/...` and a Downloads folder as analysis paths). `.vscode/` is now gitignored; copy this back to `.vscode/` locally if wanted | 2.9 |
+| `tactile_sensor_node.py` | `src/magpie_control/tactile_sensor_node.py` | 59-line E-flesh stub ("disabled" per PROCEDURE.md); never implemented. **Behaviour change (approved):** references removed, see Notes | 2.10 |
+| `tactile_sensor_node` | `scripts/tactile_sensor_node` | 7-line wrapper for the stub above | 2.10 |
+
+## Notes
+
+### 2.10: references removed with the tactile stub
+Restoring the stub also means putting these back:
+
+- `setup.py`, `console_scripts`:
+  `'tactile_sensor_node = magpie_control.tactile_sensor_node:main',`
+- `launch/gripper_control.launch.py`: a `Node(package='magpie_control',
+  executable='tactile_sensor_node', name='tactile_sensor_node', output='screen',
+  parameters=[LaunchConfiguration('gripper_config')])` and its entry in the
+  `LaunchDescription` list, between `ft_sensor_node` and `ur5_node`.
+- `config/gripper_config.yaml`:
+  ```yaml
+  tactile_sensor_node:
+    ros__parameters:
+      enable: false
+      auto_detect_ports: true
+  ```
