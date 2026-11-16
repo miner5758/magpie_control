@@ -183,35 +183,17 @@ def judge_dropped_no_notes():
 partial = functools.partial
 
 SNAPSHOT_CASES = {
-    # pointcloud_utils (end-to-end through a fake client)
+    # pointcloud_utils, called for real through a fake client (end-to-end)
     "grasp_strategy__elongated": partial(render_grasp_strategy, 0.0834, 0.0412),
     "grasp_strategy__long_thin": partial(render_grasp_strategy, 0.1500, 0.0300),
     "angle_verify": render_angle_verify,
     "angle_rank__2_candidates": partial(render_angle_rank, 2),
     "angle_rank__3_candidates": partial(render_angle_rank, 3),
     "angle_rank__4_candidates": partial(render_angle_rank, 4),
-    # notebook cell 8
-    "object_naming": partial(cell8, "What is the main graspable object?"),
-    "better_description": partial(cell8, "A segmentation model could not find the object."),
-    "grasp_descriptor_system": partial(cell8, "Control a robot gripper. Max 16N"),
-    "grasp_descriptor_user": partial(cell8, "Assess material and compliance", {"_name": OBJECT_NAME}),
-    "object_spec_lookup": partial(cell8, "Search for real specs", {"_name": OBJECT_NAME}),
-    # notebook cell 9: grasp quality judge (the reward signal)
-    "judge_caption_before": partial(cell9, "just BEFORE the gripper closed", {"_seq": 1}),
-    "judge_caption_close": partial(cell9, "the INSTANT the gripper closed", {"_seq": 2}),
-    "judge_caption_held": partial(cell9, "AFTER the lift", {"_seq": 3}),
-    "judge_caption_pca": partial(cell9, "PCA top-down point cloud", {"_seq": 4}),
-    "judge_caption_axis": partial(cell9, "gripper CLOSING AXIS (green)", {"_seq": 5}),
-    "judge_history_note": judge_history_note,
-    "judge_stiffness_rigid": judge_rigid_note,
-    "judge_stiffness_soft": partial(cell9, "This object is SOFT", {"_k": 150.0}),
-    "judge__held_rigid_history": judge_held_rigid_history,
-    "judge__dropped_no_notes": judge_dropped_no_notes,
-    # legacy deligrasp_node
-    "dg_descriptor_system": partial(deligrasp, "Control a robot gripper with force control"),
-    "dg_descriptor_user": partial(deligrasp, "Pick up the {object_name}", {"object_name": OBJECT_NAME}),
-    "dg_bbox_detection": partial(deligrasp, "Return ONLY the bounding box", {"query": OBJECT_NAME}),
 }
+# The inline notebook / deligrasp_node prompts were captured from source in
+# rollout step 7.1 (see that commit); since 7.4 their callers use
+# magpie_control.prompts, checked by MODULE_CASES and the wiring test below.
 
 
 def load_snapshots():
@@ -223,6 +205,8 @@ def test_write_snapshots_when_asked():
     if os.environ.get(WRITE_VARIABLE, "") != "1":
         pytest.skip(f"set {WRITE_VARIABLE}=1 to (re)write {SNAPSHOT_PATH.name}")
     rendered = {}
+    for case_name, renderer in MODULE_CASES.items():
+        rendered[case_name] = renderer()
     for case_name, renderer in SNAPSHOT_CASES.items():
         rendered[case_name] = renderer()
     with open(SNAPSHOT_PATH, "w", encoding="utf-8", newline="\n") as snapshot_file:
@@ -230,8 +214,8 @@ def test_write_snapshots_when_asked():
         snapshot_file.write("\n")
 
 
-def test_every_case_has_a_snapshot():
-    assert sorted(load_snapshots()) == sorted(SNAPSHOT_CASES)
+def test_end_to_end_cases_have_snapshots():
+    assert set(SNAPSHOT_CASES) <= set(load_snapshots())
 
 
 @pytest.mark.parametrize("case_name", sorted(SNAPSHOT_CASES))
@@ -311,3 +295,28 @@ def test_soft_threshold_boundary_matches_the_notebook_rule():
     assert grasp_judge.stiffness_note(400.0).startswith("This object is RIGID")
     assert grasp_judge.stiffness_note(399.9).startswith("This object is SOFT")
     assert grasp_judge.stiffness_note(None) == ""
+
+
+# Each caller must use its prompt module (guards against re-inlining a prompt).
+CALLER_WIRING = {
+    "notebook cell 8": (partial(notebook_cell_source, 8), [
+        "OBJECT_NAMING_PROMPT", "BETTER_DESCRIPTION_PROMPT", "GRASP_DESCRIPTOR_SYSTEM_PROMPT",
+        "grasp_descriptor_user_prompt(", "object_spec_lookup_prompt("]),
+    "notebook cell 9": (partial(notebook_cell_source, 9), [
+        "grasp_judge.caption_before_close(", "grasp_judge.caption_at_close(", "grasp_judge.caption_after_lift(",
+        "grasp_judge.caption_pca_plot(", "grasp_judge.caption_closing_axis(",
+        "grasp_judge.orientation_history_note(", "grasp_judge.stiffness_note(", "grasp_judge.grasp_judge_prompt("]),
+    "deligrasp_node": (DELIGRASP_PATH.read_text, [
+        "import DG_DESCRIPTOR_PROMPT", "dg_descriptor_user_prompt(", "dg_bbox_detection_prompt("]),
+}
+
+
+@pytest.mark.parametrize("caller", sorted(CALLER_WIRING))
+def test_caller_uses_prompt_module(caller):
+    read_source, required = CALLER_WIRING[caller]
+    if read_source is DELIGRASP_PATH.read_text:
+        source = read_source(encoding="utf-8")
+    else:
+        source = read_source()
+    for reference in required:
+        assert reference in source, f"{caller} no longer references {reference}"
