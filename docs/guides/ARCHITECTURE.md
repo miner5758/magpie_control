@@ -104,10 +104,10 @@ on the same grid, producing a per-cell success heat-map.*
 
 | Script | Purpose |
 |---|---|
-| `slip_guard_node.py` | ROS2 node — depth-primary slip detection at 10Hz; re-clamps grip if object drops >1mm during lift |
-| `grasp_memory.py` | Persistent force priors: named Kalman filter per object + DINOv2 RAG for new objects |
-| `pointcloud_utils.py` | Depth→world point cloud, dual-scan merge, spatial crop, PCA grasp angle, multi-candidate Gemini arbiter (`rank_grasp_angles_visual`) |
-| `grasp_detectors/graspgenx_zmq.py` | ZMQ client for the GraspGenX server (cross-embodiment 6-DOF grasp poses, MAGPIE gripper conditioning) |
+| `magpie_control.nodes.slip_guard_node` | ROS2 node — depth-primary slip detection at 10Hz; re-clamps grip if object drops >1mm during lift |
+| `magpie_control.grasping.grasp_memory` | Persistent force priors: named Kalman filter per object + DINOv2 RAG for new objects |
+| `magpie_control.perception.pointcloud_utils` | Depth→world point cloud, dual-scan merge, spatial crop, PCA grasp angle, multi-candidate Gemini arbiter (`rank_grasp_angles_visual`) |
+| `magpie_control.perception.grasp_detectors.graspgenx_zmq` | ZMQ client for the GraspGenX server (cross-embodiment 6-DOF grasp poses, MAGPIE gripper conditioning) |
 | `servers/graspgenx/run_graspgenx_server.sh` | Launches the GraspGenX ZMQ server (`:5557`); preloaded at notebook startup, coexists with SAM3 in VRAM all session |
 | `tools/data/seed_ycb_priors.py` | Pre-populate force priors from YCB dataset (50 objects) — so first grasp isn't cold |
 | `tools/diagnostics/measure_poll_rates.py` | Measure actual ROS publish rates for all sensors |

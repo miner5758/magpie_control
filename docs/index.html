@@ -108,6 +108,7 @@
   <li><a href="guides/SLIP_GUARD.md">Slip guard</a>: depth-primary slip detection during the lift</li>
   <li><a href="guides/POINT_CLOUD_PIPELINE.md">Point cloud pipeline</a>: scans, merge, PCA grasp angle</li>
   <li><a href="guides/ROS_NODE_API.md">ROS 2 node API</a>: services, topics and notebook wrappers</li>
+  <li><a href="guides/MODULE_PATHS.md">Module paths</a>: old → new import paths after the restructure</li>
 </ul>
 
 <h2>Plans and reports</h2>
@@ -128,10 +129,10 @@
 </table>
 
 <h2>Repository map</h2>
-<p>The layout as it is now. Rollout step 5 moves the library modules still in <code>scripts/</code> into the package; this map is refreshed then.</p>
+<p>The layout after rollout step 5. Old import paths (<code>magpie_control.ur5</code>, bare <code>pointcloud_utils</code>, …) no longer work: see <a href="guides/MODULE_PATHS.md">MODULE_PATHS</a> for the old → new table.</p>
 <table>
   <tr><th>Folder</th><th>What it holds</th></tr>
-  <tr><td><a href="../src/magpie_control/">src/magpie_control/</a></td><td>The Python package: drivers (UR5, gripper, F/T), ROS 2 nodes, and the V2 decision modules in <code>v2/</code></td></tr>
+  <tr><td><a href="../src/magpie_control/">src/magpie_control/</a></td><td>The Python package: <a href="../src/magpie_control/hardware/">hardware/</a> (UR5, gripper, F/T, AX-12 drivers), <a href="../src/magpie_control/nodes/">nodes/</a> (ROS 2 nodes incl. the slip guard), <a href="../src/magpie_control/perception/">perception/</a> (point clouds, auto-calibration, grasp-detector clients), <a href="../src/magpie_control/grasping/">grasping/</a> (angle ladder, planner, weight/deformation checks, grasp memory), <a href="../src/magpie_control/recording/">recording/</a> (LeRobot recorder, state, episode metadata), <a href="../src/magpie_control/geometry/">geometry/</a> (poses and transforms)</td></tr>
   <tr><td><a href="../servers/">servers/</a></td><td>Model servers that run in their own environments: <a href="../servers/sam3/">sam3/</a> (segmentation, own Python 3.12 venv) and <a href="../servers/graspgenx/">graspgenx/</a> (grasp poses); <a href="../servers/README.md">README</a> covers the pattern and the other detectors</td></tr>
   <tr><td><a href="../tools/">tools/</a></td><td>Run by hand, never imported: <a href="../tools/setup/">setup/</a> (udev rule, F/T and gripper bring-up, AX-12 setup), <a href="../tools/data/">data/</a> (grasp-memory reset and seeding, ablation datasets), <a href="../tools/diagnostics/">diagnostics/</a> (poll rates, GPU reaper, Rerun viewer, V2 self-test, detector smoke tests)</td></tr>
   <tr><td><a href="../cluster/">cluster/</a></td><td>DeltaAI jobs: dataset push scripts, Slurm training jobs, the overnight train cycle</td></tr>
@@ -150,10 +151,11 @@
 <ul>
   <li><a href="guides/RUNNING.md">RUNNING</a>, <a href="guides/ARCHITECTURE.md">ARCHITECTURE</a>, <a href="guides/GRASP_MEMORY.md">GRASP_MEMORY</a>, <a href="guides/SLIP_GUARD.md">SLIP_GUARD</a>, <a href="guides/POINT_CLOUD_PIPELINE.md">POINT_CLOUD_PIPELINE</a>, <a href="guides/ROS_NODE_API.md">ROS_NODE_API</a> and <a href="guides/INSTALLATION.md">INSTALLATION</a> use the cell names of the original <code>magpie_demo.ipynb</code> (<code>c01</code>, <code>c04</code>, <code>17ea9af9</code>, …), not <code>v2_collect.ipynb</code>.</li>
   <li><a href="guides/pickup_pipeline.md">pickup_pipeline.md</a> names an older notebook; it and <a href="guides/pipeline_map.html">pipeline_map.html</a> go stale again when the pickup cell is split.</li>
-  <li>Code still names old doc paths: the <code>src/magpie_control/v2/</code> docstrings (<code>docs/V2_AUTOGRASP_PLAN.md</code>), the two <code>cluster/nsf_train_*.slurm</code> comments and a notebook cell-11 <code>print()</code> (<code>docs/NSF_TRAINING.md</code>, now <a href="guides/DELTAAI_TRAINING.md">DELTAAI_TRAINING.md</a>).</li>
+  <li>Code still names old doc paths: the former <code>v2</code> modules' docstrings in <code>grasping/</code> and <code>recording/</code> (<code>docs/V2_AUTOGRASP_PLAN.md</code>), the two <code>cluster/nsf_train_*.slurm</code> comments and a notebook cell-11 <code>print()</code> (<code>docs/NSF_TRAINING.md</code>, now <a href="guides/DELTAAI_TRAINING.md">DELTAAI_TRAINING.md</a>).</li>
   <li><a href="guides/PROCEDURE.md">PROCEDURE.md</a> is a dated record (2026-06-05) of the original setup, kept as history.</li>
   <li>Older guides still give <code>scripts/…</code> paths for files that moved to <code>tools/</code>, <code>servers/</code> and <code>cluster/</code> in step 4: <a href="guides/RUNNING.md">RUNNING</a>, <a href="guides/FULL_PIPELINE.md">FULL_PIPELINE</a>, <a href="guides/TESTING.md">TESTING</a>, <a href="guides/PROCEDURE.md">PROCEDURE</a>, the architecture diagram in <a href="guides/ARCHITECTURE.md">ARCHITECTURE</a> and the V2 plan. Dated reports keep the paths they were written with.</li>
-  <li>Comments in <code>scripts/grasp_detectors/base.py</code> and <code>socket_detector.py</code> still point at <code>scripts/sam3_infer.py</code> (now <code>servers/sam3/sam3_infer.py</code>).</li>
+  <li>Comments in <code>perception/grasp_detectors/base.py</code> and <code>socket_detector.py</code> still point at <code>scripts/sam3_infer.py</code> (now <code>servers/sam3/sam3_infer.py</code>).</li>
+  <li>Older guides still use the flat import paths (<code>magpie_control.ur5</code>, <code>from pointcloud_utils import</code>, …) changed in step 5; <a href="guides/MODULE_PATHS.md">MODULE_PATHS</a> has the mapping.</li>
   <li><a href="../servers/README.md">servers/README.md</a> refers to bridge scripts under <code>scripts/grasp_detectors/bridges/</code> that are not in the repository, and <a href="guides/ARCHITECTURE.md">ARCHITECTURE</a> lists a <code>vlm_consistency.py</code> that is not either.</li>
 </ul>
 </div>
