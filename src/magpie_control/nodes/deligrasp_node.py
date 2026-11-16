@@ -41,6 +41,10 @@ from magpie_msgs.msg import DeliGraspParams
 
 from magpie_control.geometry.homog_utils import homog_xform, R_krot
 from magpie_control.geometry import poses
+from magpie_control.geometry.ros_conversions import (
+    pose_msg_to_matrix as _pose_msg_to_matrix,
+    matrix_to_pose_msg as _matrix_to_pose_msg,
+)
 from magpie_control.hardware.gripper_arc import fingertip_drop as _gripper_drop
 
 # TCP-to-camera transform — matches _CAMERA_XFORM in ur5.py
@@ -153,45 +157,6 @@ lines. Always start the description with [start of description] and end it with 
 the template.
 11. Make sure to give the full description. Do not skip points if they are not optional."""
 
-
-# ── Pose conversion helpers ────────────────────────────────────────────────────
-
-def _axisangle_to_quat(rv):
-    angle = np.linalg.norm(rv)
-    if angle < 1e-10:
-        return (1.0, 0.0, 0.0, 0.0)
-    axis = rv / angle
-    s = np.sin(angle / 2.0)
-    return (np.cos(angle / 2.0), axis[0] * s, axis[1] * s, axis[2] * s)
-
-
-def _quat_to_axisangle(w, x, y, z):
-    angle = 2.0 * np.arccos(np.clip(w, -1.0, 1.0))
-    s = np.sin(angle / 2.0)
-    if s < 1e-10:
-        return np.zeros(3)
-    return angle * np.array([x, y, z]) / s
-
-
-def _pose_msg_to_matrix(pose):
-    rv = _quat_to_axisangle(
-        pose.orientation.w, pose.orientation.x,
-        pose.orientation.y, pose.orientation.z,
-    )
-    return poses.pose_vec_to_mtrx([
-        pose.position.x, pose.position.y, pose.position.z,
-        rv[0], rv[1], rv[2],
-    ])
-
-
-def _matrix_to_pose_msg(matrix):
-    vec = poses.pose_mtrx_to_vec(np.array(matrix))
-    w, x, y, z = _axisangle_to_quat(np.array(vec[3:]))
-    msg = Pose()
-    msg.position.x, msg.position.y, msg.position.z = vec[0], vec[1], vec[2]
-    msg.orientation.w, msg.orientation.x = w, x
-    msg.orientation.y, msg.orientation.z = y, z
-    return msg
 
 
 # ── Node ───────────────────────────────────────────────────────────────────────

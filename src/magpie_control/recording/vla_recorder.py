@@ -41,6 +41,10 @@ try:
     import cv2
 except Exception:                                   # pragma: no cover
     cv2 = None
+from magpie_control.geometry.ros_conversions import (
+    rotvec_from_matrix as _rotvec,
+    quat_to_axisangle as _quat_to_rotvec,
+)
 
 STATE_NAMES  = ['x', 'y', 'z', 'rx', 'ry', 'rz', 'grip_mm', 'grip_force', 'wrist_fz']
 ACTION_NAMES = ['x', 'y', 'z', 'rx', 'ry', 'rz', 'grip_cmd']
@@ -49,24 +53,6 @@ ACTION_NAMES = ['x', 'y', 'z', 'rx', 'ry', 'rz', 'grip_cmd']
 COLOR_TOPIC   = '/camera/gripper_camera/camera/color/image_raw'
 TCP_TOPIC     = '/arm/tcp_pose'
 GRIPPER_TOPIC = '/gripper/state'
-
-
-def _rotvec(R):
-    """3x3 rotation matrix -> axis-angle rotation vector (3,)."""
-    R = np.asarray(R, dtype=float)
-    if cv2 is not None:
-        return cv2.Rodrigues(R)[0].flatten()
-    a = np.arccos(np.clip((np.trace(R) - 1.) / 2., -1., 1.))
-    if a < 1e-8:
-        return np.zeros(3)
-    return (a / (2. * np.sin(a))) * np.array(
-        [R[2, 1] - R[1, 2], R[0, 2] - R[2, 0], R[1, 0] - R[0, 1]])
-
-
-def _quat_to_rotvec(w, x, y, z):
-    a = 2.0 * np.arccos(np.clip(w, -1., 1.))
-    s = np.sin(a / 2.)
-    return np.zeros(3) if s < 1e-10 else a * np.array([x, y, z]) / s
 
 
 class _RecorderNode:
