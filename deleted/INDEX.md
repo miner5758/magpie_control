@@ -16,3 +16,4 @@ was before the restructure.
 | `grasp.py` | `src/magpie_control/grasp.py` | Imported by nothing; import already broken on v2-dev (imports `motor_code` and a nonexistent `gripper.gr`) | 2.4 |
 | `motor_code.py` | `src/magpie_control/motor_code.py` | Only user was `grasp.py`; import already broken on v2-dev (`from magpie.ax12 import Ax12`, no `magpie` package). ur5.py has only a commented-out import | 2.4 |
 | `grasp_runner.py` | `scripts/grasp_runner.py` | Written for `grasp_compare.ipynb`, which no longer exists; referenced only by its own docstring | 2.5 |
+| `README.md` | `src/magpie_control/README.md` | Two-line stub ("breakout of submodule for ur5 and gripper control"); the repo README covers the package | 2.6 |
