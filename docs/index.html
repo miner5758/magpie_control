@@ -138,7 +138,7 @@
   <tr><td><a href="../cluster/">cluster/</a></td><td>DeltaAI jobs: dataset push scripts, Slurm training jobs, the overnight train cycle</td></tr>
   <tr><td><a href="../notebooks/">notebooks/</a></td><td><code>v2_collect.ipynb</code>, the V2 collection notebook</td></tr>
   <tr><td><a href="../tests/">tests/</a></td><td>pytest suite; hardware tests carry the <code>integration</code> marker</td></tr>
-  <tr><td><a href="../config/">config/</a>, <a href="../launch/">launch/</a></td><td>ROS 2 parameters and launch file</td></tr>
+  <tr><td><a href="../config/">config/</a>, <a href="../launch/">launch/</a></td><td>ROS 2 node parameters, the launch file, and <a href="../config/robot.yaml">robot.yaml</a>: robot constants and machine paths, read through <code>magpie_control.config</code> (see <a href="guides/INSTALLATION.md">INSTALLATION</a>)</td></tr>
   <tr><td><a href="./">docs/</a></td><td>This page, <a href="guides/">guides/</a>, <a href="plans/">plans/</a>, <a href="reports/">reports/</a> and <a href="figures/">figures/</a> (the frozen V1 figure record)</td></tr>
   <tr><td><a href="../archive/">archive/</a></td><td>Paper and talk material, parked until copied to its real home</td></tr>
   <tr><td><a href="../deleted/">deleted/</a></td><td>Retired files, each listed with its original path and reason in <code>INDEX.md</code></td></tr>
@@ -156,6 +156,7 @@
   <li>Older guides still give <code>scripts/…</code> paths for files that moved to <code>tools/</code>, <code>servers/</code> and <code>cluster/</code> in step 4: <a href="guides/RUNNING.md">RUNNING</a>, <a href="guides/FULL_PIPELINE.md">FULL_PIPELINE</a>, <a href="guides/TESTING.md">TESTING</a>, <a href="guides/PROCEDURE.md">PROCEDURE</a>, the architecture diagram in <a href="guides/ARCHITECTURE.md">ARCHITECTURE</a> and the V2 plan. Dated reports keep the paths they were written with.</li>
   <li>Comments in <code>perception/grasp_detectors/base.py</code> and <code>socket_detector.py</code> still point at <code>scripts/sam3_infer.py</code> (now <code>servers/sam3/sam3_infer.py</code>).</li>
   <li>Older guides still use the flat import paths (<code>magpie_control.ur5</code>, <code>from pointcloud_utils import</code>, …) changed in step 5; <a href="guides/MODULE_PATHS.md">MODULE_PATHS</a> has the mapping.</li>
+  <li>Machine paths not yet in <a href="../config/robot.yaml">robot.yaml</a>: the notebook's own (they switch over as their cells move in steps 8 and 9), three standalone tools (<code>make_ablation_dataset.py</code>, <code>rerun_view.py</code>, <code>reset_grasp_data.py</code>) and the shell scripts.</li>
   <li><a href="../servers/README.md">servers/README.md</a> refers to bridge scripts under <code>scripts/grasp_detectors/bridges/</code> that are not in the repository, and <a href="guides/ARCHITECTURE.md">ARCHITECTURE</a> lists a <code>vlm_consistency.py</code> that is not either.</li>
 </ul>
 </div>
