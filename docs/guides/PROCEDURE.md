@@ -1,4 +1,10 @@
 # AutoGrasp ROSification — Technical Procedure
+
+> **History (written 2026-06-05).** This is the record of the original ROS 2 setup:
+> network map, hardware addresses and dependency installs as they were then. File
+> paths, node lists and install steps may have changed since; for the current install
+> see [INSTALLATION.md](INSTALLATION.md) and the docs index ([../index.html](../index.html)).
+
 **Platform:** Ubuntu 22.04, ROS 2 Humble  
 **Robot:** UR5 CB3 at `192.168.0.4`  
 **Gripper:** MAGPIE (AX12 Dynamixel motors) on `/dev/ttyACM0` via OpenRB-150  
