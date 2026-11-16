@@ -805,7 +805,7 @@ ros2 service call /gripper/open std_srvs/srv/Trigger {}
 export GEMINI_API_KEY=your_key_from_aistudio_google_com
 ```
 
-Set `use_gemini: true` in [config/gripper_config.yaml](config/gripper_config.yaml) and set `gemini_task` to your task description:
+Set `use_gemini: true` in [config/gripper_config.yaml](../../config/gripper_config.yaml) and set `gemini_task` to your task description:
 ```yaml
 deligrasp_node:
   ros__parameters:

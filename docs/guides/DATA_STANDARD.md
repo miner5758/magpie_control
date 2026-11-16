@@ -1,7 +1,7 @@
 # MAGPIE Data Standard — the lab method for collecting policy training data
 
 Version 1.0 (2026-07-08). Applies to V1 and everything after. Rationale + citations in
-[V1_data_research.md](V1_data_research.md); V0 evidence in [../tests/July_7_Update.md](../tests/July_7_Update.md).
+[V1_data_research.md](../reports/V1_data_research.md); V0 evidence in [../tests/July_7_Update.md](../../tests/July_7_Update.md).
 
 ## The loop
 

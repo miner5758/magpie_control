@@ -2,7 +2,7 @@
 
 Autonomous grasping stack for the UR5 + MAGPIE gripper. Detects any object by name, computes a force-controlled grasp using physics-based parameters (DeliGrasp via Gemini), and adapts in real-time using depth-based slip detection and a persistent Kalman-filtered grasp memory that improves with each attempt. Logs full VLA training data including a Gemini-based grasp quality reward signal.
 
-Grasp pose planning runs both **PCA** (point-cloud principal axes) and **GraspGenX** (NVlabs cross-embodiment 6-DOF grasp model) in parallel, with a deterministic **flat-face angle contract** having the final word (see below). See [docs/pickup_pipeline.md](docs/pickup_pipeline.md) for the pickup pipeline internals, including the GraspGenX/SAM3 VRAM coexistence design. The diagram and cell names below describe the original `magpie_demo.ipynb` walkthrough.
+Grasp pose planning runs both **PCA** (point-cloud principal axes) and **GraspGenX** (NVlabs cross-embodiment 6-DOF grasp model) in parallel, with a deterministic **flat-face angle contract** having the final word (see below). See [docs/pickup_pipeline.md](docs/guides/pickup_pipeline.md) for the pickup pipeline internals, including the GraspGenX/SAM3 VRAM coexistence design. The diagram and cell names below describe the original `magpie_demo.ipynb` walkthrough.
 
 ---
 
@@ -12,9 +12,9 @@ V1 grasped one rigid red cube to a 97% policy. **V2 generalizes collection to ar
 objects — banana, strawberry, apple, cup — picked *delicately* and *consistently*, with
 placement recorded for later.** No hardware change: delicacy is software on the existing
 rubber-tipped AX-12 gripper (DeliGrasp adaptive force, min 0.15 N). V1 is frozen and
-recoverable at tag `v1-pipeline` ([docs/V1_FREEZE.md](docs/V1_FREEZE.md)).
+recoverable at tag `v1-pipeline` ([docs/V1_FREEZE.md](docs/reports/V1_FREEZE.md)).
 
-- **Plan + full-pipeline reconsideration:** [docs/V2_AUTOGRASP_PLAN.md](docs/V2_AUTOGRASP_PLAN.md)
+- **Plan + full-pipeline reconsideration:** [docs/V2_AUTOGRASP_PLAN.md](docs/plans/V2_AUTOGRASP_PLAN.md)
   (every stage, chosen/rejected/why)
 - **Collection notebook (object-agnostic):** [notebooks/v2_collect.ipynb](notebooks/v2_collect.ipynb)
   — set `OBJECT_NAME`, run the no-motion perception dry-run, collect
@@ -40,25 +40,25 @@ measure → improve the data — closed in July 2026:
 ```
 DEFINE support → CONTRACT consistency → COVER (grid) → GATE+AUDIT → train → MAP (heat-map) → FILL
 ```
-*(the 6-step method: [docs/DATA_STANDARD.md](docs/DATA_STANDARD.md) · **the complete
+*(the 6-step method: [docs/DATA_STANDARD.md](docs/guides/DATA_STANDARD.md) · **the complete
 end-to-end record — every stage, option explored, and failure→fix:
-[docs/FULL_PIPELINE.md](docs/FULL_PIPELINE.md)**)*
+[docs/FULL_PIPELINE.md](docs/guides/FULL_PIPELINE.md)**)*
 
 | Stage | Notebook / doc |
 |---|---|
 | **V0 collection** (random scatter, 60 eps) | [notebooks/v0_collect.ipynb](notebooks/v0_collect.ipynb) |
 | **V1 collection** (5×5 grid × 7 angles, aperture-mm actions, angle contract, ~225 eps) | [notebooks/v1_collect.ipynb](notebooks/v1_collect.ipynb) |
-| **Training on NSF ACCESS (DeltaAI)** | step-by-step tutorial: [docs/NSF_TUTORIAL.md](docs/NSF_TUTORIAL.md) · terse runbook: [docs/NSF_TRAINING.md](docs/NSF_TRAINING.md) · slides: [docs/NSF_ACCESS_SLIDES.md](archive/talks/NSF_ACCESS_SLIDES.md) |
+| **Training on NSF ACCESS (DeltaAI)** | step-by-step tutorial: [docs/NSF_TUTORIAL.md](docs/guides/NSF_TUTORIAL.md) · terse runbook: [docs/NSF_TRAINING.md](docs/guides/NSF_TRAINING.md) · slides: [docs/NSF_ACCESS_SLIDES.md](archive/talks/NSF_ACCESS_SLIDES.md) |
 | **Deployment** — 10 Hz closed-loop ACT with safety envelope | [notebooks/v0_test.ipynb](notebooks/v0_test.ipynb) |
-| **Results & analysis** | [docs/V1_EVAL_REPORT.md](docs/V1_EVAL_REPORT.md) (97/100) · [docs/OFFLINE_TEST_REPORT.md](docs/OFFLINE_TEST_REPORT.md) · [docs/V0_ANALYSIS.md](docs/V0_ANALYSIS.md) · research: [docs/V1_data_research.md](docs/V1_data_research.md) |
-| **Decisions & paper** | [docs/DECISION_LEDGER.md](docs/DECISION_LEDGER.md) (every gate + scoreboard) · [docs/WORKSHOP_PAPER_DRAFT.md](archive/paper/WORKSHOP_PAPER_DRAFT.md) · [docs/V1_1_PLAN.md](docs/V1_1_PLAN.md) · [docs/EXECUTION_PLAN.md](deleted/EXECUTION_PLAN.md) |
+| **Results & analysis** | [docs/V1_EVAL_REPORT.md](docs/reports/V1_EVAL_REPORT.md) (97/100) · [docs/OFFLINE_TEST_REPORT.md](docs/reports/OFFLINE_TEST_REPORT.md) · [docs/V0_ANALYSIS.md](docs/reports/V0_ANALYSIS.md) · research: [docs/V1_data_research.md](docs/reports/V1_data_research.md) |
+| **Decisions & paper** | [docs/DECISION_LEDGER.md](docs/plans/DECISION_LEDGER.md) (every gate + scoreboard) · [docs/WORKSHOP_PAPER_DRAFT.md](archive/paper/WORKSHOP_PAPER_DRAFT.md) · [docs/V1_1_PLAN.md](docs/reports/V1_1_PLAN.md) · [docs/EXECUTION_PLAN.md](deleted/EXECUTION_PLAN.md) |
 
 **V0 result:** 60 episodes → ACT (51.6M) trained in 62 min on one GH200 (~1 GPU-hour) →
 **autonomous picks on the real arm the same day** (visual reach, self-rotation, grasp, lift).
 Offline replay error 1.9 mm — the model was never the bottleneck; the data was.
 
 **What V0's data got wrong (and V1 fixes)** — full post-mortem in
-[docs/V0_ANALYSIS.md](docs/V0_ANALYSIS.md):
+[docs/V0_ANALYSIS.md](docs/reports/V0_ANALYSIS.md):
 
 ![angle collapse](docs/figures/v0/fig1_angle_collapse.png)
 

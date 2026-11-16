@@ -41,7 +41,7 @@ Rerun                     — live + offline trajectory visualiser
 - **Gemini** looks at the wrist camera image and names the object (2–4 words)
 - **SAM3** uses that name to produce a pixel mask; retries by moving 2 cm closer if it misses
 
-![Detection](../data/grasp_log/20260629_143039_image_detect.jpg)
+![Detection](../../data/grasp_log/20260629_143039_image_detect.jpg)
 
 ### 3. Point Cloud Build
 Two scans are merged for a complete 3D model:
@@ -62,7 +62,7 @@ The PCA angle and the GraspGenX cluster angles are pooled into a candidate list,
 
 **VRAM: SAM3 and GraspGenX coexist** on the 8 GB card (measured: SAM3 ≈3.9 GB + GraspGenX ≈0.8 GB, peak ≈4.8 GB during real inference, ≈3 GB headroom). Both are preloaded at notebook startup and **stay warm for the entire session** — no per-grasp kill/reload of either model. This also keeps SAM3 available for the centering check and live recalibration below, which previously broke under an earlier kill/swap design.
 
-![PCA Plot](../data/grasp_log/20260629_143039_pca_plot.jpg)
+![PCA Plot](../../data/grasp_log/20260629_143039_pca_plot.jpg)
 
 ### 5. Grasp Execution
 ```
@@ -76,8 +76,8 @@ open gripper
 → lift to approach height
 ```
 
-![Grasp](../data/grasp_log/20260629_143039_image_grasp.jpg)
-![Held](../data/grasp_log/20260629_143039_image_held.jpg)
+![Grasp](../../data/grasp_log/20260629_143039_image_grasp.jpg)
+![Held](../../data/grasp_log/20260629_143039_image_held.jpg)
 
 ### 6. DeliGrasp Force Policy
 After contact, Gemini is queried with the wrist camera image to estimate:

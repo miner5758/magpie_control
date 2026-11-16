@@ -2,9 +2,9 @@
 
 *Collection metrics measured from disk 2026-07-08. Deployment success rates get filled in
 after each policy's grid evaluation. Companion docs: [V0_ANALYSIS.md](V0_ANALYSIS.md)
-(post-mortem), [DATA_STANDARD.md](DATA_STANDARD.md) (method).*
+(post-mortem), [DATA_STANDARD.md](../guides/DATA_STANDARD.md) (method).*
 
-![angles and lengths](figures/v0_v1/compare_angles_lengths.png)
+![angles and lengths](../figures/v0_v1/compare_angles_lengths.png)
 
 ## Collection
 
@@ -43,7 +43,7 @@ after each policy's grid evaluation. Companion docs: [V0_ANALYSIS.md](V0_ANALYSI
 | In-zone straight block (0°) | reliable picks (incl. off-center visual tracking) | 88% — all 3 run failures here (0/90 aliasing, grade 0.58) |
 | Rotated block (25–70°) | **froze** (mode averaging) | **100% (75/75) — the headline result** |
 | Boundary cells (±6cm) | miss (descent regressed to training mean) | **97% at the 6 cm ring** (no spatial falloff) |
-| Per-cell heat-map | n/a | [figures/v1_eval_heatmap.png](figures/v1_eval_heatmap.png) · full report: [V1_EVAL_REPORT.md](V1_EVAL_REPORT.md) |
+| Per-cell heat-map | n/a | [figures/v1_eval_heatmap.png](../figures/v1_eval_heatmap.png) · full report: [V1_EVAL_REPORT.md](V1_EVAL_REPORT.md) |
 
 **How to read this document:** every V1 improvement in the collection table is a *designed
 response* to a *measured* V0 failure — the mapping is 1:1 with the findings in

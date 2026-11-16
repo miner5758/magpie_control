@@ -3,11 +3,11 @@
 *Everything, end to end: hardware → scripted expert → data → training → deployment → evaluation
 → automation. Every option we explored, what we chose, and why. Last updated 2026-07-09.*
 
-*Companion docs: [DECISION_LEDGER.md](DECISION_LEDGER.md) (every fork + quantified rejection reasons),
+*Companion docs: [DECISION_LEDGER.md](../plans/DECISION_LEDGER.md) (every fork + quantified rejection reasons),
 [pickup_pipeline.md](pickup_pipeline.md) (scripted-expert internals),
-[DATA_STANDARD.md](DATA_STANDARD.md) (the 6-step data method), [V0_ANALYSIS.md](V0_ANALYSIS.md)
-(V0 post-mortem), [V1_data_research.md](V1_data_research.md) (literature review),
-[V0_V1_COMPARISON.md](V0_V1_COMPARISON.md) (measured comparison),
+[DATA_STANDARD.md](DATA_STANDARD.md) (the 6-step data method), [V0_ANALYSIS.md](../reports/V0_ANALYSIS.md)
+(V0 post-mortem), [V1_data_research.md](../reports/V1_data_research.md) (literature review),
+[V0_V1_COMPARISON.md](../reports/V0_V1_COMPARISON.md) (measured comparison),
 [NSF_TRAINING.md](NSF_TRAINING.md) (cluster runbook).*
 
 ---
@@ -404,7 +404,7 @@ Inference 6–7 ms/tick on the 2070.
   hardware stalls reboot+retry unrecorded, policy fails total-reset, 5-in-a-row relaunches
   the driver stack, 10 stops. Outputs: per-angle grade heat-maps + summary plots →
   `docs/figures/v1_eval_heatmap.png`, `v1_eval_summary.png`.
-- **V1 MEASURED (2026-07-13, full report [V1_EVAL_REPORT.md](V1_EVAL_REPORT.md))**:
+- **V1 MEASURED (2026-07-13, full report [V1_EVAL_REPORT.md](../reports/V1_EVAL_REPORT.md))**:
   **97/100 picks, mean grade 0.70**. Rotated blocks (25/45/70°): **100% (75/75)** — the
   V0-freeze case solved. Straight blocks (0°): 88% and grade 0.58 — all 3 failures of the
   run, two with ~41° yaw error = the 0/90 aliasing confirmed on hardware (V1.1's target).

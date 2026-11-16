@@ -1,7 +1,7 @@
 # Test-Day Results — OOD ring + live method bake-off (2026-07-14)
 
 *Two hardware tests run today on act_v1 (frozen). Companion:
-[V1_EVAL_REPORT.md](V1_EVAL_REPORT.md) (the in-zone 97/100), [DECISION_LEDGER.md](DECISION_LEDGER.md).*
+[V1_EVAL_REPORT.md](V1_EVAL_REPORT.md) (the in-zone 97/100), [DECISION_LEDGER.md](../plans/DECISION_LEDGER.md).*
 
 ---
 
@@ -11,7 +11,7 @@
 (training support ends at ±6 cm) — 24 ring positions × 4 angles = 96 rollouts, graded on
 the identical instrument.
 
-![OOD ring](figures/appendix/ood_ring.png)
+![OOD ring](../figures/appendix/ood_ring.png)
 
 | | In-zone (±6 cm, trained) | **OOD ring (±9 cm)** |
 |---|---|---|
@@ -42,7 +42,7 @@ data, not hope for generalization.
 detector and every angle strategy runs on the *same* frame, scored against the **known
 placed angle** (ground truth the offline tests couldn't provide).
 
-![bake-off live](figures/appendix/bakeoff_live_angles.png)
+![bake-off live](../figures/appendix/bakeoff_live_angles.png)
 
 ### Angle accuracy vs the true placed angle (mod-90, median)
 

@@ -21,7 +21,7 @@ and each one became a V1 design decision.***
 
 ## 2. Failure 1 — angle supervision collapsed (the big one)
 
-![executed grasp angles](figures/v0/fig1_angle_collapse.png)
+![executed grasp angles](../figures/v0/fig1_angle_collapse.png)
 
 Blocks were *placed* at uniform random angles — but the pipeline *grasped* at ~90°
 regardless: **44 of 62 episodes (71%)**. A cube closes mechanically at any wrist angle, and
@@ -40,7 +40,7 @@ it once scored a visually perfect 30° grasp as "20° off") lost its veto on ang
 
 ## 3. Failure 2 — competence stops at the edge of the data
 
-![support vs grid](figures/v0/fig2_support_vs_grid.png)
+![support vs grid](../figures/v0/fig2_support_vs_grid.png)
 
 Deployment showed textbook **interpolation-only generalization**: reliable picks inside the
 scatter zone (including visually-tracked off-center blocks); at ~6cm+ the reach still
@@ -65,7 +65,7 @@ pre-position → 20 close). Everything the policy must reproduce is now expressi
 
 ## 5. Failure 4 — 40% of every episode was off-task
 
-![episode composition](figures/v0/fig4_episode_composition.png)
+![episode composition](../figures/v0/fig4_episode_composition.png)
 
 Episodes recorded reach→grasp→lift→**carry→place** — but the task is "pick up." The carry
 tail (40% of all frames) both wasted capacity and created a *phase ambiguity*: after the
@@ -78,7 +78,7 @@ cell, halving episode length and doubling collection throughput.
 
 ## 6. Failure 5 — self-calibrating loops drifted during collection
 
-![quality and issues](figures/v0/fig3_quality_issues.png)
+![quality and issues](../figures/v0/fig3_quality_issues.png)
 
 Three "self-improving" calibration loops (gripper offset, angle bias, both fed by
 judge/depth measurements) **drifted three separate times** across the project, twice
@@ -102,4 +102,4 @@ measurements still print as diagnostics). Consistency is a contract, not an aspi
 | calibration drift ×3 | constants frozen during collection |
 
 *Full literature grounding for each decision: [V1_data_research.md](V1_data_research.md).
-Methodology these decisions crystallized into: [DATA_STANDARD.md](DATA_STANDARD.md).*
+Methodology these decisions crystallized into: [DATA_STANDARD.md](../guides/DATA_STANDARD.md).*

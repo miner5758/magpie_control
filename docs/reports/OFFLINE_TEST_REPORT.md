@@ -24,7 +24,7 @@ switches. Between transitions the policy reproduces its training data at ~2 mm /
 Matches V0's 1.9 mm replay result → **the training recipe remains sound; every deployment
 gain came from data design.**
 
-![replay](figures/appendix/offline_replay_v1.png)
+![replay](../figures/appendix/offline_replay_v1.png)
 
 ## 2. Cross-replay — act_v0 asked to act on V1 frames
 
@@ -42,8 +42,8 @@ cannot express finger pre-positioning at any scale, on any input.**
 | XY workspace span | 15.0 × 12.4 cm | 17.2 × 17.0 cm |
 
 37.7% of V1 frames carry gripper supervision that was *invisible* in V0's action space —
-over a third of the trajectory. ![actionspace](figures/appendix/offline_actionspace.png)
-The staircase itself: ![staircase](figures/appendix/offline_aperture_staircase.png)
+over a third of the trajectory. ![actionspace](../figures/appendix/offline_actionspace.png)
+The staircase itself: ![staircase](../figures/appendix/offline_aperture_staircase.png)
 
 ## 4. Detector gate — SAM3 vs classical HSV on recorded frames
 
@@ -64,7 +64,7 @@ objects — the V2 roadmap) not red-block performance; (b) SAM3's ~1 s latency i
 100 ms tick budget → quantifies why deployment is an end-to-end policy with **no detector
 in the loop**; (c) under heavy finger occlusion colour survives where segmentation drops —
 worth remembering when V2 objects aren't uniformly coloured.
-![detectors](figures/appendix/offline_detectors.png)
+![detectors](../figures/appendix/offline_detectors.png)
 
 ## 5. Angle-strategy gate — why minAreaRect beat PCA (now measured)
 
@@ -83,7 +83,7 @@ ill-conditioning again), while minAreaRect computed from SAM3's mask vs HSV's ma
 to **0.3° median** — the rect angle is detector-independent; the PCA angle isn't even
 self-consistent. Accuracy vs *ground-truth placed angle* still requires the live bake-off
 (`appendix_bakeoff.ipynb`).
-![agreement](figures/appendix/offline_angle_agreement.png)
+![agreement](../figures/appendix/offline_angle_agreement.png)
 
 ## 6. Reward gate + collection ledgers
 
@@ -91,7 +91,7 @@ self-consistent. Accuracy vs *ground-truth placed angle* still requires the live
 - Attempt cadence: median **54 s** → 66.7 attempts/hr (confirms the throughput claim from
   an independent ledger).
 - Slip-guard fired 0 times across the run (the incremental-lift refresh made it redundant).
-![gate](figures/appendix/offline_gate_coverage.png)
+![gate](../figures/appendix/offline_gate_coverage.png)
 
 ### 🔴 Finding A — the angle contract was never enforced as a hard reject
 **88/234 attempts were flagged `quality_issue=angle` and 86 of them were KEPT** (all at
@@ -123,13 +123,13 @@ Ledger-based per-episode ground truth is unrecoverable retroactively (recorder c
 
 Time-to-close is nearly flat across rings — consistent with the no-spatial-falloff result.
 The re-grip tax remains the dominant quality limiter (mechanical: AX-12 + 2N race).
-![mining](figures/appendix/offline_eval_mining.png)
+![mining](../figures/appendix/offline_eval_mining.png)
 
 ---
 
 ## The scoreboard — every gate as one comparison chart
 
-![scoreboard](figures/appendix/gate_scoreboard.png)
+![scoreboard](../figures/appendix/gate_scoreboard.png)
 
 ## Summary table — what moved from claim to measurement today
 
@@ -154,7 +154,7 @@ The re-grip tax remains the dominant quality limiter (mechanical: AX-12 + 2N rac
   could construct — the distribution audit and the graded hardware eval are load-bearing.
 - Wilson CIs on all headline rates in `data/paper_stats.json`; camera-ready pipeline
   figure `figures/appendix/fig1_pipeline.png`; results tables `docs/paper_results_table.{csv,tex}`;
-  full draft: **[WORKSHOP_PAPER_DRAFT.md](../archive/paper/WORKSHOP_PAPER_DRAFT.md)**.
+  full draft: **[WORKSHOP_PAPER_DRAFT.md](../../archive/paper/WORKSHOP_PAPER_DRAFT.md)**.
 
 **Still requires the arm** (live bake-off notebook): angle accuracy vs ground-truth placed
 angle, Gemini detector latency/rate leg, GraspGenX yaw comparison.

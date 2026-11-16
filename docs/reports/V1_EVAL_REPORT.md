@@ -7,8 +7,8 @@ lift-verify. Every grasp graded 0–1 (penalties: re-grips, yaw error vs block a
 outside the seated band). Hardware faults reboot-and-retry and never enter the ledger.
 Raw data: `data/v1_eval_100.json`.
 
-![heat-map](figures/v1_eval_heatmap.png)
-![summary](figures/v1_eval_summary.png)
+![heat-map](../figures/v1_eval_heatmap.png)
+![summary](../figures/v1_eval_summary.png)
 
 ## Headline
 
