@@ -17,3 +17,5 @@ was before the restructure.
 | `motor_code.py` | `src/magpie_control/motor_code.py` | Only user was `grasp.py`; import already broken on v2-dev (`from magpie.ax12 import Ax12`, no `magpie` package). ur5.py has only a commented-out import | 2.4 |
 | `grasp_runner.py` | `scripts/grasp_runner.py` | Written for `grasp_compare.ipynb`, which no longer exists; referenced only by its own docstring | 2.5 |
 | `README.md` | `src/magpie_control/README.md` | Two-line stub ("breakout of submodule for ur5 and gripper control"); the repo README covers the package | 2.6 |
+| `realsense_wrapper.py` | `src/magpie_control/realsense_wrapper.py` | Direct pyrealsense2 camera wrapper. Its only import was in utils.py's `try` block as `rsw`, which was never used; the camera runs through the ROS `realsense2_camera` node. The `rsw` lines were removed from utils.py in the same commit | 2.7 |
+| `realsense_device_manager.py` | `src/magpie_control/realsense_device_manager.py` | Used only by `realsense_wrapper.py`; the only other user of pyrealsense2, which drops out of the dependencies | 2.7 |

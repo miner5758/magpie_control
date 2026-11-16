@@ -19,10 +19,8 @@ if platform.system() == 'Linux':
 
 try:
     import rerun as rr
-    import magpie_control.realsense_wrapper as rsw
 except ImportError:
     rr = None
-    rsw = None
 
 ##### Aliases #####
 np_choice = np.random.choice

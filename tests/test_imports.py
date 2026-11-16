@@ -31,8 +31,6 @@ STRICT_MODE_VARIABLE = "MAGPIE_IMPORT_TEST_STRICT"
 
 # Top-level module names supplied by ROS 2 or by hardware SDKs. If the missing
 # module is one of these, the test skips (unless strict mode is on).
-# pyrealsense2 is deliberately NOT listed: it is a required dependency, so a
-# missing pyrealsense2 fails realsense_device_manager / realsense_wrapper.
 ENVIRONMENT_PROVIDED_MODULES = {
     # ROS 2
     "rclpy",
