@@ -20,8 +20,11 @@ import time
 
 import numpy as np
 
+from magpie_control import config as robot_config
 
-def auto_calibrate(node, sam3_query, object_name, step=0.03, z_off=0.120, verbose=True):
+
+def auto_calibrate(node, sam3_query, object_name, step=0.03,
+                   z_off=robot_config.value("camera.tcp_to_camera_z_m"), verbose=True):  # z_off default 0.120
     """Calibrate camera clocking by moving the arm ±step m in world X and Y.
 
     Args:

@@ -16,7 +16,9 @@ import tempfile
 import cv2
 import numpy as np
 
-SAM3_SOCK = '/tmp/sam3.sock'
+from magpie_control import config as robot_config
+
+SAM3_SOCK = robot_config.value("sam3.socket")  # /tmp/sam3.sock
 
 
 def sam3_query(img_rgb, query, sock_path=SAM3_SOCK):

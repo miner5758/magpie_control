@@ -41,6 +41,7 @@ from magpie_msgs.msg import DeliGraspParams
 
 from magpie_control.geometry.homog_utils import homog_xform, R_krot
 from magpie_control.geometry import poses
+from magpie_control import config as robot_config
 from magpie_control.geometry.ros_conversions import (
     pose_msg_to_matrix as _pose_msg_to_matrix,
     matrix_to_pose_msg as _matrix_to_pose_msg,
@@ -50,14 +51,14 @@ from magpie_control.hardware.gripper_arc import fingertip_drop as _gripper_drop
 # TCP-to-camera transform — matches _CAMERA_XFORM in ur5.py
 _TCP_TO_CAM = homog_xform(
     rotnMatx=R_krot([0.0, 0.0, 1.0], -np.pi / 2.0),
-    posnVctr=[0.0, 0.0, 0.120],
+    posnVctr=[0.0, 0.0, robot_config.value("camera.tcp_to_camera_z_m")],  # 0.120
 )
 
 # Distance from TCP (wrist flange) to fingertips along the tool Z axis.
 # The UR5 TCP is NOT configured to the fingertip — it is at the flange.
 # All grasp Z targets must add this offset so the fingertips land at the
 # intended height, not the wrist.
-GRIPPER_LENGTH = 0.231  # metres — wrist flange to fingertip (matches magpie_tooltip[2] in ur5.py)
+GRIPPER_LENGTH = robot_config.value("gripper.tooltip_offset_m")[2]  # 0.231 metres — wrist flange to fingertip (matches magpie_tooltip[2] in ur5.py)
 
 # Physical floor limit for the open-gripper fingertip Z (measured 2026-05-27).
 # At the lowest safe position with open gripper: TCP = 0.261 m → fingertip = 0.030 m.
@@ -291,7 +292,7 @@ class DeliGraspNode(Node):
         elif detector_type == 'gemini':
             self.get_logger().info('Gemini VLM detector selected — will use cloud vision API')
         elif detector_type == 'sam3':
-            _sock = '/tmp/sam3.sock'
+            _sock = robot_config.value("sam3.socket")  # /tmp/sam3.sock
             if os.path.exists(_sock):
                 self._sam3_sock_path = _sock
                 self.get_logger().info(f'SAM3 detector: found background server at {_sock} (warm ~1s)')

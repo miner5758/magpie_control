@@ -34,10 +34,11 @@ from magpie_control.hardware.arm_utils import RunUntilAnyT, FTCondition
 
 ##### Constants ##################################
 from magpie_control.geometry.homog_utils import homog_xform, R_krot
+from magpie_control import config as robot_config
 
 _CAMERA_XFORM = homog_xform( # TCP --to-> Camera is a rotation of -90 degrees about the z-axis
     rotnMatx = R_krot( [0.0, 0.0, 1.0], -np.pi/2.0 ),
-    posnVctr = [0.0, 0.0,  0.120]
+    posnVctr = [0.0, 0.0,  robot_config.value("camera.tcp_to_camera_z_m")]  # 0.120
     # posnVctr = [-0.0173, -0.0018,  0.0183] # 2025-02-06: This was a terrible idea
 )
 
@@ -100,7 +101,7 @@ class UR5_Interface:
         self.record_path = record_path
         self.gripClos_m = 0.002
         self.camXform   = np.eye(4)
-        self.magpie_tooltip = [0.012, 0.006, 0.231] # wrist-relative xyz tooltip offset for magpie gripper
+        self.magpie_tooltip = list(robot_config.value("gripper.tooltip_offset_m")) # [0.012, 0.006, 0.231] wrist-relative xyz tooltip offset for magpie gripper
         self.debug      = False
         self.rerun_viz  = None
         self.home       = None # initialized in start()
