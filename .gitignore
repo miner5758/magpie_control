@@ -13,3 +13,6 @@ models/
 
 # stray archives
 *.zip
+
+# per-machine editor settings (old shared copy kept in deleted/settings.json)
+.vscode/

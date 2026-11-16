@@ -20,3 +20,4 @@ was before the restructure.
 | `realsense_wrapper.py` | `src/magpie_control/realsense_wrapper.py` | Direct pyrealsense2 camera wrapper. Its only import was in utils.py's `try` block as `rsw`, which was never used; the camera runs through the ROS `realsense2_camera` node. The `rsw` lines were removed from utils.py in the same commit | 2.7 |
 | `realsense_device_manager.py` | `src/magpie_control/realsense_device_manager.py` | Used only by `realsense_wrapper.py`; the only other user of pyrealsense2, which drops out of the dependencies | 2.7 |
 | `flesh.png` | `src/magpie_control/flesh.png` | Image referenced nowhere in the repo | 2.8 |
+| `settings.json` | `.vscode/settings.json` | One machine's VS Code settings (`/home/user/...` and a Downloads folder as analysis paths). `.vscode/` is now gitignored; copy this back to `.vscode/` locally if wanted | 2.9 |
