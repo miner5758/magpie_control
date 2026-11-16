@@ -20,10 +20,8 @@ import time
 
 import numpy as np
 
-# grasp_detectors/ stays in scripts/ until rollout step 5
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'scripts'))
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'scripts', 'grasp_detectors'))
-from grasp_detectors.graspgenx_zmq import GraspGenXZMQ
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'src'))
+from magpie_control.perception.grasp_detectors.graspgenx_zmq import GraspGenXZMQ
 
 
 def vram():

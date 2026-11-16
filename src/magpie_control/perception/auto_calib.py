@@ -12,7 +12,7 @@ Two-stage search:
 
 Returns the corrected tcp_to_cam and a diagnostic dict.
 
-    from auto_calib import auto_calibrate
+    from magpie_control.perception.auto_calib import auto_calibrate
     tcp_to_cam, info = auto_calibrate(node, sam3_query, 'red cube')
 """
 
@@ -38,7 +38,7 @@ def auto_calibrate(node, sam3_query, object_name, step=0.03, z_off=0.120, verbos
         tcp_to_cam  : (4, 4) corrected extrinsic — drop-in replacement for _TCP_TO_CAM
         info        : dict with clocking_deg, match_err_px, trustworthy, measured_dX/dY
     """
-    from pointcloud_utils import project_world_to_pixel
+    from magpie_control.perception.pointcloud_utils import project_world_to_pixel
     from magpie_control.geometry.homog_utils import homog_xform, R_krot
 
     K = node.caminfo.k

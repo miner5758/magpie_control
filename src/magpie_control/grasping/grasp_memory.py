@@ -13,7 +13,7 @@ Force estimate is tracked per object with a 1-D Kalman filter:
   R      = 0.50  measurement noise (slip guard + pose variability)
 
 Usage (notebook):
-    from grasp_memory import GraspMemory
+    from magpie_control.grasping.grasp_memory import GraspMemory
     gm = GraspMemory('~/magpie_control/data/grasp_log')
 
     prior = gm.get_prior(ACTIVE, crop_rgb)      # before grasp

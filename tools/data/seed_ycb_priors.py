@@ -16,8 +16,8 @@ Initial x = F_min * 1.5  — 50% safety margin over minimum.
 
 import sys, os, json, pathlib
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'scripts'))  # grasp_memory stays in scripts/ until rollout step 5
-from grasp_memory import GraspMemory, _P0
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'src'))
+from magpie_control.grasping.grasp_memory import GraspMemory, _P0
 
 # ── YCB + common objects ──────────────────────────────────────────────────────
 # (name_lower, mass_g, mu_gripper, notes)

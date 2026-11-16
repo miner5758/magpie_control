@@ -11,19 +11,17 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from base import Grasp, GraspDetector          # noqa: E402  (when run from this dir)
 try:
-    from grasp_detectors.base import Grasp, GraspDetector  # noqa: F811
+    from magpie_control.perception.grasp_detectors.base import Grasp, GraspDetector
 except Exception:
-    pass
+    from base import Grasp, GraspDetector          # noqa: E402  (when run from this dir)
 
 
 class PCABaseline(GraspDetector):
     name = 'pca_baseline'
 
     def __init__(self):
-        from pointcloud_utils import (top_layer, analyse_pcd,
+        from magpie_control.perception.pointcloud_utils import (top_layer, analyse_pcd,
                                       grasp_rotation_matrix)
         self._top_layer = top_layer
         self._analyse = analyse_pcd

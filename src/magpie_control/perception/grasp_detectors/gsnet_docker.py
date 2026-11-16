@@ -22,7 +22,7 @@ import time
 import numpy as np
 
 try:
-    from grasp_detectors.base import Grasp, GraspDetector
+    from magpie_control.perception.grasp_detectors.base import Grasp, GraspDetector
 except Exception:
     from base import Grasp, GraspDetector
 

@@ -662,12 +662,7 @@ class DeliGraspNode(Node):
         """Build point cloud from seg_mask + depth, run PCA, return grasp_angle_deg.
         Returns None on failure (caller falls back to default orientation)."""
         try:
-            import sys as _sys
-            import os as _os
-            _scripts = _os.path.expanduser('~/magpie_control/scripts')
-            if _scripts not in _sys.path:
-                _sys.path.insert(0, _scripts)
-            from pointcloud_utils import build_segmented_pcd, denoise_pcd, analyse_pcd
+            from magpie_control.perception.pointcloud_utils import build_segmented_pcd, denoise_pcd, analyse_pcd
             k = self.camera_info.k
             pts_raw, pcd_raw = build_segmented_pcd(
                 seg_mask, self.depth_image, k, self.tcp_matrix, _TCP_TO_CAM)
