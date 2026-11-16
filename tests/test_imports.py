@@ -10,8 +10,9 @@ robot PC, set MAGPIE_IMPORT_TEST_STRICT=1 so nothing may skip:
 
     MAGPIE_IMPORT_TEST_STRICT=1 python3 -m pytest tests/test_imports.py -v -rs
 
-scripts/ is not a package yet and several of its files run code at import, so
-those files are only compiled (syntax check), never imported or executed.
+scripts/, tools/ and servers/ hold hand-run scripts and servers, many of which
+run code at import, so their .py files are only compiled (syntax check), never
+imported or executed.
 """
 import importlib
 import os
@@ -25,7 +26,7 @@ os.environ.setdefault("MPLBACKEND", "Agg")
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCE_ROOT = REPO_ROOT / "src"
 PACKAGE_ROOT = SOURCE_ROOT / "magpie_control"
-SCRIPTS_ROOT = REPO_ROOT / "scripts"
+COMPILE_ONLY_ROOTS = [REPO_ROOT / "scripts", REPO_ROOT / "tools", REPO_ROOT / "servers"]
 
 STRICT_MODE_VARIABLE = "MAGPIE_IMPORT_TEST_STRICT"
 
@@ -94,10 +95,11 @@ def build_module_params():
 
 def discover_script_files():
     script_paths = []
-    for script_path in sorted(SCRIPTS_ROOT.rglob("*.py")):
-        if "__pycache__" in script_path.parts:
-            continue
-        script_paths.append(script_path.relative_to(REPO_ROOT).as_posix())
+    for compile_root in COMPILE_ONLY_ROOTS:
+        for script_path in sorted(compile_root.rglob("*.py")):
+            if "__pycache__" in script_path.parts:
+                continue
+            script_paths.append(script_path.relative_to(REPO_ROOT).as_posix())
     return script_paths
 
 
