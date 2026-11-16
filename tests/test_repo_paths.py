@@ -41,6 +41,27 @@ def tracked_files():
     return listing.splitlines()
 
 
+def tracked_repo_paths():
+    """Every tracked file, plus every folder that contains one.
+
+    Existence is judged against git, not the disk, so an untracked leftover
+    (such as a __pycache__ folder in a directory whose files all moved) cannot
+    make a vanished path look present.
+    """
+    listing = subprocess.run(
+        ["git", "ls-files"],
+        cwd=REPO_ROOT, capture_output=True, text=True, check=True,
+    ).stdout
+    tracked_paths = set()
+    for tracked_file in listing.splitlines():
+        tracked_paths.add(tracked_file)
+        parent = pathlib.PurePosixPath(tracked_file).parent
+        while str(parent) != ".":
+            tracked_paths.add(str(parent))
+            parent = parent.parent
+    return tracked_paths
+
+
 def file_text(relative_path):
     full_path = REPO_ROOT / relative_path
     if full_path.suffix == ".ipynb":
@@ -89,8 +110,8 @@ def build_path_params():
 
 @pytest.mark.parametrize("referenced_path", build_path_params())
 def test_checkout_path_exists(referenced_path):
-    assert (REPO_ROOT / referenced_path).exists(), (
-        f"~/magpie_control/{referenced_path} is referenced but does not exist in this checkout"
+    assert referenced_path in tracked_repo_paths(), (
+        f"~/magpie_control/{referenced_path} is referenced but is not tracked in this checkout"
     )
 
 
@@ -100,6 +121,6 @@ def test_known_missing_paths_are_still_referenced_and_missing():
         assert known_path in references, (
             f"{known_path} is no longer referenced; remove it from KNOWN_MISSING_PATHS"
         )
-        assert not (REPO_ROOT / known_path).exists(), (
+        assert known_path not in tracked_repo_paths(), (
             f"{known_path} exists now; remove it from KNOWN_MISSING_PATHS"
         )
