@@ -42,3 +42,4 @@ Restoring the stub also means putting these back:
       enable: false
       auto_detect_ports: true
   ```
+| `requirements.txt` | `requirements.txt` | Replaced by `pyproject.toml` + `uv.lock` (step 2.11). Its torch-index and SAM3-venv notes moved to the README's Installation section. Its numpy<2 / matplotlib 3.7.5 / spatialmath 1.0.0 pins were unsatisfiable with lerobot 0.4.4 | 2.12 |

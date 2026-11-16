@@ -679,6 +679,28 @@ cd magpie_control
 pip install . --user
 ```
 
+All Python dependencies are in `pyproject.toml` (locked in `uv.lock`); `requirements.txt` is retired. The core install covers the drivers and nodes. The V2 notebook also needs the optional groups:
+
+```bash
+pip install ".[perception,vlm,recording,dev]" --user
+```
+
+`legacy` is only for `deligrasp_node.py` (not used by V2). It pulls in `opencv-python`, which replaces the headless `cv2`, so keep it out of the V2 environment.
+
+PyTorch (`perception` group). For GPU-accelerated Grounding DINO (RTX 2070 / CUDA 12.x), or CPU-only:
+
+```bash
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128   # GPU
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu     # CPU-only
+```
+
+SAM3 runs in its own Python 3.12 venv. Its packages must NOT go into the ROS environment:
+
+```bash
+python3.12 -m venv ~/sam3_env
+~/sam3_env/bin/pip install -r sam3_requirements.txt
+```
+
 Build ROS2 packages:
 
 ```bash
