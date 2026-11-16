@@ -1,7 +1,7 @@
 # V1.1 — The 0° Fix: root cause, patch, and execution plan
 
 *2026-07-13. Companion: [V1_EVAL_REPORT.md](V1_EVAL_REPORT.md) (the failures),
-[OFFLINE_TEST_REPORT.md](OFFLINE_TEST_REPORT.md) (Findings A–C).*
+[OFFLINE_TEST_REPORT.md](2026-07-13_OFFLINE_TEST_REPORT.md) (Findings A–C).*
 
 ## Root cause (found at the line level)
 
