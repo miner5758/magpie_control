@@ -1,0 +1,76 @@
+"""config/robot.yaml must hold exactly the literals it replaced (rollout step 6).
+
+Each expected value below is copied from the code that used to hard-code it.
+If a value here changes, robot behaviour changes: that is a behaviour commit,
+not a restructure, and this test must be updated in that same commit.
+"""
+import pytest
+
+from magpie_control import config
+
+EXPECTED_VALUES = {
+    # ur5.py magpie_tooltip; z = deligrasp_node GRIPPER_LENGTH and notebook GRIPPER_LEN
+    "gripper.tooltip_offset_m": [0.012, 0.006, 0.231],
+    # ur5.py _CAMERA_XFORM, deligrasp_node _TCP_TO_CAM, auto_calib z_off default
+    "camera.tcp_to_camera_z_m": 0.120,
+    # notebook cell 5 _TCP_TO_CAM (0.120 + 0.024 measured mount error)
+    "camera.tcp_to_camera_z_measured_m": 0.144,
+    # notebook cell 7 CANON_HOME_VEC and cell 8 _CANON_HOME_VEC
+    "arm.home_pose_vec": [-0.1696, -0.5568, 0.4071, -3.1184, 0.0469, -0.0387],
+    # notebook cell 5 SAM3_SOCK, sam3_client, deligrasp_node
+    "sam3.socket": "/tmp/sam3.sock",
+    # deligrasp_node SAM3 launch
+    "sam3.python": "~/sam3_env/bin/python3",
+    "sam3.script": "~/magpie_control/servers/sam3/sam3_infer.py",
+    # data paths used by package and tools code
+    "paths.data": "~/magpie_control/data",
+    "paths.grasp_log": "~/magpie_control/data/grasp_log",
+    "paths.lerobot_magpie": "~/magpie_control/data/lerobot_magpie",
+    "paths.lerobot_v1": "~/magpie_control/data/lerobot_v1",
+    "paths.scenes": "~/magpie_control/data/scenes",
+    "paths.gsnet_io": "~/magpie_control/data/gsnet_io",
+    "paths.gsnet_weights": "~/GSNetModels/graspness_realsense.tar",
+    # slip_guard_node sys.path list
+    "ros.python_paths": [
+        "/opt/ros/humble/local/lib/python3.10/dist-packages",
+        "/home/user/ws_ctrl/install/magpie_control/lib/python3.10/site-packages",
+        "/home/user/ws_ctrl/install/magpie_msgs/local/lib/python3.10/dist-packages",
+    ],
+}
+
+
+@pytest.mark.parametrize("dotted_key", sorted(EXPECTED_VALUES))
+def test_value_equals_the_literal_it_replaced(dotted_key):
+    assert config.value(dotted_key) == EXPECTED_VALUES[dotted_key]
+
+
+def test_config_is_read_from_this_checkout():
+    assert config.CONFIG_PATH.resolve() == (config.pathlib.Path(__file__).resolve().parents[1]
+                                            / "config" / "robot.yaml")
+
+
+def test_environment_variable_takes_precedence(tmp_path, monkeypatch):
+    override = tmp_path / "robot.yaml"
+    override.write_text("sam3:\n  socket: /tmp/other.sock\n", encoding="utf-8")
+    monkeypatch.setenv(config.CONFIG_ENV_VARIABLE, str(override))
+    found = config.find_config_path()
+    assert found == override
+    assert config.load_config(found)["sam3"]["socket"] == "/tmp/other.sock"
+
+
+def test_missing_config_fails_loudly(tmp_path, monkeypatch):
+    missing = tmp_path / "nowhere" / "robot.yaml"
+    monkeypatch.setattr(config, "candidate_config_paths", lambda_free_candidates(missing))
+    with pytest.raises(FileNotFoundError):
+        config.find_config_path()
+
+
+def test_unknown_key_raises():
+    with pytest.raises(KeyError):
+        config.value("gripper.no_such_key")
+
+
+def lambda_free_candidates(path):
+    def candidates():
+        return [path]
+    return candidates

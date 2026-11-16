@@ -18,8 +18,8 @@ import subprocess
 import pytest
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
-SCANNED_ROOTS = ["src", "scripts", "tools", "servers", "cluster", "notebooks"]
-SCANNED_SUFFIXES = {".py", ".sh", ".slurm", ".ipynb", ".rules", ".md", ".txt", ""}
+SCANNED_ROOTS = ["src", "scripts", "tools", "servers", "cluster", "notebooks", "config"]
+SCANNED_SUFFIXES = {".py", ".sh", ".slurm", ".ipynb", ".rules", ".md", ".txt", ".yaml", ""}
 CHECKOUT_PATH = re.compile(r"(?:~|\$HOME|\$\{HOME\}|/home/user)/magpie_control/([A-Za-z0-9_./{}$*-]+)")
 GITIGNORED_TOP_LEVEL = {"data", "models"}
 RUNTIME_MARKERS = ("{", "$", "*")

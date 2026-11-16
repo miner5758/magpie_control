@@ -38,6 +38,8 @@ dependencies = [
   # v2/grasp_ladder.py (cv2)
   'matplotlib',  # 3.7.5 pin dropped: it requires numpy<2
   'opencv-python-headless>=4.8',
+  # config/robot.yaml loader (magpie_control.config); ROS ships python3-yaml
+  'pyyaml',
 ]
 
 [project.optional-dependencies]

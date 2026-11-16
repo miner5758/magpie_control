@@ -1,0 +1,50 @@
+# Auto-Grasp robot constants and machine paths: the one place they are written.
+#
+# Read by magpie_control.config (src/magpie_control/config.py), which looks for
+# this file at $MAGPIE_ROBOT_CONFIG, then in the checkout (config/robot.yaml),
+# then in the colcon share directory (setup.py installs config/*.yaml there).
+#
+# Created in rollout step 6 of the Restructure Plan. Every value is the literal
+# it replaced; tests/test_config.py pins them. Paths are stored exactly as the
+# code wrote them (unexpanded "~"): callers expand them as before.
+#
+# Not here yet: the notebook's other machine paths (they move with their cells
+# in rollout steps 8-9), and shell scripts in cluster/, tools/setup/ and
+# servers/, which cannot read YAML.
+
+gripper:
+  # Wrist-flange-relative xyz offset of the MAGPIE fingertip (metres). The z
+  # component is the fingertip length (0.231 m) used by ur5.py,
+  # deligrasp_node.py and the notebook.
+  tooltip_offset_m: [0.012, 0.006, 0.231]
+
+camera:
+  # TCP-to-camera z offset (metres). Two values are in use and choosing one is
+  # a behaviour change, parked by the plan:
+  tcp_to_camera_z_m: 0.120            # ur5.py, deligrasp_node.py, auto_calib default
+  tcp_to_camera_z_measured_m: 0.144   # notebook cell 5: 0.120 + 0.024 measured mount error
+
+arm:
+  # Canonical home pose [x, y, z, rx, ry, rz] (metres, rotation vector).
+  home_pose_vec: [-0.1696, -0.5568, 0.4071, -3.1184, 0.0469, -0.0387]
+
+sam3:
+  socket: /tmp/sam3.sock
+  python: ~/sam3_env/bin/python3
+  script: ~/magpie_control/servers/sam3/sam3_infer.py
+
+paths:
+  data: ~/magpie_control/data
+  grasp_log: ~/magpie_control/data/grasp_log
+  lerobot_magpie: ~/magpie_control/data/lerobot_magpie
+  lerobot_v1: ~/magpie_control/data/lerobot_v1
+  scenes: ~/magpie_control/data/scenes
+  gsnet_io: ~/magpie_control/data/gsnet_io
+  gsnet_weights: ~/GSNetModels/graspness_realsense.tar
+
+ros:
+  # Added to sys.path by the slip guard node before it imports rclpy.
+  python_paths:
+    - /opt/ros/humble/local/lib/python3.10/dist-packages
+    - /home/user/ws_ctrl/install/magpie_control/lib/python3.10/site-packages
+    - /home/user/ws_ctrl/install/magpie_msgs/local/lib/python3.10/dist-packages
