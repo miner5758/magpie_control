@@ -132,7 +132,6 @@
 <table>
   <tr><th>Folder</th><th>What it holds</th></tr>
   <tr><td><a href="../src/magpie_control/">src/magpie_control/</a></td><td>The Python package: drivers (UR5, gripper, F/T), ROS 2 nodes, and the V2 decision modules in <code>v2/</code></td></tr>
-  <tr><td><a href="../scripts/">scripts/</a></td><td>Library modules the notebook imports (<code>pointcloud_utils</code>, <code>grasp_memory</code>, <code>vla_recorder</code>, <code>auto_calib</code>), the slip-guard node and the grasp-detector clients; they move into the package in step 5</td></tr>
   <tr><td><a href="../servers/">servers/</a></td><td>Model servers that run in their own environments: <a href="../servers/sam3/">sam3/</a> (segmentation, own Python 3.12 venv) and <a href="../servers/graspgenx/">graspgenx/</a> (grasp poses); <a href="../servers/README.md">README</a> covers the pattern and the other detectors</td></tr>
   <tr><td><a href="../tools/">tools/</a></td><td>Run by hand, never imported: <a href="../tools/setup/">setup/</a> (udev rule, F/T and gripper bring-up, AX-12 setup), <a href="../tools/data/">data/</a> (grasp-memory reset and seeding, ablation datasets), <a href="../tools/diagnostics/">diagnostics/</a> (poll rates, GPU reaper, Rerun viewer, V2 self-test, detector smoke tests)</td></tr>
   <tr><td><a href="../cluster/">cluster/</a></td><td>DeltaAI jobs: dataset push scripts, Slurm training jobs, the overnight train cycle</td></tr>

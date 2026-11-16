@@ -1,6 +1,9 @@
 """
 DeliGrasp ROS2 Node - Perception-driven grasping pipeline
 
+LEGACY: the V2 Auto-Grasp pipeline (notebooks/v2_collect.ipynb) does not use
+this node. It is kept, unchanged, for the original DeliGrasp workflow.
+
 Pipeline per grasp:
   1. Detect object in color image (Grounding DINO)
   2. Get 3D position from depth image + camera intrinsics

@@ -16,7 +16,6 @@ setup(
         ('share/' + package_name, ['package.xml']),
         (os.path.join('share', package_name, 'launch'), glob('launch/*.launch.py')),
         (os.path.join('share', package_name, 'config'), glob('config/*.yaml')),
-        (os.path.join('lib', package_name), glob('scripts/*')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -27,10 +26,11 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'gripper_node = magpie_control.gripper_node:main',
-            'ft_sensor_node = magpie_control.ft_sensor_node:main',
-            'ur5_node = magpie_control.ur5_node:main',
-            'deligrasp_node = magpie_control.deligrasp_node:main',
+            'gripper_node = magpie_control.nodes.gripper_node:main',
+            'ft_sensor_node = magpie_control.nodes.ft_sensor_node:main',
+            'ur5_node = magpie_control.nodes.ur5_node:main',
+            'deligrasp_node = magpie_control.nodes.deligrasp_node:main',
+            'slip_guard_node = magpie_control.nodes.slip_guard_node:main',
         ],
     },
 )
