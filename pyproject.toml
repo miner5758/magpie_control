@@ -16,17 +16,64 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
 ]
+# ROS 2 packages (rclpy, *_msgs, cv_bridge, launch, magpie_msgs) are not pip
+# packages; they come from ROS and belong in package.xml.
 dependencies = [
-  'dynamixel_sdk',
-  'numpy',
-  'spatialmath-python',
+  'dynamixel-sdk==3.7.31',
+  'ur-rtde==1.5.7',
+  'pyserial==3.5',
+  # numpy 2: lerobot 0.4.4 -> rerun-sdk 0.24-0.26 requires numpy>=2.
+  # requirements.txt's old <2 cap (for SAM3) no longer applies: SAM3 has its
+  # own venv. Verify these pins against the robot's pip freeze.
+  'numpy>=1.24',
+  # 1.0.0 (requirements.txt) breaks on numpy 2; 1.1.15 is what the previous
+  # v2-dev uv.lock used with numpy 2
+  'spatialmath-python==1.1.15',
+  'splines>=0.2',
   'anyskin',
-  'splines',
-  'Pillow',
+  'Pillow>=9.1',
+  'psutil>=5.0',
   'scipy',
-  'ur_rtde',
-  'pyserial',
-  'psutil',
+  # imported at module top level by package modules: gripper.py (matplotlib),
+  # v2/grasp_ladder.py (cv2)
+  'matplotlib',  # 3.7.5 pin dropped: it requires numpy<2
+  'opencv-python-headless>=4.8',
+]
+
+[project.optional-dependencies]
+# point clouds, grasp memory, grasp-detector clients (scripts/, notebook)
+perception = [
+  'open3d==0.17.0',
+  'scikit-learn',
+  'torch',
+  'torchvision',
+  'pyzmq',
+  'msgpack',
+  'msgpack-numpy',
+]
+# every Gemini call, and the prompts (pinned: a prompt edit must not silently
+# change robot behaviour)
+vlm = [
+  'google-genai>=1.0',
+  'magpie_prompts @ git+https://github.com/correlllab/magpie_prompts@9e130dae8cdfb86a03c8efb1cc7742e3b7f76c6b',
+]
+# VLA recording, rerun viewer, dataset audit (cluster guide requires lerobot 0.4.4)
+recording = [
+  'lerobot==0.4.4',
+  'rerun-sdk',
+  'pandas',
+  'pyarrow',
+]
+# deligrasp_node.py only (not used by V2)
+legacy = [
+  'openai',
+  'transformers>=4.44.0',
+  'magpie_perception @ git+https://github.com/correlllab/magpie_perception@fd6668bccfad083328497fe1debc19f6e33b1e8d',
+]
+dev = [
+  'pytest',
+  'nbstripout>=0.6',
+  'ipykernel',
 ]
 
 [tool.pytest.ini_options]
