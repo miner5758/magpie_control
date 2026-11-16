@@ -20,7 +20,7 @@ where you substitute your own values; everything else is the lab's real setup.*
 | Account string | run `accounts` on DeltaAI (looks like `abcd-dtai-gh`; ours: `bgcd-dtai-gh`) |
 | Dataset (local) | `~/magpie_control/data/lerobot_v0` for V0 (LeRobot v0.4.4 format; V1: `lerobot_v1`) |
 | lerobot version | **must be `0.4.4` on the cluster**: the same version that wrote the dataset |
-| Scripts in this repo | `scripts/nsf_push_v0.sh` / `nsf_push_v1.sh`, `scripts/nsf_train_v0.slurm` / `nsf_train_v1.slurm`, `scripts/auto_train_cycle.sh` |
+| Scripts in this repo | `cluster/nsf_push_v0.sh` / `nsf_push_v1.sh`, `cluster/nsf_train_v0.slurm` / `nsf_train_v1.slurm`, `cluster/auto_train_cycle.sh` |
 
 ---
 
@@ -117,7 +117,7 @@ Always transfer from the machine that owns the data. The repo's push script does
 (`nsf_push_v1.sh` for V1):
 
 ```bash
-bash ~/magpie_control/scripts/nsf_push_v0.sh
+bash ~/magpie_control/cluster/nsf_push_v0.sh
 ```
 
 - First time: answer `yes` to the host-key prompt, then password + Duo.
@@ -209,7 +209,7 @@ s = ds[0]; print('sample OK')"
 
 ## Step 7 — Write the job script
 
-Copy `~/magpie_control/scripts/nsf_train_v0.slurm` (or `nsf_train_v1.slurm`) from the lab PC
+Copy `~/magpie_control/cluster/nsf_train_v0.slurm` (or `nsf_train_v1.slurm`) from the lab PC
 to DeltaAI (`scp` it, or nano + paste) and edit its `#SBATCH --account=` line with your
 string from Step 2.
 
@@ -381,7 +381,7 @@ motion/tick, orientation within 35° of start, gripper edge-triggered. Interrupt
 
 ```bash
 ssh deltaai exit          # morning: Duo once (Step 3 tunnel now alive 12h)
-nohup bash scripts/auto_train_cycle.sh v1 150000 > /tmp/train.log 2>&1 &
+nohup bash cluster/auto_train_cycle.sh v1 150000 > /tmp/train.log 2>&1 &
 ```
 
 | Component | Meaning |

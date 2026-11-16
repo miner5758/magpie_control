@@ -11,7 +11,7 @@
 #          ControlPersist 12h
 #          ServerAliveInterval 60
 #   2. Before leaving: `ssh deltaai exit`  (password + Duo ONCE — socket then persists 12h)
-#   3. Then:  nohup bash scripts/auto_train_cycle.sh v1 150000 > /tmp/auto_train.log 2>&1 &
+#   3. Then:  nohup bash cluster/auto_train_cycle.sh v1 150000 > /tmp/auto_train.log 2>&1 &
 #
 # Usage: auto_train_cycle.sh <tag> [steps]     e.g.  auto_train_cycle.sh v1 150000
 set -euo pipefail
