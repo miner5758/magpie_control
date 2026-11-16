@@ -304,8 +304,8 @@ class DeliGraspNode(Node):
 
     def _start_sam3_server(self):
         """Launch sam3_infer.py --server and block until it prints {"status": "ready"}."""
-        sam3_python = os.path.expanduser('~/sam3_env/bin/python3')
-        sam3_script = os.path.expanduser('~/magpie_control/servers/sam3/sam3_infer.py')
+        sam3_python = os.path.expanduser(robot_config.value('sam3.python'))  # ~/sam3_env/bin/python3
+        sam3_script = os.path.expanduser(robot_config.value('sam3.script'))  # ~/magpie_control/servers/sam3/sam3_infer.py
         self._sam3_proc = subprocess.Popen(
             [sam3_python, sam3_script, '--server'],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE,

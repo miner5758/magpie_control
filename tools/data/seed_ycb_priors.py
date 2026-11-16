@@ -18,6 +18,7 @@ import sys, os, json, pathlib
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'src'))
 from magpie_control.grasping.grasp_memory import GraspMemory, _P0
+from magpie_control import config as robot_config
 
 # ── YCB + common objects ──────────────────────────────────────────────────────
 # (name_lower, mass_g, mu_gripper, notes)
@@ -84,7 +85,7 @@ def compute_initial_force(mass_g: float, mu: float) -> float:
     return float(min(max(f_min * 1.5, 0.5), 16.0))
 
 
-def seed(data_dir: str = '~/magpie_control/data/grasp_log',
+def seed(data_dir: str = robot_config.value('paths.grasp_log'),  # ~/magpie_control/data/grasp_log
          dry_run: bool = False):
     gm = GraspMemory(data_dir)
     priors_path = pathlib.Path(data_dir).expanduser() / 'force_priors.json'
@@ -117,7 +118,7 @@ def seed(data_dir: str = '~/magpie_control/data/grasp_log',
 if __name__ == '__main__':
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument('--data-dir', default='~/magpie_control/data/grasp_log')
+    ap.add_argument('--data-dir', default=robot_config.value('paths.grasp_log'))  # ~/magpie_control/data/grasp_log
     ap.add_argument('--dry-run', action='store_true')
     args = ap.parse_args()
     seed(args.data_dir, args.dry_run)

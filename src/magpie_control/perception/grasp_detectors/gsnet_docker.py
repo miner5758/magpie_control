@@ -21,6 +21,8 @@ import time
 
 import numpy as np
 
+from magpie_control import config as robot_config
+
 try:
     from magpie_control.perception.grasp_detectors.base import Grasp, GraspDetector
 except Exception:
@@ -31,8 +33,8 @@ class GSNetDocker(GraspDetector):
     name = 'gsnet'
 
     def __init__(self, image='gsnet:latest',
-                 io_dir='~/magpie_control/data/gsnet_io',
-                 weights='~/GSNetModels/graspness_realsense.tar',
+                 io_dir=robot_config.value('paths.gsnet_io'),  # ~/magpie_control/data/gsnet_io
+                 weights=robot_config.value('paths.gsnet_weights'),  # ~/GSNetModels/graspness_realsense.tar
                  topk=20, num_point=15000,
                  docker_wrap='sg docker -c', timeout=300):
         # docker_wrap: the magpie process isn't in the docker group at process-tree

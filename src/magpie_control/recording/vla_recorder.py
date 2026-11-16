@@ -41,6 +41,7 @@ try:
     import cv2
 except Exception:                                   # pragma: no cover
     cv2 = None
+from magpie_control import config as robot_config
 from magpie_control.geometry.ros_conversions import (
     rotvec_from_matrix as _rotvec,
     quat_to_axisangle as _quat_to_rotvec,
@@ -127,7 +128,7 @@ class _RecorderNode:
 
 
 class VLARecorder:
-    def __init__(self, node, root='~/magpie_control/data/lerobot_magpie',
+    def __init__(self, node, root=robot_config.value('paths.lerobot_magpie'),  # ~/magpie_control/data/lerobot_magpie
                  repo_id='magpie/grasp', fps=10, cam='wrist', own_node=True,
                  rerun=None, trim_static=False):
         self.node     = node          # kernel node (fallback source)

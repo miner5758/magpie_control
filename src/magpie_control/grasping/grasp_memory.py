@@ -27,6 +27,8 @@ import time
 
 import numpy as np
 
+from magpie_control import config as robot_config
+
 # ── Kalman constants ──────────────────────────────────────────────────────────
 _Q = 0.25   # process noise  (N²) — how much force varies between placements
 _R = 0.50   # measurement noise (N²) — slip-guard + placement variability
@@ -88,7 +90,7 @@ def _embed_histogram(image_rgb: np.ndarray) -> np.ndarray:
 
 
 class GraspMemory:
-    def __init__(self, data_dir: str = '~/magpie_control/data/grasp_log'):
+    def __init__(self, data_dir: str = robot_config.value('paths.grasp_log')):  # ~/magpie_control/data/grasp_log
         self._dir = pathlib.Path(data_dir).expanduser()
         self._dir.mkdir(parents=True, exist_ok=True)
 

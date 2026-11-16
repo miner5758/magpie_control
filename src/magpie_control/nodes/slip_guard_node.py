@@ -27,11 +27,11 @@ Events:       /slip_guard/events  (String)
 import sys, os, time
 import numpy as np
 
-for _p in [
-    '/opt/ros/humble/local/lib/python3.10/dist-packages',
-    '/home/user/ws_ctrl/install/magpie_control/lib/python3.10/site-packages',
-    '/home/user/ws_ctrl/install/magpie_msgs/local/lib/python3.10/dist-packages',
-]:
+from magpie_control import config as robot_config
+
+# /opt/ros/humble/local/lib/python3.10/dist-packages, /home/user/ws_ctrl/install/magpie_control/...,
+# /home/user/ws_ctrl/install/magpie_msgs/... (config/robot.yaml: ros.python_paths)
+for _p in robot_config.value('ros.python_paths'):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 

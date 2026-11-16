@@ -20,6 +20,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'src'))
 from magpie_control.perception.grasp_detectors.gsnet_docker import GSNetDocker
+from magpie_control import config as robot_config
 
 
 def vram():
@@ -33,7 +34,7 @@ def vram():
 
 def get_scene():
     arg = sys.argv[1] if len(sys.argv) > 1 else None
-    npys = sorted(glob.glob(os.path.expanduser('~/magpie_control/data/scenes/*.npy')))
+    npys = sorted(glob.glob(os.path.expanduser(robot_config.value('paths.scenes') + '/*.npy')))
     if arg and os.path.exists(arg):
         return np.load(arg), arg
     if npys:

@@ -20,6 +20,8 @@ import socket
 
 import numpy as np
 
+from magpie_control import config as robot_config
+
 try:
     from magpie_control.perception.grasp_detectors.base import Grasp, GraspDetector
 except Exception:
@@ -85,7 +87,7 @@ def graspgenx(host='localhost', port=5557, gripper_name='magpie'):
     return GraspGenXZMQ(host=host, port=port, gripper_name=gripper_name)
 
 
-def gsnet(image='gsnet:latest', weights='~/GSNetModels/graspness_realsense.tar'):
+def gsnet(image='gsnet:latest', weights=robot_config.value('paths.gsnet_weights')):  # ~/GSNetModels/graspness_realsense.tar
     """GSNet/graspness (open core of AnyGrasp) runs COLD-START in docker — a one-shot
     `docker run --rm` per grasp, so it never shares VRAM with SAM3. See GSNetDocker."""
     try:
