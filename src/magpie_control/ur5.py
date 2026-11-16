@@ -24,16 +24,16 @@ import rtde_receive
 import serial.tools.list_ports
 # from magpie.motor_code import Motors
 from magpie_control.gripper import Gripper
-from magpie_control.utils import transform_6d
+from magpie_control.geometry.utils import transform_6d
 # Poses is from rmlib and used for converting between 4 x 4 homogenous pose and 6 element vector representation (x,y,z,rx,ry,rz)
-from magpie_control import poses
+from magpie_control.geometry import poses
 
 # FT Sensor
 from magpie_control.ft_sensor import OptoForceCmd, OptoForce
 from magpie_control.arm_utils import RunUntilAnyT, FTCondition
 
 ##### Constants ##################################
-from magpie_control.homog_utils import homog_xform, R_krot
+from magpie_control.geometry.homog_utils import homog_xform, R_krot
 
 _CAMERA_XFORM = homog_xform( # TCP --to-> Camera is a rotation of -90 degrees about the z-axis
     rotnMatx = R_krot( [0.0, 0.0, 1.0], -np.pi/2.0 ),

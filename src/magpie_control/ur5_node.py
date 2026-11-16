@@ -14,7 +14,7 @@ from std_srvs.srv import Trigger
 from magpie_msgs.srv import MoveJoint, MoveLinear, GetPose, SetSpeed
 
 from magpie_control.ur5 import UR5_Interface
-from magpie_control import poses
+from magpie_control.geometry import poses
 
 # servoJ/servoL defaults — per SDU Robotics RTDE API
 # time: duration each call blocks (s) — match your publish rate (0.002 = 500 Hz)

@@ -39,7 +39,7 @@ def auto_calibrate(node, sam3_query, object_name, step=0.03, z_off=0.120, verbos
         info        : dict with clocking_deg, match_err_px, trustworthy, measured_dX/dY
     """
     from pointcloud_utils import project_world_to_pixel
-    from magpie_control.homog_utils import homog_xform, R_krot
+    from magpie_control.geometry.homog_utils import homog_xform, R_krot
 
     K = node.caminfo.k
     fx, fy, cx, cy = K[0], K[4], K[2], K[5]

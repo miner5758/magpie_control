@@ -6,7 +6,7 @@ from numpy import sqrt
 from splines.quaternion import Quaternion
 
 
-from magpie_control.utils import skew_sym, vec_unit
+from magpie_control.geometry.utils import skew_sym, vec_unit
 
 
 

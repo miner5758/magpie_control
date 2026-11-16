@@ -118,7 +118,7 @@ class _RecorderNode:
         self._spin_thread.start()
 
     def _tcp_cb(self, m):
-        from magpie_control import poses
+        from magpie_control.geometry import poses
         p = m.pose
         rv = _quat_to_rotvec(p.orientation.w, p.orientation.x,
                              p.orientation.y, p.orientation.z)
