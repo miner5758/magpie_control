@@ -13,3 +13,5 @@ was before the restructure.
 | `gripper_node` | `scripts/gripper_node` | 7-line wrapper duplicating the `gripper_node` console_scripts entry point in setup.py | 2.2 |
 | `ft_sensor_node` | `scripts/ft_sensor_node` | 7-line wrapper duplicating the `ft_sensor_node` console_scripts entry point in setup.py | 2.2 |
 | `BT.py` | `src/magpie_control/BT.py` | Behaviour-tree helpers (522 lines); imported by nothing; only user of py-trees | 2.3 |
+| `grasp.py` | `src/magpie_control/grasp.py` | Imported by nothing; import already broken on v2-dev (imports `motor_code` and a nonexistent `gripper.gr`) | 2.4 |
+| `motor_code.py` | `src/magpie_control/motor_code.py` | Only user was `grasp.py`; import already broken on v2-dev (`from magpie.ax12 import Ax12`, no `magpie` package). ur5.py has only a commented-out import | 2.4 |

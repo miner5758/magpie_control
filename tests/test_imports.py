@@ -52,17 +52,11 @@ ENVIRONMENT_PROVIDED_MODULES = {
     "serial",
 }
 
-# Imports already broken on v2-dev at 4d3fa39 (tag pre-cleanup). Recorded here,
-# NOT fixed. Rollout step 2 deletes both files; remove these entries then.
-# xfail is strict: if one of these starts importing, the test fails.
-KNOWN_IMPORT_FAILURES = {
-    # motor_code.py line 5: `from magpie.ax12 import Ax12` -- there is no
-    # `magpie` package (the driver lives at magpie_control.ax12).
-    "magpie_control.motor_code": "imports magpie.ax12; no 'magpie' package exists",
-    # grasp.py line 3 imports the broken motor_code above, and line 10 does
-    # `from magpie_control.gripper import gr`, but gripper.py defines no `gr`.
-    "magpie_control.grasp": "imports broken motor_code, and 'gr' which gripper.py does not define",
-}
+# Modules whose import is known to be broken, recorded here instead of fixed:
+# {module name: reason}. Each becomes a strict xfail, so the test fails if one
+# starts importing. Currently none: the two broken on v2-dev (grasp,
+# motor_code) were retired to deleted/ in rollout step 2.4.
+KNOWN_IMPORT_FAILURES = {}
 
 
 def strict_mode_enabled():
