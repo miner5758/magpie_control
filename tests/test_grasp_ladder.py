@@ -1,10 +1,7 @@
 """Unit tests for the V2 shape-gated grasp ladder (pytest or plain python)."""
-import sys, os
 import numpy as np
 import cv2
-
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
-from magpie_control.v2.grasp_ladder import propose, RECT_GATE
+from magpie_control.grasping.grasp_ladder import propose, RECT_GATE
 
 
 def _ang_close(a, b, tol):

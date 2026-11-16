@@ -1,7 +1,5 @@
-import sys, os
 import numpy as np, cv2
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
-from magpie_control.v2.grasp_planner import plan, GraspPlan
+from magpie_control.grasping.grasp_planner import plan, GraspPlan
 
 
 def _bar(angle=0, long=200, short=50):

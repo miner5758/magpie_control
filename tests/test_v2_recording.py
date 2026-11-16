@@ -1,11 +1,8 @@
 """Tests for V2 state_builder (wrist_fz fix) + deformation_check."""
-import sys, os
 import numpy as np
-
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
-from magpie_control.v2.state_builder import (
+from magpie_control.recording.state_builder import (
     build_state, wrist_fz_from_wrench, fz_is_live, STATE_DIM, STATE_NAMES)
-from magpie_control.v2.deformation_check import assess
+from magpie_control.grasping.deformation_check import assess
 
 
 # ---- state_builder ----

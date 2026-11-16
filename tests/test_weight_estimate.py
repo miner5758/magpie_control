@@ -1,6 +1,4 @@
-import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
-from magpie_control.v2.weight_estimate import weight_from_fz, assess, reconcile_force
+from magpie_control.grasping.weight_estimate import weight_from_fz, assess, reconcile_force
 
 
 def test_weight_sign_convention():

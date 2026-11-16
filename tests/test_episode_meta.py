@@ -1,6 +1,4 @@
-import sys, os
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
-from magpie_control.v2.episode_meta import EpisodeMeta, PHASES
+from magpie_control.recording.episode_meta import EpisodeMeta, PHASES
 
 
 def test_phase_flow():
