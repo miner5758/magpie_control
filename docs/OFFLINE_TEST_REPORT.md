@@ -154,7 +154,7 @@ The re-grip tax remains the dominant quality limiter (mechanical: AX-12 + 2N rac
   could construct — the distribution audit and the graded hardware eval are load-bearing.
 - Wilson CIs on all headline rates in `data/paper_stats.json`; camera-ready pipeline
   figure `figures/appendix/fig1_pipeline.png`; results tables `docs/paper_results_table.{csv,tex}`;
-  full draft: **[WORKSHOP_PAPER_DRAFT.md](WORKSHOP_PAPER_DRAFT.md)**.
+  full draft: **[WORKSHOP_PAPER_DRAFT.md](../archive/paper/WORKSHOP_PAPER_DRAFT.md)**.
 
 **Still requires the arm** (live bake-off notebook): angle accuracy vs ground-truth placed
 angle, Gemini detector latency/rate leg, GraspGenX yaw comparison.
