@@ -24,7 +24,7 @@ if ! probe; then
   echo "  box service DOWN (no UDP listener). This needs a PHYSICAL fix:"
   echo "    1) reseat the sensor cable at the DAQ box AND the wrist sensor"
   echo "    2) power-cycle the DAQ box, wait ~60s"
-  echo "    3) re-run:  bash scripts/ft_connect.sh"
+  echo "    3) re-run:  bash tools/setup/ft_connect.sh"
   echo "  (ping works because the network chip is up; the force firmware is not.)"
   exit 2
 fi

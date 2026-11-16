@@ -8,7 +8,7 @@
 # publishing while the node stays up with its services registered.
 #
 # Install:
-#   sudo cp scripts/99-openrb-150.rules /etc/udev/rules.d/
+#   sudo cp tools/setup/99-openrb-150.rules /etc/udev/rules.d/
 #   sudo udevadm control --reload-rules && sudo udevadm trigger
 # Then unplug/replug the board.
 #

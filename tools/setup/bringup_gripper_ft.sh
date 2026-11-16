@@ -8,7 +8,7 @@
 # eval then drives combos into a dead gripper and fails deep inside the
 # positioning pass with a confusing AttributeError on s_lift.force.
 #
-# Usage:  bash scripts/bringup_gripper_ft.sh
+# Usage:  bash tools/setup/bringup_gripper_ft.sh
 # Then just plug the gripper USB back in; this does the rest.
 
 # NOTE: no `set -u` here. ROS's setup.bash references unset variables, so with
