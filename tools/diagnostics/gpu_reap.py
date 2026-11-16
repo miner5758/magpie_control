@@ -104,7 +104,7 @@ if __name__ == '__main__':
     do_kill = '--yes' in argv and keep
     if not do_kill:
         print('DRY RUN — standalone cannot tell which kernel is live.\n'
-              'To actually kill:  python3 scripts/gpu_reap.py --keep <LIVE_PID> --yes\n'
+              'To actually kill:  python3 tools/diagnostics/gpu_reap.py --keep <LIVE_PID> --yes\n'
               '(or just call reap_zombie_kernels() from inside the notebook)\n')
     reap_zombie_kernels(dry_run=not do_kill, keep=keep)
     print('\ncurrently on GPU:')

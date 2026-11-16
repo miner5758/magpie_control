@@ -4,7 +4,7 @@ Runs the full per-object logic (perceive -> plan -> lift/weigh -> gate ->
 record) on synthetic masks for a spread of object types, and prints a report.
 This is what you run before touching hardware to confirm the software path is
 sound. Embedded verbatim in notebooks/v2_collect.ipynb (the OFFLINE SELF-TEST
-cell), and runnable directly:  python3 scripts/v2_selftest.py
+cell), and runnable directly:  python3 tools/diagnostics/v2_selftest.py
 """
 import os
 import sys
@@ -12,7 +12,7 @@ import sys
 import cv2
 import numpy as np
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'src'))
 from magpie_control.v2.grasp_planner import plan
 from magpie_control.v2.state_builder import build_state, fz_is_live, STATE_DIM
 from magpie_control.v2.deformation_check import assess as deform_assess

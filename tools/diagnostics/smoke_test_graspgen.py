@@ -7,7 +7,7 @@ Run AFTER starting the GraspGen server (in its own venv/terminal):
         --gripper_config ~/GraspGenModels/checkpoints/graspgen_robotiq_2f_140.yml --port 5556
 
 Then (from the magpie env):
-    python scripts/grasp_detectors/smoke_test_graspgen.py [optional_scene.npy]
+    python tools/diagnostics/smoke_test_graspgen.py [optional_scene.npy]
 
 It confirms: server reachable → adapter protocol works → grasps returned → latency,
 and prints VRAM before/after so you can see if GraspGen fits alongside SAM3.
@@ -20,8 +20,9 @@ import time
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# grasp_detectors/ stays in scripts/ until rollout step 5
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'scripts'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'scripts', 'grasp_detectors'))
 from grasp_detectors.graspgen_zmq import GraspGenZMQ
 
 

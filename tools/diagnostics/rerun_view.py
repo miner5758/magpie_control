@@ -12,10 +12,10 @@ Shows, time-synced and scrubbable:
   • a 3D TCP path coloured by gripper aperture (green=open → red=closed)
 
 Usage (from the magpie env):
-  python3 scripts/rerun_view.py                 # all episodes → save .rrd
-  python3 scripts/rerun_view.py --episode 0     # one episode
-  python3 scripts/rerun_view.py --mode spawn    # local window
-  python3 scripts/rerun_view.py --mode web      # browser viewer (remote robot)
+  python3 tools/diagnostics/rerun_view.py                 # all episodes → save .rrd
+  python3 tools/diagnostics/rerun_view.py --episode 0     # one episode
+  python3 tools/diagnostics/rerun_view.py --mode spawn    # local window
+  python3 tools/diagnostics/rerun_view.py --mode web      # browser viewer (remote robot)
 Then open the printed .rrd with `rerun <file>` (save mode).
 """
 import argparse

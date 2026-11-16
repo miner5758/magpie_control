@@ -8,7 +8,7 @@ graspness infers → grasps parsed → VRAM is released after (cold-start workin
 Expect HIGH latency here (~20-40s): container start + MinkowskiEngine import + model
 load dominate. That's the intended trade for zero VRAM coexistence with SAM3.
 
-    python3 scripts/grasp_detectors/smoke_test_gsnet.py [optional_scene.npy]
+    python3 tools/diagnostics/smoke_test_gsnet.py [optional_scene.npy]
 """
 import glob
 import os
@@ -18,8 +18,9 @@ import time
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# grasp_detectors/ stays in scripts/ until rollout step 5
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'scripts'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'scripts', 'grasp_detectors'))
 from grasp_detectors.gsnet_docker import GSNetDocker
 
 

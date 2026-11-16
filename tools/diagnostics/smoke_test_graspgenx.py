@@ -7,7 +7,7 @@ Run AFTER starting the GraspGenX server (in its own uv venv / terminal):
         --default_gripper magpie --port 5557
 
 Then (from the magpie env):
-    python3 scripts/grasp_detectors/smoke_test_graspgenx.py [optional_scene.npy]
+    python3 tools/diagnostics/smoke_test_graspgenx.py [optional_scene.npy]
 
 Confirms: server reachable → magpie-env bridge works → grasps returned for the MAGPIE
 gripper → latency + VRAM. No arm needed.
@@ -20,8 +20,9 @@ import time
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+# grasp_detectors/ stays in scripts/ until rollout step 5
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'scripts'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'scripts', 'grasp_detectors'))
 from grasp_detectors.graspgenx_zmq import GraspGenXZMQ
 
 
