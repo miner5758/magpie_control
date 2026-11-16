@@ -8,7 +8,7 @@ from geometry_msgs.msg import WrenchStamped
 from std_srvs.srv import Trigger
 
 # Import existing FT sensor class
-from magpie_control.ft_sensor import OptoForce
+from magpie_control.hardware.ft_sensor import OptoForce
 
 
 class FTSensorNode(Node):

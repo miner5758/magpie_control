@@ -21,7 +21,7 @@ except ModuleNotFoundError as exc:
 import numpy as np
 
 # Import existing gripper class
-from magpie_control.gripper import Gripper
+from magpie_control.hardware.gripper import Gripper
 
 
 class GripperNode(Node):

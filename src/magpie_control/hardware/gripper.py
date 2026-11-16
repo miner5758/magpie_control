@@ -1,5 +1,5 @@
 import asyncio
-from magpie_control.ax12 import Ax12
+from magpie_control.hardware.ax12 import Ax12
 import math
 import copy
 import time
@@ -8,7 +8,7 @@ from multiprocessing import Process
 import threading
 import itertools
 import matplotlib.pyplot as plt
-from magpie_control.eflesh import EfleshDriver
+from magpie_control.hardware.eflesh import EfleshDriver
 from anyskin import AnySkinProcess
 import serial
 import glob

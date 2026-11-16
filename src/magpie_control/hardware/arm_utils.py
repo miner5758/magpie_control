@@ -3,7 +3,7 @@
 ##### Imports #####
 import time, threading
 from time import sleep
-from magpie_control.ft_sensor import OptoForceCmd, OptoForce
+from magpie_control.hardware.ft_sensor import OptoForceCmd, OptoForce
 
 ##### Constants #####
 _NETPAUSE_S = 0.005 # Sleep for less than 5ms does not allow contexts to switch?

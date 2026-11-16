@@ -11,7 +11,7 @@ Run hw only:    pytest magpie_control/tests/test_ft_sensor.py -v -m integration
 import struct
 import time
 import pytest
-from magpie_control.ft_sensor import OptoForce, OptoForceCmd, RESPONS_SZ, FORCE_DIV, TORQUE_DIV
+from magpie_control.hardware.ft_sensor import OptoForce, OptoForceCmd, RESPONS_SZ, FORCE_DIV, TORQUE_DIV
 
 SENSOR_IP = "192.168.0.3"
 

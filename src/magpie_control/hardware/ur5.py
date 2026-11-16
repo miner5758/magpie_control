@@ -23,14 +23,14 @@ import rtde_receive
 # Gripper Interface
 import serial.tools.list_ports
 # from magpie.motor_code import Motors
-from magpie_control.gripper import Gripper
+from magpie_control.hardware.gripper import Gripper
 from magpie_control.geometry.utils import transform_6d
 # Poses is from rmlib and used for converting between 4 x 4 homogenous pose and 6 element vector representation (x,y,z,rx,ry,rz)
 from magpie_control.geometry import poses
 
 # FT Sensor
-from magpie_control.ft_sensor import OptoForceCmd, OptoForce
-from magpie_control.arm_utils import RunUntilAnyT, FTCondition
+from magpie_control.hardware.ft_sensor import OptoForceCmd, OptoForce
+from magpie_control.hardware.arm_utils import RunUntilAnyT, FTCondition
 
 ##### Constants ##################################
 from magpie_control.geometry.homog_utils import homog_xform, R_krot

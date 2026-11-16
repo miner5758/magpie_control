@@ -38,7 +38,7 @@ from magpie_msgs.msg import DeliGraspParams
 
 from magpie_control.geometry.homog_utils import homog_xform, R_krot
 from magpie_control.geometry import poses
-from magpie_control.gripper_arc import fingertip_drop as _gripper_drop
+from magpie_control.hardware.gripper_arc import fingertip_drop as _gripper_drop
 
 # TCP-to-camera transform — matches _CAMERA_XFORM in ur5.py
 _TCP_TO_CAM = homog_xform(
