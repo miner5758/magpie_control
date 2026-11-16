@@ -5,9 +5,9 @@ Archives the current data/grasp_log to a timestamped backup, clears it, and
 re-seeds the YCB force priors. Use this before a fresh data-collection run so
 every session starts from the same state.
 
-    python3 scripts/reset_grasp_data.py            # backup + clear + reseed
-    python3 scripts/reset_grasp_data.py --no-seed  # leave priors empty (cold)
-    python3 scripts/reset_grasp_data.py --no-backup # discard old data (careful)
+    python3 tools/data/reset_grasp_data.py            # backup + clear + reseed
+    python3 tools/data/reset_grasp_data.py --no-seed  # leave priors empty (cold)
+    python3 tools/data/reset_grasp_data.py --no-backup # discard old data (careful)
 
 IMPORTANT: restart the notebook kernel afterwards so GraspMemory reloads the
 clean state from disk (the in-memory gm would otherwise overwrite the reset).
