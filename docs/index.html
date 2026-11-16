@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto-Grasp Docs</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f6f7f9;
+    --border: #d9dde3;
+    --text: #1d2228;
+    --muted: #5b6672;
+    --link: #1f5fbf;
+    --warn-bg: #fff6e0;
+    --warn-border: #e8c46a;
+    --code-bg: #eef0f3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171b;
+      --surface: #1c2025;
+      --border: #333a42;
+      --text: #e6e9ed;
+      --muted: #9aa4af;
+      --link: #7fb0ff;
+      --warn-bg: #2e2716;
+      --warn-border: #8a6d25;
+      --code-bg: #252a31;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font-size: 1.9rem; margin: 0 0 4px; }
+  h2 { font-size: 1.25rem; margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  p { margin: 8px 0; }
+  a { color: var(--link); }
+  code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+  .meta { color: var(--muted); font-size: 0.9rem; }
+  .tasks { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .task { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; }
+  .task h3 { margin: 0 0 6px; font-size: 1rem; }
+  .task p { margin: 4px 0; font-size: 0.93rem; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+  th, td { text-align: left; vertical-align: top; padding: 7px 8px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; }
+  td:first-child { white-space: nowrap; }
+  ul { padding-left: 20px; margin: 8px 0; }
+  li { margin: 3px 0; }
+  .note { background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: 8px; padding: 12px 16px; }
+  .note h2 { border: none; margin-top: 0; padding-bottom: 0; }
+  @media (max-width: 560px) { td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Auto-Grasp documentation</h1>
+<p>Auto-Grasp drives a UR5 arm and the MAGPIE gripper to pick up any named object delicately: Gemini names it, SAM3 segments it, the grasp angle comes from its point cloud and the force from DeliGrasp plus a learned grasp memory, and a slip guard holds it through the lift. Pickups that pass a quality gate are saved as LeRobot training data for end-to-end policies trained on NSF DeltaAI.</p>
+<p class="meta">Last updated 2026-11-16 (Restructure Plan, rollout step 3). Links are relative: Markdown files open as plain text from disk and render on GitHub.</p>
+
+<h2>I want to…</h2>
+<div class="tasks">
+  <div class="task">
+    <h3>Set up a machine</h3>
+    <p><a href="guides/INSTALLATION.md">Installation, SAM3 and common issues</a></p>
+    <p>History of the original ROS setup: <a href="guides/PROCEDURE.md">PROCEDURE.md</a></p>
+  </div>
+  <div class="task">
+    <h3>Run a pickup</h3>
+    <p><a href="guides/RUNNING.md">Running the pickup</a></p>
+    <p>Internals: <a href="guides/pickup_pipeline.md">pickup pipeline</a></p>
+  </div>
+  <div class="task">
+    <h3>Collect data</h3>
+    <p><a href="guides/DATA_STANDARD.md">Data collection standard</a></p>
+    <p>Record format: <a href="guides/VLA_DATA_FORMAT.md">VLA data format</a></p>
+  </div>
+  <div class="task">
+    <h3>Train on DeltaAI</h3>
+    <p><a href="guides/DELTAAI_TRAINING.md">Training a policy on NSF ACCESS (DeltaAI)</a></p>
+  </div>
+  <div class="task">
+    <h3>Understand the pipeline</h3>
+    <p><a href="guides/FULL_PIPELINE.md">Full pipeline record</a> · <a href="guides/ARCHITECTURE.md">Architecture</a></p>
+    <p>Visual map: <a href="guides/pipeline_map.html">pipeline_map.html</a></p>
+  </div>
+  <div class="task">
+    <h3>See why a decision was made</h3>
+    <p><a href="plans/DECISION_LEDGER.md">Decision ledger</a></p>
+    <p>Current plan: <a href="plans/V2_AUTOGRASP_PLAN.md">V2 Auto-Grasp plan</a></p>
+  </div>
+  <div class="task">
+    <h3>Test the hardware</h3>
+    <p><a href="guides/TESTING.md">Hardware test commands, stage by stage</a></p>
+  </div>
+</div>
+
+<h2>Reference guides</h2>
+<ul>
+  <li><a href="guides/GRASP_MEMORY.md">Grasp memory</a>: Kalman force priors and DINOv2 retrieval</li>
+  <li><a href="guides/SLIP_GUARD.md">Slip guard</a>: depth-primary slip detection during the lift</li>
+  <li><a href="guides/POINT_CLOUD_PIPELINE.md">Point cloud pipeline</a>: scans, merge, PCA grasp angle</li>
+  <li><a href="guides/ROS_NODE_API.md">ROS 2 node API</a>: services, topics and notebook wrappers</li>
+</ul>
+
+<h2>Plans and reports</h2>
+<table>
+  <tr><th>Document</th><th>What it is</th></tr>
+  <tr><td><a href="plans/V2_AUTOGRASP_PLAN.md">V2_AUTOGRASP_PLAN</a></td><td>The current V2 plan: every stage, chosen / rejected / why</td></tr>
+  <tr><td><a href="plans/DECISION_LEDGER.md">DECISION_LEDGER</a></td><td>Every gate and the scoreboard of decisions</td></tr>
+  <tr><td><a href="reports/V1_FREEZE.md">V1_FREEZE</a></td><td>The frozen V1 pipeline (tag <code>v1-pipeline</code>) and its on-disk artifacts</td></tr>
+  <tr><td><a href="reports/V1_EVAL_REPORT.md">V1_EVAL_REPORT</a></td><td>V1 policy evaluation (97/100 in-zone)</td></tr>
+  <tr><td><a href="reports/ABLATION_RESULTS.md">ABLATION_RESULTS</a></td><td>Input-ablation study</td></tr>
+  <tr><td><a href="reports/V0_V1_COMPARISON.md">V0_V1_COMPARISON</a></td><td>What changed from V0 to V1, measured</td></tr>
+  <tr><td><a href="reports/V0_ANALYSIS.md">V0_ANALYSIS</a></td><td>V0 post-mortem: what the data got wrong</td></tr>
+  <tr><td><a href="reports/V1_data_research.md">V1_data_research</a></td><td>Literature research behind the data method</td></tr>
+  <tr><td><a href="reports/V1_1_PLAN.md">V1_1_PLAN</a></td><td>Root cause and patch for the 0° fix</td></tr>
+  <tr><td><a href="reports/2026-07-13_OFFLINE_TEST_REPORT.md">2026-07-13 offline tests</a></td><td>Everything measurable without moving the robot</td></tr>
+  <tr><td><a href="reports/2026-07-14_TEST_DAY_RESULTS.md">2026-07-14 test day</a></td><td>OOD ring and the live grasp-method bake-off</td></tr>
+  <tr><td><a href="reports/WRITEUP.md">WRITEUP</a></td><td>2026-06-05 change log from the <code>ros</code> branch</td></tr>
+</table>
+
+<h2>Repository map</h2>
+<p>The layout as it is now. Rollout steps 4 and 5 split <code>scripts/</code> and restructure <code>src/</code>; this map is refreshed then.</p>
+<table>
+  <tr><th>Folder</th><th>What it holds</th></tr>
+  <tr><td><a href="../src/magpie_control/">src/magpie_control/</a></td><td>The Python package: drivers (UR5, gripper, F/T), ROS 2 nodes, and the V2 decision modules in <code>v2/</code></td></tr>
+  <tr><td><a href="../scripts/">scripts/</a></td><td>Library modules used by the notebook, the slip-guard node, the SAM3 server, grasp-detector clients, tools and cluster jobs (split up in step 4)</td></tr>
+  <tr><td><a href="../notebooks/">notebooks/</a></td><td><code>v2_collect.ipynb</code>, the V2 collection notebook</td></tr>
+  <tr><td><a href="../tests/">tests/</a></td><td>pytest suite; hardware tests carry the <code>integration</code> marker</td></tr>
+  <tr><td><a href="../config/">config/</a>, <a href="../launch/">launch/</a></td><td>ROS 2 parameters and launch file</td></tr>
+  <tr><td><a href="./">docs/</a></td><td>This page, <a href="guides/">guides/</a>, <a href="plans/">plans/</a>, <a href="reports/">reports/</a> and <a href="figures/">figures/</a> (the frozen V1 figure record)</td></tr>
+  <tr><td><a href="../archive/">archive/</a></td><td>Paper and talk material, parked until copied to its real home</td></tr>
+  <tr><td><a href="../deleted/">deleted/</a></td><td>Retired files, each listed with its original path and reason in <code>INDEX.md</code></td></tr>
+</table>
+<p>Dependencies: <code>pyproject.toml</code> (locked in <code>uv.lock</code>). ROS packages: <code>package.xml</code>. The SAM3 server's own environment: <code>sam3_requirements.txt</code>.</p>
+
+<div class="note">
+<h2>Known stale content</h2>
+<p>These still describe an older layout and are updated in rollout step 10, after the notebook is split:</p>
+<ul>
+  <li><a href="guides/RUNNING.md">RUNNING</a>, <a href="guides/ARCHITECTURE.md">ARCHITECTURE</a>, <a href="guides/GRASP_MEMORY.md">GRASP_MEMORY</a>, <a href="guides/SLIP_GUARD.md">SLIP_GUARD</a>, <a href="guides/POINT_CLOUD_PIPELINE.md">POINT_CLOUD_PIPELINE</a>, <a href="guides/ROS_NODE_API.md">ROS_NODE_API</a> and <a href="guides/INSTALLATION.md">INSTALLATION</a> use the cell names of the original <code>magpie_demo.ipynb</code> (<code>c01</code>, <code>c04</code>, <code>17ea9af9</code>, …), not <code>v2_collect.ipynb</code>.</li>
+  <li><a href="guides/pickup_pipeline.md">pickup_pipeline.md</a> names an older notebook; it and <a href="guides/pipeline_map.html">pipeline_map.html</a> go stale again when the pickup cell is split.</li>
+  <li>Code still names old doc paths: the <code>src/magpie_control/v2/</code> docstrings (<code>docs/V2_AUTOGRASP_PLAN.md</code>), the two <code>scripts/nsf_train_*.slurm</code> comments and a notebook cell-11 <code>print()</code> (<code>docs/NSF_TRAINING.md</code>, now <a href="guides/DELTAAI_TRAINING.md">DELTAAI_TRAINING.md</a>).</li>
+  <li><a href="guides/PROCEDURE.md">PROCEDURE.md</a> is a dated record (2026-06-05) of the original setup, kept as history.</li>
+</ul>
+</div>
+
+</main>
+</body>
+</html>

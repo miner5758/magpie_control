@@ -6,6 +6,8 @@ Current work is **AutoGrasp V2** (collect any object, delicately) on branch `v2-
 
 ## Documentation
 
+**Start at [docs/index.html](docs/index.html)**: it answers "where do I look?" for setting up a machine, running a pickup, collecting data, training on DeltaAI, and the design decisions.
+
 | | |
 |---|---|
 | Install and common issues | [docs/guides/INSTALLATION.md](docs/guides/INSTALLATION.md) |
