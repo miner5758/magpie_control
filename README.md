@@ -51,7 +51,7 @@ end-to-end record — every stage, option explored, and failure→fix:
 | **Training on NSF ACCESS (DeltaAI)** | step-by-step tutorial: [docs/NSF_TUTORIAL.md](docs/NSF_TUTORIAL.md) · terse runbook: [docs/NSF_TRAINING.md](docs/NSF_TRAINING.md) · slides: [docs/NSF_ACCESS_SLIDES.md](archive/talks/NSF_ACCESS_SLIDES.md) |
 | **Deployment** — 10 Hz closed-loop ACT with safety envelope | [notebooks/v0_test.ipynb](notebooks/v0_test.ipynb) |
 | **Results & analysis** | [docs/V1_EVAL_REPORT.md](docs/V1_EVAL_REPORT.md) (97/100) · [docs/OFFLINE_TEST_REPORT.md](docs/OFFLINE_TEST_REPORT.md) · [docs/V0_ANALYSIS.md](docs/V0_ANALYSIS.md) · research: [docs/V1_data_research.md](docs/V1_data_research.md) |
-| **Decisions & paper** | [docs/DECISION_LEDGER.md](docs/DECISION_LEDGER.md) (every gate + scoreboard) · [docs/WORKSHOP_PAPER_DRAFT.md](archive/paper/WORKSHOP_PAPER_DRAFT.md) · [docs/V1_1_PLAN.md](docs/V1_1_PLAN.md) · [docs/EXECUTION_PLAN.md](docs/EXECUTION_PLAN.md) |
+| **Decisions & paper** | [docs/DECISION_LEDGER.md](docs/DECISION_LEDGER.md) (every gate + scoreboard) · [docs/WORKSHOP_PAPER_DRAFT.md](archive/paper/WORKSHOP_PAPER_DRAFT.md) · [docs/V1_1_PLAN.md](docs/V1_1_PLAN.md) · [docs/EXECUTION_PLAN.md](deleted/EXECUTION_PLAN.md) |
 
 **V0 result:** 60 episodes → ACT (51.6M) trained in 62 min on one GH200 (~1 GPU-hour) →
 **autonomous picks on the real arm the same day** (visual reach, self-rotation, grasp, lift).

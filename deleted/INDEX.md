@@ -23,6 +23,10 @@ was before the restructure.
 | `settings.json` | `.vscode/settings.json` | One machine's VS Code settings (`/home/user/...` and a Downloads folder as analysis paths). `.vscode/` is now gitignored; copy this back to `.vscode/` locally if wanted | 2.9 |
 | `tactile_sensor_node.py` | `src/magpie_control/tactile_sensor_node.py` | 59-line E-flesh stub ("disabled" per PROCEDURE.md); never implemented. **Behaviour change (approved):** references removed, see Notes | 2.10 |
 | `tactile_sensor_node` | `scripts/tactile_sensor_node` | 7-line wrapper for the stub above | 2.10 |
+| `requirements.txt` | `requirements.txt` | Replaced by `pyproject.toml` + `uv.lock` (step 2.11). Its torch-index and SAM3-venv notes moved to the README's Installation section. Its numpy<2 / matplotlib 3.7.5 / spatialmath 1.0.0 pins were unsatisfiable with lerobot 0.4.4 | 2.12 |
+| `EXECUTION_PLAN.md` | `docs/EXECUTION_PLAN.md` | Dated plan (2026-07-13), superseded; git history keeps it | 3.2 |
+| `NEXT_WEEK_PLAN.md` | `docs/NEXT_WEEK_PLAN.md` | Dated plan (2026-07-16), superseded; git history keeps it | 3.2 |
+| `SESSION_LOG_2026-07-14.md` | `docs/SESSION_LOG_2026-07-14.md` | One-day session log | 3.2 |
 
 ## Notes
 
@@ -42,4 +46,3 @@ Restoring the stub also means putting these back:
       enable: false
       auto_detect_ports: true
   ```
-| `requirements.txt` | `requirements.txt` | Replaced by `pyproject.toml` + `uv.lock` (step 2.11). Its torch-index and SAM3-venv notes moved to the README's Installation section. Its numpy<2 / matplotlib 3.7.5 / spatialmath 1.0.0 pins were unsatisfiable with lerobot 0.4.4 | 2.12 |
