@@ -24,7 +24,7 @@ recoverable at tag `v1-pipeline` ([docs/V1_FREEZE.md](../reports/V1_FREEZE.md)).
   **planner** (fuses ladder + GraspMemory priors), **state_builder** (records real
   `wrist_fz` — a V1 all-zero bug), **deformation_check** + **weight_estimate** (don't crush,
   don't drop), **episode_meta** (phase labels + task strings).
-- **Offline gate:** `python3 scripts/v2_selftest.py` → exercises the whole decision pipeline
+- **Offline gate:** `python3 tools/diagnostics/v2_selftest.py` → exercises the whole decision pipeline
   on six object shapes with no robot.
 
 Status: decision layer built + offline-verified against live SAM3; robot cells reuse V1's
@@ -108,9 +108,9 @@ on the same grid, producing a per-cell success heat-map.*
 | `grasp_memory.py` | Persistent force priors: named Kalman filter per object + DINOv2 RAG for new objects |
 | `pointcloud_utils.py` | Depth→world point cloud, dual-scan merge, spatial crop, PCA grasp angle, multi-candidate Gemini arbiter (`rank_grasp_angles_visual`) |
 | `grasp_detectors/graspgenx_zmq.py` | ZMQ client for the GraspGenX server (cross-embodiment 6-DOF grasp poses, MAGPIE gripper conditioning) |
-| `run_graspgenx_server.sh` | Launches the GraspGenX ZMQ server (`:5557`); preloaded at notebook startup, coexists with SAM3 in VRAM all session |
-| `seed_ycb_priors.py` | Pre-populate force priors from YCB dataset (50 objects) — so first grasp isn't cold |
-| `measure_poll_rates.py` | Measure actual ROS publish rates for all sensors |
+| `servers/graspgenx/run_graspgenx_server.sh` | Launches the GraspGenX ZMQ server (`:5557`); preloaded at notebook startup, coexists with SAM3 in VRAM all session |
+| `tools/data/seed_ycb_priors.py` | Pre-populate force priors from YCB dataset (50 objects) — so first grasp isn't cold |
+| `tools/diagnostics/measure_poll_rates.py` | Measure actual ROS publish rates for all sensors |
 | `vlm_consistency.py` | Test Gemini detection/DeliGrasp stability across N repeated calls |
 
 ## AX-12 gripper behaviour

@@ -128,11 +128,14 @@
 </table>
 
 <h2>Repository map</h2>
-<p>The layout as it is now. Rollout steps 4 and 5 split <code>scripts/</code> and restructure <code>src/</code>; this map is refreshed then.</p>
+<p>The layout as it is now. Rollout step 5 moves the library modules still in <code>scripts/</code> into the package; this map is refreshed then.</p>
 <table>
   <tr><th>Folder</th><th>What it holds</th></tr>
   <tr><td><a href="../src/magpie_control/">src/magpie_control/</a></td><td>The Python package: drivers (UR5, gripper, F/T), ROS 2 nodes, and the V2 decision modules in <code>v2/</code></td></tr>
-  <tr><td><a href="../scripts/">scripts/</a></td><td>Library modules used by the notebook, the slip-guard node, the SAM3 server, grasp-detector clients, tools and cluster jobs (split up in step 4)</td></tr>
+  <tr><td><a href="../scripts/">scripts/</a></td><td>Library modules the notebook imports (<code>pointcloud_utils</code>, <code>grasp_memory</code>, <code>vla_recorder</code>, <code>auto_calib</code>), the slip-guard node and the grasp-detector clients; they move into the package in step 5</td></tr>
+  <tr><td><a href="../servers/">servers/</a></td><td>Model servers that run in their own environments: <a href="../servers/sam3/">sam3/</a> (segmentation, own Python 3.12 venv) and <a href="../servers/graspgenx/">graspgenx/</a> (grasp poses); <a href="../servers/README.md">README</a> covers the pattern and the other detectors</td></tr>
+  <tr><td><a href="../tools/">tools/</a></td><td>Run by hand, never imported: <a href="../tools/setup/">setup/</a> (udev rule, F/T and gripper bring-up, AX-12 setup), <a href="../tools/data/">data/</a> (grasp-memory reset and seeding, ablation datasets), <a href="../tools/diagnostics/">diagnostics/</a> (poll rates, GPU reaper, Rerun viewer, V2 self-test, detector smoke tests)</td></tr>
+  <tr><td><a href="../cluster/">cluster/</a></td><td>DeltaAI jobs: dataset push scripts, Slurm training jobs, the overnight train cycle</td></tr>
   <tr><td><a href="../notebooks/">notebooks/</a></td><td><code>v2_collect.ipynb</code>, the V2 collection notebook</td></tr>
   <tr><td><a href="../tests/">tests/</a></td><td>pytest suite; hardware tests carry the <code>integration</code> marker</td></tr>
   <tr><td><a href="../config/">config/</a>, <a href="../launch/">launch/</a></td><td>ROS 2 parameters and launch file</td></tr>
@@ -140,7 +143,7 @@
   <tr><td><a href="../archive/">archive/</a></td><td>Paper and talk material, parked until copied to its real home</td></tr>
   <tr><td><a href="../deleted/">deleted/</a></td><td>Retired files, each listed with its original path and reason in <code>INDEX.md</code></td></tr>
 </table>
-<p>Dependencies: <code>pyproject.toml</code> (locked in <code>uv.lock</code>). ROS packages: <code>package.xml</code>. The SAM3 server's own environment: <code>sam3_requirements.txt</code>.</p>
+<p>Dependencies: <code>pyproject.toml</code> (locked in <code>uv.lock</code>). ROS packages: <code>package.xml</code>. The SAM3 server's own environment: <code>servers/sam3/requirements.txt</code>.</p>
 
 <div class="note">
 <h2>Known stale content</h2>
@@ -150,6 +153,9 @@
   <li><a href="guides/pickup_pipeline.md">pickup_pipeline.md</a> names an older notebook; it and <a href="guides/pipeline_map.html">pipeline_map.html</a> go stale again when the pickup cell is split.</li>
   <li>Code still names old doc paths: the <code>src/magpie_control/v2/</code> docstrings (<code>docs/V2_AUTOGRASP_PLAN.md</code>), the two <code>cluster/nsf_train_*.slurm</code> comments and a notebook cell-11 <code>print()</code> (<code>docs/NSF_TRAINING.md</code>, now <a href="guides/DELTAAI_TRAINING.md">DELTAAI_TRAINING.md</a>).</li>
   <li><a href="guides/PROCEDURE.md">PROCEDURE.md</a> is a dated record (2026-06-05) of the original setup, kept as history.</li>
+  <li>Older guides still give <code>scripts/…</code> paths for files that moved to <code>tools/</code>, <code>servers/</code> and <code>cluster/</code> in step 4: <a href="guides/RUNNING.md">RUNNING</a>, <a href="guides/FULL_PIPELINE.md">FULL_PIPELINE</a>, <a href="guides/TESTING.md">TESTING</a>, <a href="guides/PROCEDURE.md">PROCEDURE</a>, the architecture diagram in <a href="guides/ARCHITECTURE.md">ARCHITECTURE</a> and the V2 plan. Dated reports keep the paths they were written with.</li>
+  <li>Comments in <code>scripts/grasp_detectors/base.py</code> and <code>socket_detector.py</code> still point at <code>scripts/sam3_infer.py</code> (now <code>servers/sam3/sam3_infer.py</code>).</li>
+  <li><a href="../servers/README.md">servers/README.md</a> refers to bridge scripts under <code>scripts/grasp_detectors/bridges/</code> that are not in the repository, and <a href="guides/ARCHITECTURE.md">ARCHITECTURE</a> lists a <code>vlm_consistency.py</code> that is not either.</li>
 </ul>
 </div>
 
