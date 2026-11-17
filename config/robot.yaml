@@ -51,6 +51,11 @@ paths:
   lerobot_magpie: ~/magpie_control/data/lerobot_magpie
   lerobot_v1: ~/magpie_control/data/lerobot_v1
   scenes: ~/magpie_control/data/scenes
+  lerobot_v2: ~/magpie_control/data/lerobot_v2
+  last_calibration: ~/magpie_control/data/last_calibration.json
+  v1_coverage: ~/magpie_control/data/v1_coverage.json
+  v1_collect_log: ~/magpie_control/data/v1_collect_log.txt
+  lerobot_v1_attempts: ~/magpie_control/data/lerobot_v1_attempts.jsonl
   gsnet_io: ~/magpie_control/data/gsnet_io
   gsnet_weights: ~/GSNetModels/graspness_realsense.tar
 

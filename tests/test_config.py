@@ -35,6 +35,12 @@ EXPECTED_VALUES = {
     "paths.lerobot_magpie": "~/magpie_control/data/lerobot_magpie",
     "paths.lerobot_v1": "~/magpie_control/data/lerobot_v1",
     "paths.scenes": "~/magpie_control/data/scenes",
+    # notebook cells 8-11 (moved in rollout step 9)
+    "paths.lerobot_v2": "~/magpie_control/data/lerobot_v2",
+    "paths.last_calibration": "~/magpie_control/data/last_calibration.json",
+    "paths.v1_coverage": "~/magpie_control/data/v1_coverage.json",
+    "paths.v1_collect_log": "~/magpie_control/data/v1_collect_log.txt",
+    "paths.lerobot_v1_attempts": "~/magpie_control/data/lerobot_v1_attempts.jsonl",
     "paths.gsnet_io": "~/magpie_control/data/gsnet_io",
     "paths.gsnet_weights": "~/GSNetModels/graspness_realsense.tar",
     # notebook cell 1 ros_proc / cell 7 gripper reboot (pipeline.services, pipeline.recover)
