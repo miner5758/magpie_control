@@ -30,6 +30,8 @@ EXPECTED_VALUES = {
     "paths.scenes": "~/magpie_control/data/scenes",
     "paths.gsnet_io": "~/magpie_control/data/gsnet_io",
     "paths.gsnet_weights": "~/GSNetModels/graspness_realsense.tar",
+    # notebook cell 1 ros_proc / cell 7 gripper reboot (pipeline.services, pipeline.recover)
+    "ros.setup_command": "source /opt/ros/humble/setup.bash && source ~/ws_ctrl/install/setup.bash",
     # slip_guard_node sys.path list
     "ros.python_paths": [
         "/opt/ros/humble/local/lib/python3.10/dist-packages",

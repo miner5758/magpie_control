@@ -43,6 +43,8 @@ paths:
   gsnet_weights: ~/GSNetModels/graspness_realsense.tar
 
 ros:
+  # Shell prefix that sources ROS 2 and the colcon workspace before `ros2 run ...`.
+  setup_command: source /opt/ros/humble/setup.bash && source ~/ws_ctrl/install/setup.bash
   # Added to sys.path by the slip guard node before it imports rclpy.
   python_paths:
     - /opt/ros/humble/local/lib/python3.10/dist-packages
