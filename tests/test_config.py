@@ -15,6 +15,13 @@ EXPECTED_VALUES = {
     "camera.tcp_to_camera_z_m": 0.120,
     # notebook cell 5 _TCP_TO_CAM (0.120 + 0.024 measured mount error)
     "camera.tcp_to_camera_z_measured_m": 0.144,
+    # notebook cell 5 HARD_FLOOR_Z, APPROACH_H, CAMERA_MOUNT_Z_OFFSET_M, _CAM_XY_OFFSET_M
+    "pickup.hard_floor_default_z_m": 0.060,
+    "pickup.approach_height_m": 0.10,
+    "camera.mount_z_offset_m": 0.024,
+    "camera.xy_offset_m": [0.0, 0.0],
+    # deligrasp_node HARD_FLOOR_Z (legacy node)
+    "pickup.deligrasp_hard_floor_z_m": 0.030,
     # notebook cell 7 CANON_HOME_VEC and cell 8 _CANON_HOME_VEC
     "arm.home_pose_vec": [-0.1696, -0.5568, 0.4071, -3.1184, 0.0469, -0.0387],
     # notebook cell 5 SAM3_SOCK, sam3_client, deligrasp_node

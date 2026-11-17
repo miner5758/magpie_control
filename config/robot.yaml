@@ -18,11 +18,23 @@ gripper:
   # deligrasp_node.py and the notebook.
   tooltip_offset_m: [0.012, 0.006, 0.231]
 
+pickup:
+  # Notebook pickup tuning (cell 5). hard_floor_default_z_m is only the starting value:
+  # the table measurement overrides HARD_FLOOR_Z every run.
+  hard_floor_default_z_m: 0.060
+  approach_height_m: 0.10
+  # deligrasp_node.py's own floor (legacy node); a different value, kept separate.
+  deligrasp_hard_floor_z_m: 0.030
+
 camera:
   # TCP-to-camera z offset (metres). Two values are in use and choosing one is
   # a behaviour change, parked by the plan:
   tcp_to_camera_z_m: 0.120            # ur5.py, deligrasp_node.py, auto_calib default
   tcp_to_camera_z_measured_m: 0.144   # notebook cell 5: 0.120 + 0.024 measured mount error
+  # Camera mount error used to extend the GraspGenX cloud's bottom below the table (cell 5).
+  mount_z_offset_m: 0.024
+  # Camera centre offset from the gripper jaw centre in the tool frame, (x, y) metres (cell 5).
+  xy_offset_m: [0.0, 0.0]
 
 arm:
   # Canonical home pose [x, y, z, rx, ry, rz] (metres, rotation vector).

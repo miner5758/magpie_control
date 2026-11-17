@@ -66,7 +66,7 @@ GRIPPER_LENGTH = robot_config.value("gripper.tooltip_offset_m")[2]  # 0.231 metr
 # Physical floor limit for the open-gripper fingertip Z (measured 2026-05-27).
 # At the lowest safe position with open gripper: TCP = 0.261 m → fingertip = 0.030 m.
 # Grasp poses additionally subtract the closing arc drop (see check_pose_safe).
-HARD_FLOOR_Z = 0.030  # metres
+HARD_FLOOR_Z = robot_config.value('pickup.deligrasp_hard_floor_z_m')  # 0.030 metres
 
 
 def fingertip_world_pos(tcp_matrix):
