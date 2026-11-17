@@ -69,9 +69,11 @@ accident. Your working copy keeps its outputs; only the committed copy is stripp
 
 ### Robot constants and machine paths (`config/robot.yaml`)
 
-The gripper tooltip offset, the TCP-to-camera offsets, the home pose, the SAM3
-socket and launch paths, data directories and the slip guard's ROS paths are
-written once, in `config/robot.yaml`, and read through `magpie_control.config`:
+The gripper tooltip offset, the TCP-to-camera offsets, the home pose, the pickup
+tuning values (approach height, default floor), the SAM3 socket and launch paths,
+the GraspGenX launcher, data directories, the ROS source command, the ROS library
+and Python paths the notebook loads, and the slip guard's ROS paths are written
+once, in `config/robot.yaml`, and read through `magpie_control.config`:
 
 ```python
 from magpie_control import config as robot_config
@@ -85,7 +87,8 @@ it searched. To try different values on one machine, point `MAGPIE_ROBOT_CONFIG`
 copy instead of editing the tracked file. `tests/test_config.py` pins the tracked
 values, so changing one there is a deliberate, reviewed change.
 
-Not in the file yet: the notebook's own machine paths (they move with their cells),
+Not in the file yet: the machine paths in notebook cells 8-11 (they move with their
+cells in step 9; cells 1, 4, 5 and 7 already read the file),
 shell scripts, and the SAM3 server, which runs in its own environment and keeps its
 own default socket (`/tmp/sam3.sock`; keep it equal to `sam3.socket`).
 
