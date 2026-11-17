@@ -42,6 +42,7 @@ from magpie_msgs.msg import DeliGraspParams
 from magpie_control.geometry.homog_utils import homog_xform, R_krot
 from magpie_control.geometry import poses
 from magpie_control import config as robot_config
+from magpie_control import vlm
 from magpie_control.prompts.dg_grasp_descriptor import dg_descriptor_user_prompt
 from magpie_control.prompts.dg_bbox_detection import dg_bbox_detection_prompt
 from magpie_control.geometry.ros_conversions import (
@@ -361,10 +362,10 @@ class DeliGraspNode(Node):
         if not api_key:
             raise RuntimeError('GEMINI_API_KEY not set in environment')
 
-        client = genai.Client(api_key=api_key)
+        client = vlm.make_client(api_key)
         user_message = dg_descriptor_user_prompt(object_name)
         response = client.models.generate_content(
-            model='gemini-2.5-flash',
+            model=vlm.GEMINI_MODEL,
             contents=user_message,
             config=types.GenerateContentConfig(system_instruction=DG_DESCRIPTOR_PROMPT),
         )
@@ -529,9 +530,9 @@ class DeliGraspNode(Node):
             dg_bbox_detection_prompt(query)
         )
 
-        client = genai.Client(api_key=api_key)
+        client = vlm.make_client(api_key)
         response = client.models.generate_content(
-            model='gemini-2.5-flash',
+            model=vlm.GEMINI_MODEL,
             contents=[
                 gtypes.Part.from_bytes(data=buf.tobytes(), mime_type='image/jpeg'),
                 prompt,

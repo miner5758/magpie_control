@@ -11,6 +11,7 @@ References magpie_perception.pcd (correlllab/magpie_perception) for the full
 
 import numpy as np
 from magpie_control.prompts.autograsp import grasp_angle as grasp_angle_prompts
+from magpie_control import vlm
 
 
 def build_segmented_pcd(mask, depth_mm, caminfo_k, tcp_matrix, tcp_to_cam):
@@ -304,7 +305,7 @@ def get_full_pose(pcd_or_points):
 
 
 def smart_grasp_angle(pca_result, object_name='', image_rgb=None,
-                      gemini_client=None, gemini_model='gemini-2.5-flash',
+                      gemini_client=None, gemini_model=vlm.GEMINI_MODEL,
                       mask=None):
     """
     Compute the best grasp angle using shape geometry + optional Gemini classification.
@@ -478,7 +479,7 @@ def draw_grasp_on_image(image_rgb, cen_world, angle_deg, tcp, tcp_to_cam, K_flat
 
 def verify_grasp_angle_visual(image_rgb, cen_world, angle_deg, tcp, tcp_to_cam,
                               K_flat, object_name, gemini_client,
-                              gemini_model='gemini-2.5-flash', half_len_m=0.04,
+                              gemini_model=vlm.GEMINI_MODEL, half_len_m=0.04,
                               mask=None):
     """Render the grasp axis on the camera image and ask Gemini to confirm/correct it.
 
@@ -534,7 +535,7 @@ def verify_grasp_angle_visual(image_rgb, cen_world, angle_deg, tcp, tcp_to_cam,
 
 
 def rank_grasp_angles_visual(image_rgb, cen_world, candidates, tcp, tcp_to_cam, K_flat,
-                              object_name='object', gemini_client=None, gemini_model='gemini-2.5-flash',
+                              object_name='object', gemini_client=None, gemini_model=vlm.GEMINI_MODEL,
                               half_len_m=0.06, mask=None):
     """Show up to 4 angle candidates as labelled lines and let Gemini rank/pick the best.
 
