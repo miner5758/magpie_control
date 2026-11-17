@@ -12,12 +12,12 @@ our own data (ACT baseline; no VLA fine-tuning). V1 is frozen at tag
 
 | Piece | File | Tests |
 |---|---|---|
-| shape-gated grasp ladder | `src/magpie_control/v2/grasp_ladder.py` | 6 |
-| planner (ladder + priors) | `src/magpie_control/v2/grasp_planner.py` | 6 |
-| state builder (real wrist_fz) | `src/magpie_control/v2/state_builder.py` | (in 9) |
+| shape-gated grasp ladder | `src/magpie_control/grasping/grasp_ladder.py` | 6 |
+| planner (ladder + priors) | `src/magpie_control/grasping/grasp_planner.py` | 6 |
+| state builder (real wrist_fz) | `src/magpie_control/recording/state_builder.py` | (in 9) |
 | deformation + weight gates | `deformation_check.py` · `weight_estimate.py` | 9 + 6 |
-| episode meta (phase/task) | `src/magpie_control/v2/episode_meta.py` | 3 |
-| whole-pipeline self-test | `scripts/v2_selftest.py` | 60 checks |
+| episode meta (phase/task) | `src/magpie_control/recording/episode_meta.py` | 3 |
+| whole-pipeline self-test | `tools/diagnostics/v2_selftest.py` | 60 checks |
 | object-agnostic notebook | `notebooks/v2_collect.ipynb` | cells 1–4 run headless |
 
 Verified against **live SAM3** on real images: concept-prompt → mask → sane plan.

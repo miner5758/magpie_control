@@ -1,9 +1,6 @@
 # Point cloud pipeline
 
-> Moved from the repository README (rollout step 3). Cell names such as `c01`, `c04`,
-> `mem_manager` and `17ea9af9` refer to the original `magpie_demo.ipynb` walkthrough,
-> not to the current `notebooks/v2_collect.ipynb`; this guide is updated when the
-> notebook is split (rollout step 10).
+> Moved from the repository README (rollout step 3).
 
 ```
 depth image + SAM3 mask
@@ -36,4 +33,4 @@ depth image + SAM3 mask
 
 `grasp_off = clip(obj_height / 2, 10mm, 40mm)` — finger centre at object equator.
 
-**Important:** run `measure_table` on an empty scene to capture `TABLE_Z`. This is used to compute `obj_height_est = max(p_obj[2] - TABLE_Z, 10mm)`. Re-estimating from a scene with the object present is unreliable.
+**Important:** `TABLE_Z` is measured by the detect stage (`pipeline/detect.py`) from a ring of depth around the object, before the arm moves in. It is used to compute `obj_height_est = max(p_obj[2] - TABLE_Z, 10mm)`. Re-estimating from a scene with the object present is unreliable.

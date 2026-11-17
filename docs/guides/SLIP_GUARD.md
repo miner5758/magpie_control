@@ -1,9 +1,6 @@
 # Slip guard
 
-> Moved from the repository README (rollout step 3). Cell names such as `c01`, `c04`,
-> `mem_manager` and `17ea9af9` refer to the original `magpie_demo.ipynb` walkthrough,
-> not to the current `notebooks/v2_collect.ipynb`; this guide is updated when the
-> notebook is split (rollout step 10).
+> Moved from the repository README (rollout step 3).
 
 ## Operation
 
@@ -33,4 +30,4 @@ DEPTH_SAMPLE_RADIUS  = 25px    radius around object pixel for depth sampling
 ```
 [force_n, slip_thresh, obj_u, obj_v, force_step]
 ```
-Published by `node.slip_guard_enable(...)` in c04 before the arm rises.
+Published by `node.slip_guard_enable(...)` (`MagpieClient`) in the lift stage (`pipeline/lift.py`) before the arm rises.

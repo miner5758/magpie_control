@@ -1,9 +1,6 @@
 # Grasp memory system
 
-> Moved from the repository README (rollout step 3). Cell names such as `c01`, `c04`,
-> `mem_manager` and `17ea9af9` refer to the original `magpie_demo.ipynb` walkthrough,
-> not to the current `notebooks/v2_collect.ipynb`; this guide is updated when the
-> notebook is split (rollout step 10).
+> Moved from the repository README (rollout step 3).
 
 ## Storage
 

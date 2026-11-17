@@ -169,7 +169,7 @@ hold) replaced the PCD width guess as ground truth.
 
 ### 4.1 Recorder
 
-`scripts/vla_recorder.py` (`VLARecorder`) — dedicated ROS node with its own executor, samples
+`src/magpie_control/recording/vla_recorder.py` (`VLARecorder`) — dedicated ROS node with its own executor, samples
 at 10 Hz: wrist camera + arm state + **declared action**. Episodes buffer in RAM and commit to
 the LeRobot dataset **only if they pass the reward gate**; failures go to
 `<root>_attempts.jsonl` (never the trainable set — but never deleted either: they're the
@@ -417,7 +417,7 @@ Inference 6–7 ms/tick on the 2070.
 
 ## 8. Automation (the robot's night shift)
 
-`scripts/auto_train_cycle.sh <tag> [steps]` — one command: **audit gate → rsync push →
+`cluster/auto_train_cycle.sh <tag> [steps]` — one command: **audit gate → rsync push →
 remote smoke test → sbatch → poll → pull checkpoints → local load test**. Unattended-Duo
 solved via SSH **ControlMaster** (`Host deltaai`, ControlPersist 12h): authenticate once,
 every subsequent ssh/rsync/sbatch rides the socket.

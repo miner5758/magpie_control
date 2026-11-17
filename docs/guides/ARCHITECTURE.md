@@ -1,11 +1,8 @@
 # Architecture and history
 
-> Moved from the repository README (rollout step 3). Cell names such as `c01`, `c04`,
-> `mem_manager` and `17ea9af9` refer to the original `magpie_demo.ipynb` walkthrough,
-> not to the current `notebooks/v2_collect.ipynb`; this guide is updated when the
-> notebook is split (rollout step 10).
+> Moved from the repository README (rollout step 3).
 
-Grasp pose planning runs both **PCA** (point-cloud principal axes) and **GraspGenX** (NVlabs cross-embodiment 6-DOF grasp model) in parallel, with a deterministic **flat-face angle contract** having the final word (see below). See [docs/pickup_pipeline.md](pickup_pipeline.md) for the pickup pipeline internals, including the GraspGenX/SAM3 VRAM coexistence design. The diagram and cell names below describe the original `magpie_demo.ipynb` walkthrough.
+Grasp pose planning runs both **PCA** (point-cloud principal axes) and **GraspGenX** (NVlabs cross-embodiment 6-DOF grasp model) in parallel, with a deterministic **flat-face angle contract** having the final word (see below). See [pickup_pipeline.md](pickup_pipeline.md) for the pickup pipeline internals, including the GraspGenX/SAM3 VRAM coexistence design.
 
 ## 🍓 AutoGrasp V2 — any object, delicately (current work, branch `v2-dev`)
 
@@ -75,29 +72,29 @@ on the same grid, producing a per-cell success heat-map.*
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
-│  magpie_demo.ipynb  (primary interface)                              │
+│  notebooks/v2_collect.ipynb  (thin driver; code is in the package)   │
 │                                                                      │
-│  c01         Launch nodes + GraspMemory                              │
-│  mem_manager ACTIVE_OVERRIDE + per-object memory management          │
-│  c02         Import ROS shared libs into kernel                      │
-│  c03         Constants (APPROACH_H, GRIPPER_LEN, TABLE_Z, _TCP_TO_CAM …)│
-│  c04         MagpieNode ROS client (arm + gripper + slip guard)      │
-│  measure_table  Measure TABLE_Z on clear table (before placing obj)  │
-│  c14         [optional] DeliGrasp manual run + radar chart           │
-│  17ea9af9    Full pickup — DeliGrasp inline, slip guard, place-down  │
-│  vla_logger  Save result + true_force_label + quality placeholder    │
-│  dg_summary  Post-grasp Gemini quality score (0–1) + JSONL patch     │
+│  1    pipeline.services.start_all(): nodes, SAM3, GraspGenX, memory  │
+│  2-3  Settings: ACTIVE_OVERRIDE, LADDER_DRIVES_ANGLE, GRASP_METHOD   │
+│  4    Load ROS shared libs into the kernel                           │
+│  5    Imports + constants from config/robot.yaml                     │
+│  6    MagpieClient ROS client (arm + gripper + slip guard)           │
+│  7    pipeline.recover: go home, reset gripper                       │
+│  8    run_pickup(): detect -> estimate_force -> localise ->          │
+│         choose_angle -> grasp -> lift -> wrap_up                     │
+│  9    Gemini judge (quality 0-1) + reward gate (commit at >= 0.6)    │
+│  10   Grid sequencer    11  Dataset audit    12  Shutdown            │
 └──────────────────────────────────────────────────────────────────────┘
-         │                    │                    │
-    ROS2 nodes          scripts/               data/
-  ur5_node             slip_guard_node.py     grasp_log/
-  gripper_node         grasp_memory.py          force_priors.json
-  realsense2           pointcloud_utils.py      embeddings.npz
-  sam3_infer.py        seed_ycb_priors.py        grasps_YYYY-MM-DD.jsonl
-  slip_guard_node.py   measure_poll_rates.py     *_image_detect.jpg
-                       vlm_consistency.py        *_image_grasp.jpg
-                                                 *_image_held.jpg
-                                                 *_pca_plot.jpg
+         │                    │                         │
+    ROS2 nodes        src/magpie_control/            data/
+  ur5_node            pipeline/    the pickup        grasp_log/
+  gripper_node        grasping/    grasp_memory,       force_priors.json
+  ft_sensor_node                   grasp_ladder        embeddings.npz
+  realsense2          perception/  pointcloud_utils  lerobot_v2/  (episodes)
+  slip_guard_node     recording/   vla_recorder,     lerobot_v2_attempts.jsonl
+                                   reward_gate
+  servers/sam3/       tools/data/seed_ycb_priors.py
+  servers/graspgenx/  tools/diagnostics/measure_poll_rates.py
 ```
 
 ### Key scripts
@@ -111,7 +108,7 @@ on the same grid, producing a per-cell success heat-map.*
 | `servers/graspgenx/run_graspgenx_server.sh` | Launches the GraspGenX ZMQ server (`:5557`); preloaded at notebook startup, coexists with SAM3 in VRAM all session |
 | `tools/data/seed_ycb_priors.py` | Pre-populate force priors from YCB dataset (50 objects) — so first grasp isn't cold |
 | `tools/diagnostics/measure_poll_rates.py` | Measure actual ROS publish rates for all sensors |
-| `vlm_consistency.py` | Test Gemini detection/DeliGrasp stability across N repeated calls |
+| `vlm_consistency.py` | Test Gemini detection/DeliGrasp stability across N repeated calls (not in the repository) |
 
 ## AX-12 gripper behaviour
 

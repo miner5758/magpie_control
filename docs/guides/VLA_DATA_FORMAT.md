@@ -4,6 +4,11 @@
 
 Each row in `data/grasp_log/grasps_YYYY-MM-DD.jsonl`:
 
+> In V2 nothing appends rows to this file any more (the old `vla_logger` notebook cell did);
+> the training data is the LeRobot dataset written by `recording/vla_recorder.py`. The judge
+> (`pipeline/judge.py`) still patches the last row of today's file; see the known-bug comment
+> there.
+
 ```json
 {
   "object":              "measuring tape",
@@ -48,7 +53,7 @@ Each row in `data/grasp_log/grasps_YYYY-MM-DD.jsonl`:
 | `init_force_pred` | Initial DeliGrasp/memory prediction before grasp |
 | `force_label_error_n` | `true - pred` (positive = underestimated, negative = overestimated) |
 | `sg_fires` | Number of slip-guard re-clamps during lift |
-| `grasp_quality` | Gemini visual quality score 0–1 (null until dg_summary runs) |
+| `grasp_quality` | Gemini visual quality score 0–1 (written by the judge, `pipeline/judge.py`; see the note above) |
 | `grasp_strategy` | `symmetric`, `rotated`, or `custom` |
 | `image_grasp_path` | Camera image right before gripper closes (pre-contact) |
 | `image_held_path` | Camera image post-lift (shows actual grip quality) |

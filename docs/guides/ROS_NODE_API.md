@@ -1,9 +1,6 @@
 # ROS2 node API
 
-> Moved from the repository README (rollout step 3). Cell names such as `c01`, `c04`,
-> `mem_manager` and `17ea9af9` refer to the original `magpie_demo.ipynb` walkthrough,
-> not to the current `notebooks/v2_collect.ipynb`; this guide is updated when the
-> notebook is split (rollout step 10).
+> Moved from the repository README (rollout step 3).
 
 ## Gripper (`/gripper/*`)
 
@@ -18,7 +15,7 @@
 
 Topic: `/gripper/state` (10Hz) — `position` mm, `force` N, `temperature` °C, `contact_detected` bool
 
-**Notebook wrappers (c04):**
+**Client wrappers (`magpie_control.client.MagpieClient`, notebook cell 6):**
 ```python
 node.open_g()            # open fully
 node.close_g()           # close to contact
@@ -33,8 +30,8 @@ node.gs                  # read current GripperState
 | Method | Description |
 |---|---|
 | `node.move(pose, spd)` | Move TCP to 4×4 pose matrix at speed (m/s) |
-| `node.teach()` | Enable freedrive (teach) mode |
-| `node.unteach()` | Disable freedrive mode |
+| `/arm/teach_mode` service | Toggle freedrive (teach) mode; the client has no `teach()` method |
+| `node.unteach()` | Disable freedrive mode if it is on |
 | `node.tcp` | Read current TCP pose (4×4 numpy matrix) |
 | `node.spin(n)` | Spin ROS executor n times (flush callbacks) |
 
@@ -60,7 +57,7 @@ Topic: `/slip_guard/config` — `Float32MultiArray [force_n, slip_thresh, obj_u,
 Topic: `/slip_guard/events` — timestamped event log strings (REFERENCE, RECLAMP, ENABLED, DISABLED)
 
 ```python
-# c04 wrapper:
+# MagpieClient wrapper:
 node.slip_guard_enable(force_n, slip_thresh, obj_u, obj_v, force_step)
 node.slip_guard_disable()
 ```

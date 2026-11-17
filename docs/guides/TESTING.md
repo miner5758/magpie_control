@@ -2,6 +2,12 @@
 
 Hardware test commands for each component. Run in order — each stage assumes the previous passed.
 
+> The stage-by-stage scripts this guide names (`scripts/test_dryrun_analyze.py`,
+> `test_gemini_gripper.py`, `test_sam3_server.py`, `test_move_up.py`, `test_halfrun.py`,
+> `test_fullrun.py`, `test_fullrun_slip.py`) were removed before the restructure, in commit
+> `4d3fa39`; get them from git history if needed. The SAM3 server is now
+> `servers/sam3/sam3_infer.py`. Offline tests: `python -m pytest -m "not integration"`.
+
 ---
 
 ## Prerequisites (run before any stage)
@@ -452,7 +458,7 @@ ros2 launch realsense2_camera rs_launch.py camera_name:=gripper_camera
 
 **Terminal 2 — SAM3 background server (leave running):**
 ```bash
-~/sam3_env/bin/python3 ~/magpie_control/scripts/sam3_infer.py --socket
+~/sam3_env/bin/python3 ~/magpie_control/servers/sam3/sam3_infer.py --socket
 ```
 Wait for: `{"status": "ready", "socket": "/tmp/sam3.sock"}` (~12 s cold load, one-time).
 
@@ -523,7 +529,7 @@ ros2 launch realsense2_camera rs_launch.py camera_name:=gripper_camera
 
 **Terminal 2 — SAM3 background server:**
 ```bash
-~/sam3_env/bin/python3 ~/magpie_control/scripts/sam3_infer.py --socket
+~/sam3_env/bin/python3 ~/magpie_control/servers/sam3/sam3_infer.py --socket
 ```
 Wait for `{"status": "ready", ...}`
 
@@ -926,7 +932,7 @@ source /opt/ros/humble/setup.bash
 ros2 launch realsense2_camera rs_launch.py camera_name:=gripper_camera
 
 # Terminal 4 — SAM3 socket server (leave running)
-~/sam3_env/bin/python3 ~/magpie_control/scripts/sam3_infer.py --socket
+~/sam3_env/bin/python3 ~/magpie_control/servers/sam3/sam3_infer.py --socket
 # Wait for: {"status": "ready", "socket": "/tmp/sam3.sock"}
 ```
 
