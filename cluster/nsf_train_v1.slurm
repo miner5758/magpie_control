@@ -2,7 +2,7 @@
 # Baby ACT training on the V0 dataset — THE VERSION THAT WORKED (job 2621694, 2026-07-07:
 # 100k steps in ~62 min on one DeltaAI GH200, loss ~0.043).
 # Copy to DeltaAI as ~/nsf_train_v0.slurm and run:  sbatch ~/nsf_train_v0.slurm
-# Env setup first — see docs/NSF_TRAINING.md step 2 (module 2.7.0 + cuda, venv, lerobot==0.4.4).
+# Env setup first — see docs/guides/DELTAAI_TRAINING.md step 5 (module 2.7.0 + cuda, venv, lerobot==0.4.4).
 #SBATCH --account=bgcd-dtai-gh
 #SBATCH --partition=ghx4
 #SBATCH --gpus-per-node=1

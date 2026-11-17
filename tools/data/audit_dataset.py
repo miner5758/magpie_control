@@ -62,4 +62,4 @@ if lens:
     _long = int((lens > _anp.median(lens) * 1.8).sum())
     print(f'   outliers >1.8x median: {_long}' + ('  ⚠ investigate' if _long else '  ✓'))
 print('═'*62)
-print('All three clean → push to DeltaAI per docs/NSF_TRAINING.md (dataset root: lerobot_v1)')
+print('All three clean → push to DeltaAI per docs/guides/DELTAAI_TRAINING.md (dataset root: lerobot_v1)')

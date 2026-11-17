@@ -10,7 +10,7 @@ execution success rate.
 Why a socket/subprocess bridge for the learned detectors:
     The main env runs torch 2.10+cu128 (for SAM3 + lerobot). Contact-GraspNet (TF),
     AnyGrasp, and GraspGen pin OLDER torch/CUDA, so each lives in its own venv and is
-    called over a Unix socket — same pattern as scripts/sam3_infer.py. The adapter
+    called over a Unix socket — same pattern as servers/sam3/sam3_infer.py. The adapter
     classes here are thin clients; the heavy model runs in its bridge process.
 """
 

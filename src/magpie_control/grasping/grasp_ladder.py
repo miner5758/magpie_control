@@ -1,4 +1,4 @@
-"""Shape-gated grasp-angle ladder for AutoGrasp V2 (docs/V2_AUTOGRASP_PLAN.md, C1/C2).
+"""Shape-gated grasp-angle ladder for AutoGrasp V2 (docs/plans/V2_AUTOGRASP_PLAN.md, C1/C2).
 
 V1 used cv2.minAreaRect on the SAM3 mask. That won the live bake-off on the
 cube (4.5 deg vs mask-PCA 11.5 / depth-PCA 12.7 / fixed-90 22.5) because a

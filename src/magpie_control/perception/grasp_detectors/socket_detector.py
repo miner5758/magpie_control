@@ -1,7 +1,7 @@
 """
 Generic socket-bridge client for learned grasp detectors that run in their OWN venv
 (Contact-GraspNet / AnyGrasp / GraspGen). Mirrors how SAM3 is integrated
-(scripts/sam3_infer.py + a Unix socket), so the heavy model never has to share the
+(servers/sam3/sam3_infer.py + a Unix socket), so the heavy model never has to share the
 main env's torch/CUDA.
 
 Protocol (one JSON line each way over a Unix socket):

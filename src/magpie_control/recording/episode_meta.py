@@ -1,6 +1,6 @@
 """Per-frame phase labels + per-episode task strings for V2 recording.
 
-Why (docs/V2_AUTOGRASP_PLAN.md D3 + top-lab table):
+Why (docs/plans/V2_AUTOGRASP_PLAN.md D3 + top-lab table):
 - The scripted expert always KNOWS which phase it is in; V1 threw that away.
   Recording it costs nothing and our own ablation showed phase information is
   load-bearing (the force-as-phase-clock finding: removing the only phase-

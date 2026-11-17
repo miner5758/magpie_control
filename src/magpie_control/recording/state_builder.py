@@ -1,4 +1,4 @@
-"""Observation-state assembly for V2 recording (docs/V2_AUTOGRASP_PLAN.md D3/A4).
+"""Observation-state assembly for V2 recording (docs/plans/V2_AUTOGRASP_PLAN.md D3/A4).
 
 Fixes the verified V1 bug: the 9th state channel `wrist_fz` was recorded as a
 literal 0.0 in every V1 episode, even though /ft_sensor/wrench (WrenchStamped)

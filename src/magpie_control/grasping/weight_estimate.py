@@ -1,5 +1,5 @@
 """Object weight from the wrist FT sensor, and the grip force it implies
-(docs/V2_AUTOGRASP_PLAN.md — the "account for weight" requirement).
+(docs/plans/V2_AUTOGRASP_PLAN.md — the "account for weight" requirement).
 
 Two jobs:
 

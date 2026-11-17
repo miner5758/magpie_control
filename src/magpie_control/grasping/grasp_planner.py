@@ -1,5 +1,5 @@
 """V2 grasp planner — fuse the shape-gated ladder with per-object priors into
-one plan the scripted expert executes (docs/V2_AUTOGRASP_PLAN.md C1-C5, D1, D5).
+one plan the scripted expert executes (docs/plans/V2_AUTOGRASP_PLAN.md C1-C5, D1, D5).
 
 The ladder (perception) answers WHERE and WHICH ORIENTATION from this frame.
 GraspMemory (history) answers HOW HARD and roughly HOW WIDE from past grasps of

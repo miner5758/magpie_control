@@ -1,4 +1,4 @@
-"""Deformation / squish grading term for V2 (docs/V2_AUTOGRASP_PLAN.md D2).
+"""Deformation / squish grading term for V2 (docs/plans/V2_AUTOGRASP_PLAN.md D2).
 
 V1's reward gate was: held-through-lift AND Gemini grade >= 0.6. That misses
 the failure mode fruit introduces — held but CRUSHED. "Delicately" has to be
