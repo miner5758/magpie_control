@@ -63,7 +63,7 @@
 
 <h1>Auto-Grasp documentation</h1>
 <p>Auto-Grasp drives a UR5 arm and the MAGPIE gripper to pick up any named object delicately: Gemini names it, SAM3 segments it, the grasp angle comes from its point cloud and the force from DeliGrasp plus a learned grasp memory, and a slip guard holds it through the lift. Pickups that pass a quality gate are saved as LeRobot training data for end-to-end policies trained on NSF DeltaAI.</p>
-<p class="meta">Last updated 2026-11-16 (Restructure Plan, rollout step 3). Links are relative: Markdown files open as plain text from disk and render on GitHub.</p>
+<p class="meta">Last updated 2026-11-16 (Restructure Plan, rollout step 10). Links are relative: Markdown files open as plain text from disk and render on GitHub.</p>
 
 <h2>I want to…</h2>
 <div class="tasks">
@@ -148,18 +148,15 @@
 
 <div class="note">
 <h2>Known stale content</h2>
-<p>These still describe an older layout and are updated in rollout step 10, after the notebook is split:</p>
+<p>Still open after rollout step 10 (the guides now follow <code>v2_collect.ipynb</code> and the package layout):</p>
 <ul>
-  <li><a href="guides/RUNNING.md">RUNNING</a>, <a href="guides/ARCHITECTURE.md">ARCHITECTURE</a>, <a href="guides/GRASP_MEMORY.md">GRASP_MEMORY</a>, <a href="guides/SLIP_GUARD.md">SLIP_GUARD</a>, <a href="guides/POINT_CLOUD_PIPELINE.md">POINT_CLOUD_PIPELINE</a>, <a href="guides/ROS_NODE_API.md">ROS_NODE_API</a> and <a href="guides/INSTALLATION.md">INSTALLATION</a> use the cell names of the original <code>magpie_demo.ipynb</code> (<code>c01</code>, <code>c04</code>, <code>17ea9af9</code>, …), not <code>v2_collect.ipynb</code>.</li>
-  <li><a href="guides/pickup_pipeline.md">pickup_pipeline.md</a> and <a href="guides/pipeline_map.html">pipeline_map.html</a> describe the pickup as one notebook cell; it is now <code>src/magpie_control/pipeline/</code>, one module per stage (step 9).</li>
   <li>The pipeline stages still share state through the notebook namespace (each stage runs with it as its globals, see <code>pipeline/context.py</code>); explicit per-stage inputs and outputs are a later pass.</li>
-  <li>Code still names old doc paths: the former <code>v2</code> modules' docstrings in <code>grasping/</code> and <code>recording/</code> (<code>docs/V2_AUTOGRASP_PLAN.md</code>), the two <code>cluster/nsf_train_*.slurm</code> comments and a notebook cell-11 <code>print()</code> (<code>docs/NSF_TRAINING.md</code>, now <a href="guides/DELTAAI_TRAINING.md">DELTAAI_TRAINING.md</a>).</li>
-  <li><a href="guides/PROCEDURE.md">PROCEDURE.md</a> is a dated record (2026-06-05) of the original setup, kept as history.</li>
-  <li>Older guides still give <code>scripts/…</code> paths for files that moved to <code>tools/</code>, <code>servers/</code> and <code>cluster/</code> in step 4: <a href="guides/RUNNING.md">RUNNING</a>, <a href="guides/FULL_PIPELINE.md">FULL_PIPELINE</a>, <a href="guides/TESTING.md">TESTING</a>, <a href="guides/PROCEDURE.md">PROCEDURE</a>, the architecture diagram in <a href="guides/ARCHITECTURE.md">ARCHITECTURE</a> and the V2 plan. Dated reports keep the paths they were written with.</li>
-  <li>Comments in <code>perception/grasp_detectors/base.py</code> and <code>socket_detector.py</code> still point at <code>scripts/sam3_infer.py</code> (now <code>servers/sam3/sam3_infer.py</code>).</li>
-  <li>Older guides still use the flat import paths (<code>magpie_control.ur5</code>, <code>from pointcloud_utils import</code>, …) changed in step 5; <a href="guides/MODULE_PATHS.md">MODULE_PATHS</a> has the mapping.</li>
-  <li>Machine paths not yet in <a href="../config/robot.yaml">robot.yaml</a>: the notebook's own (they switch over as their cells move in steps 8 and 9), three standalone tools (<code>make_ablation_dataset.py</code>, <code>rerun_view.py</code>, <code>reset_grasp_data.py</code>) and the shell scripts.</li>
-  <li><a href="../servers/README.md">servers/README.md</a> refers to bridge scripts under <code>scripts/grasp_detectors/bridges/</code> that are not in the repository, and <a href="guides/ARCHITECTURE.md">ARCHITECTURE</a> lists a <code>vlm_consistency.py</code> that is not either.</li>
+  <li><a href="guides/PROCEDURE.md">PROCEDURE.md</a> is a dated record (2026-06-05) of the original setup, kept as history with the paths and import names it was written with; so are the dated reports.</li>
+  <li><a href="guides/TESTING.md">TESTING</a> names stage scripts (<code>scripts/test_*.py</code>) that were removed before the restructure, in commit <code>4d3fa39</code>; the guide says so at the top.</li>
+  <li><a href="guides/pipeline_map.html">pipeline_map.html</a> phases 3–5 (train, deploy, eval) are the measured V1 record; the <code>v1_test</code> and <code>v1_eval</code> notebooks they describe are not in the repository.</li>
+  <li>Machine paths not yet in <a href="../config/robot.yaml">robot.yaml</a>: the notebook's <code>sys.path</code> bootstraps and cell 11's path to the audit tool, three standalone tools (<code>make_ablation_dataset.py</code>, <code>rerun_view.py</code>, <code>reset_grasp_data.py</code>) and the shell scripts.</li>
+  <li><a href="../servers/README.md">servers/README.md</a> refers to bridge scripts under <code>scripts/grasp_detectors/bridges/</code> that are not in the repository; <code>vlm_consistency.py</code>, named in <a href="guides/RUNNING.md">RUNNING</a> and <a href="guides/ARCHITECTURE.md">ARCHITECTURE</a>, is not either.</li>
+  <li>Known bug, recorded in a comment: the judge (<code>pipeline/judge.py</code>) patches the last line of <code>grasps_YYYY-MM-DD.jsonl</code>, but nothing in V2 appends to that file (see <a href="guides/VLA_DATA_FORMAT.md">VLA_DATA_FORMAT</a>).</li>
 </ul>
 </div>
 
