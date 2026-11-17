@@ -28,7 +28,7 @@ def _run_stage():
     global _mmpp, _mp, _mpts, _mrect, _mrh, _mrw, _mw, _mxs, _mys, _near, _new_ext
     global _norm_sc, _obb_centre, _obj_ctr, _obj_rad, _pca_buf, _pca_plot_bytes, _pos
     global _pr3, _r3, _sc, _shape, _short_px, _skip_visual, _sym, _symm, _th3, _topk
-    global _tz, _v2_propose, _v2e, _v2p, _v2sys, _valid, _ve, _wdev, _we, _wp, _wrh
+    global _tz, _v2_propose, _v2e, _v2p, _valid, _ve, _wdev, _we, _wp, _wrh
     global _wrw, _wz, _xy_mask, afz, ang, ap, ap_rot, ax_g, ax_s, axp1, axp2, c2, cen
     global col, dm, ev, evec, ext, fig, gfz, grasp_off, grasp_pose, i, idx, lbl
     global obj_height_est, obj_w_mm, p2, p_cam, p_obj, pca, ptc, pts_top, reason, s2
@@ -87,7 +87,6 @@ def _run_stage():
                     _tz=TABLE_Z, _cam_h=CAMERA_MOUNT_Z_OFFSET_M, _strat=strategy,
                     _res=_ggx_result):
         try:
-            sys.path.insert(0, os.path.expanduser('~/magpie_control/src'))
             from magpie_control.perception.grasp_detectors import socket_detector as _sdc
             _det = {'graspgen': _sdc.graspgen,
                     'graspgenx': _sdc.graspgenx}[_GMETHOD_raw]()
@@ -481,9 +480,6 @@ def _run_stage():
                     _flat_mask = (90. - float(_mrect)) % 90.
                     # ── V2 ladder: measure grasp_yaw + aspect (drive happens later) ──
                     try:
-                        import sys as _v2sys
-                        if '/home/user/magpie_control/src' not in _v2sys.path:
-                            _v2sys.path.insert(0, '/home/user/magpie_control/src')
                         from magpie_control.grasping.grasp_ladder import propose as _v2_propose
                         _v2p = _v2_propose((mask_use > 0).astype('uint8') * 255)
                         globals()['_v2_ladder_method'] = _v2p.method

@@ -15,7 +15,7 @@ def run(ns):
 
 def _run_stage():
     global _adev, _angle_reject, _centering_bad, _ds_root, _ep_files, _ep_idx, _pp, _q
-    global _rr_cmd, _sp, _v0_n, _v2_deform, _v2_gentle, _v2_method, _v2d, _v2de, _v2s
+    global _rr_cmd, _sp, _v0_n, _v2_deform, _v2_gentle, _v2_method, _v2d, _v2de
     global _vla_saved
     # ── Commit the VLA episode through the reward gate ──────────────────────────
     # Saved to the trainable LeRobot dataset ONLY if held AND quality >= 0.6.
@@ -54,8 +54,6 @@ def _run_stage():
         # Tighten once calibrated on real produce with priors.
         _v2_gentle = None; _v2_method = globals().get('_v2_ladder_method')
         try:
-            import sys as _v2s
-            if '/home/user/magpie_control/src' not in _v2s.path: _v2s.path.insert(0,'/home/user/magpie_control/src')
             from magpie_control.grasping.deformation_check import assess as _v2_deform
             _v2d = _v2_deform(result.get('obj_width_mm',0.) or 0.,
                               result.get('final_aperture',0.) or 0.,
