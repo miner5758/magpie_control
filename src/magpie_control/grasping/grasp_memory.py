@@ -550,3 +550,17 @@ class GraspMemory:
                  embeddings=store['embeddings'],
                  labels=store['labels'],
                  names=store['names'])
+
+
+# ── Listing (moved from notebook cell 2, rollout step 8) ─────────────────────
+
+def _most_grasps_first(prior_item):
+    """Sort key: objects with the most real grasps first (was `lambda x: -x[1]['n']`)."""
+    return -prior_item[1]['n']
+
+
+def print_priors(gm):
+    """Print every object in grasp memory: grasp count, force estimate and its std."""
+    for _name, _p in sorted(gm._priors.items(), key=_most_grasps_first):
+        print(f'  {_name:<30} n={_p["n"]:>3}  force={_p["x"]:.1f}N  std={_p["P"]**0.5:.2f}N')
+    print(f'\nTotal: {len(gm._priors)} objects')
