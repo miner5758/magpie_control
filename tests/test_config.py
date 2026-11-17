@@ -32,6 +32,23 @@ EXPECTED_VALUES = {
     "paths.gsnet_weights": "~/GSNetModels/graspness_realsense.tar",
     # notebook cell 1 ros_proc / cell 7 gripper reboot (pipeline.services, pipeline.recover)
     "ros.setup_command": "source /opt/ros/humble/setup.bash && source ~/ws_ctrl/install/setup.bash",
+    # notebook cell 1 GraspGenX preload (pipeline.services.start_all)
+    "graspgenx.launcher": "~/magpie_control/servers/graspgenx/run_graspgenx_server.sh",
+    # notebook cell 4 (pipeline.services.load_ros_libraries)
+    "ros.shared_library_dirs": [
+        "/opt/ros/humble/lib/x86_64-linux-gnu",
+        "/opt/ros/humble/lib",
+        "/home/user/ws_ctrl/install/magpie_msgs/lib",
+        "/home/user/ws_ctrl/install/magpie_control/lib",
+    ],
+    "ros.notebook_python_paths": [
+        "/opt/ros/humble/local/lib/python3.10/dist-packages",
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/home/user/ws_ctrl/install/magpie_msgs/local/lib/python3.10/dist-packages",
+        "/home/user/ws_ctrl/install/magpie_control/lib/python3.10/site-packages",
+        "/home/user/.local/lib/python3.10/site-packages",
+        "/home/user/magpie_control/src",
+    ],
     # slip_guard_node sys.path list
     "ros.python_paths": [
         "/opt/ros/humble/local/lib/python3.10/dist-packages",

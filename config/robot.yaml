@@ -42,9 +42,28 @@ paths:
   gsnet_io: ~/magpie_control/data/gsnet_io
   gsnet_weights: ~/GSNetModels/graspness_realsense.tar
 
+graspgenx:
+  # GraspGenX ZMQ server launcher, started in the background by pipeline.services.start_all().
+  launcher: ~/magpie_control/servers/graspgenx/run_graspgenx_server.sh
+
 ros:
   # Shell prefix that sources ROS 2 and the colcon workspace before `ros2 run ...`.
   setup_command: source /opt/ros/humble/setup.bash && source ~/ws_ctrl/install/setup.bash
+  # Preloaded (ctypes, RTLD_GLOBAL) by pipeline.services.load_ros_libraries() (notebook cell 4).
+  shared_library_dirs:
+    - /opt/ros/humble/lib/x86_64-linux-gnu
+    - /opt/ros/humble/lib
+    - /home/user/ws_ctrl/install/magpie_msgs/lib
+    - /home/user/ws_ctrl/install/magpie_control/lib
+  # Put on sys.path by load_ros_libraries(), in this order (cell 4 listed the last
+  # entry twice; the second was always skipped as already present).
+  notebook_python_paths:
+    - /opt/ros/humble/local/lib/python3.10/dist-packages
+    - /opt/ros/humble/lib/python3.10/site-packages
+    - /home/user/ws_ctrl/install/magpie_msgs/local/lib/python3.10/dist-packages
+    - /home/user/ws_ctrl/install/magpie_control/lib/python3.10/site-packages
+    - /home/user/.local/lib/python3.10/site-packages
+    - /home/user/magpie_control/src
   # Added to sys.path by the slip guard node before it imports rclpy.
   python_paths:
     - /opt/ros/humble/local/lib/python3.10/dist-packages
