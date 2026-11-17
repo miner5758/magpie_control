@@ -118,10 +118,12 @@
 <header>
   <div class="eyebrow">MAGPIE · UR5e + AX-12 gripper + D435i · LeRobot 0.4.4 · ACT 51.6M · NSF DeltaAI</div>
   <h1>The Full Pipeline, Step by Step</h1>
-  <p class="sub">Every step from an empty table to a graded policy heat-map — 36 steps in 6 phases,
-  with every gate, retry loop, and threshold the system actually uses. Follow the numbers top to bottom;
-  orange boxes are decision gates, colored branches say where each outcome goes.
-  <b style="color:var(--ink)">Measured end-to-end result (2026-07-13): 97/100 picks — rotated blocks 75/75, all 3 failures at 0° (the predicted aliasing).</b></p>
+  <p class="sub">Every step from an empty table to a graded policy heat-map: 36 steps in 6 phases,
+  with every gate, retry loop, and threshold the system uses. Phases 0–2 are the current collection
+  code (<code>notebooks/v2_collect.ipynb</code> driving <code>src/magpie_control/pipeline/</code>);
+  phases 3–5 are the V1 train, deploy and eval loop as it was run and measured. Follow the numbers
+  top to bottom; orange boxes are decision gates, colored branches say where each outcome goes.
+  <b style="color:var(--ink)">Measured V1 end-to-end result (2026-07-13): 97/100 picks — rotated blocks 75/75, all 3 failures at 0° (the predicted aliasing).</b></p>
   <div class="legend">
     <span class="lg gate"><b>◆ orange border</b> = decision gate</span>
     <span class="lg loop"><b>↩</b> = loops back to an earlier step</span>
@@ -130,10 +132,10 @@
 </header>
 
 <div class="map"><pre>
-PHASE 0 SETUP ─▶ PHASE 1 SCRIPTED EXPERT (×229 episodes) ─▶ PHASE 2 AUDIT ─▶ PHASE 3 TRAIN (DeltaAI)
-   steps 1–4        steps 5–15  ↩ self-resetting loop         step 16          steps 17–22
-                                                                                     │
-        ┌────────────────────────────────────────────────────────────────────────────┘
+PHASE 0 SETUP ─▶ PHASE 1 SCRIPTED EXPERT (run_pickup, ↩ grid loop) ─▶ PHASE 2 AUDIT ─▶ PHASE 3 TRAIN (DeltaAI)
+   steps 1–4        steps 5–15                                          step 16          steps 17–22
+                                                                                              │
+        ┌─────────────────────────────────────────────────────────────────────────────────────┘
         ▼
 PHASE 4 DEPLOY (10 Hz control loop, steps 23–30)  ─▶  PHASE 5 EVAL (×100 combos, steps 31–36) ─▶ heat-maps
 </pre></div>
@@ -162,34 +164,36 @@ PHASE 4 DEPLOY (10 Hz control loop, steps 23–30)  ─▶  PHASE 5 EVAL (×100 
 <div class="steps">
 
   <div class="step"><span class="num">1</span>
-    <h3>Launch the driver stack<span class="where">cell 1</span></h3>
+    <h3>Launch the driver stack<span class="where">cell 1 · pipeline/services.py start_all()</span></h3>
     <p>Kill any stale nodes (SIGTERM first so the UR5e releases RTDE cleanly, then SIGKILL), then spawn
     each driver as a child of the kernel, logging to <b>/tmp/log_*.txt</b>. SAM3 is a separate
-    subprocess over a Unix socket (~90&nbsp;s boot); GraspGenX serves on ZMQ.</p>
+    subprocess over a Unix socket (~90&nbsp;s boot); GraspGenX serves on ZMQ. Both stay resident all
+    session. Grasp memory (<b>gm</b>) is created here.</p>
     <div class="chips"><span class="chip">ur5_node</span><span class="chip">gripper_node</span>
-    <span class="chip">realsense2_camera</span><span class="chip">ft_sensor_node</span>
+    <span class="chip">realsense2_camera</span><span class="chip">ft_sensor_node</span><span class="chip">slip_guard_node</span>
     <span class="chip">SAM3 → /tmp/sam3.sock</span><span class="chip">GraspGenX → :5557</span></div>
     <div class="hwnote"><span class="tag">⚠ VRAM budget (RTX 2070, 8 GB)</span>
-    SAM3 ~4.5 GB + GraspGenX ~1.8 GB + policy ~1 GB ≈ full. Stale Jupyter kernels hold ~478 MB each —
-    kill them or the policy load OOMs.</div>
+    SAM3 ≈3.9 GB + GraspGenX ≈0.8 GB measured during collection (peak ≈4.8 GB); a deployed policy adds
+    ~1 GB. Stale Jupyter kernels hold ~478 MB each — kill them or the policy load OOMs.</div>
   </div>
 
   <div class="step"><span class="num">2</span>
-    <h3>ROS libs, imports, helper node<span class="where">cells 2–5</span></h3>
-    <p>Preload ROS shared libraries so rclpy imports inside VS Code, add <b>scripts/</b> to the path,
-    build the helper <b>node</b>: camera/depth/TCP/gripper-state/wrench subscriptions + service clients
-    for arm moves and every gripper action.</p>
+    <h3>Settings, ROS libs, constants, client<span class="where">cells 2–6</span></h3>
+    <p>Settings (<b>ACTIVE_OVERRIDE</b>, <b>LADDER_DRIVES_ANGLE</b>, <b>GRASP_METHOD</b>), then preload the
+    ROS shared libraries so rclpy imports inside VS Code, read the constants from
+    <b>config/robot.yaml</b>, and build the ROS client <b>node = MagpieClient()</b>: camera/depth/TCP/
+    gripper-state/wrench subscriptions + service clients for arm moves and every gripper action.</p>
     <div class="chips"><span class="chip">/arm/tcp_pose</span><span class="chip">/gripper/state @10 Hz</span>
     <span class="chip">/arm/move_l · /arm/stop</span><span class="chip">open/close/set_pos/set_force/clear_error</span></div>
   </div>
 
   <div class="step gate"><span class="num">3</span>
-    <h3>GO HOME + verified gripper reset<span class="where">GO HOME cell — run before every rollout</span></h3>
+    <h3>GO HOME + verified gripper reset<span class="where">cell 7 · pipeline/recover.py — run whenever things go wrong</span></h3>
     <p>Release servo mode (<b>/arm/stop</b> — after servoL streaming the controller refuses moveL until stopped),
     two-stage move to the dataset home pose (vertical first, then lateral), then <b>reboot the gripper driver</b>:
     pkill + relaunch re-runs <code>Gripper.__init__</code> → torque=200 written to both AX-12s, USB port reopened.
     Open at 16&nbsp;N and read the aperture.</p>
-    <div class="chips"><span class="chip">HOME = median frame-0 pose of the dataset</span>
+    <div class="chips"><span class="chip">go_home()</span><span class="chip">reset_gripper_verified()</span>
     <span class="chip">verify: aperture &gt; 80 mm</span></div>
     <div class="branches">
       <div class="br yes"><span class="tag">APERTURE &gt; 80 mm</span>“open VERIFIED” → continue to step 4</div>
@@ -202,109 +206,144 @@ PHASE 4 DEPLOY (10 Hz control loop, steps 23–30)  ─▶  PHASE 5 EVAL (×100 
   </div>
 
   <div class="step"><span class="num">4</span>
-    <h3>One scripted pickup<span class="where">cells 7–8, block near centre</span></h3>
-    <p>Runs the full expert once: measures <b>TABLE_Z</b> from the depth cloud (feeds every z-floor),
-    and loads the pickup namespace the collector/eval will re-run via <code>run_cell</code>.</p>
-    <div class="chips"><span class="chip">TABLE_Z → z-floor = table + 231 mm gripper + 3 mm</span></div>
+    <h3>Per-pickup setup<span class="where">cell 8 · run_pickup() → context.prepare</span></h3>
+    <p><code>run_pickup(globals())</code> first runs <b>context.prepare</b>: loads the saved camera calibration
+    (<b>data/last_calibration.json</b>: clocking Rz, z-offset, lateral offset) and fills in defaults for
+    settings a manual run leaves unset. Every stage then runs with the notebook namespace as its globals,
+    so each value it sets can be inspected afterwards. <b>TABLE_Z</b> is measured per pickup in step 6 —
+    no clear-table step.</p>
+    <div class="chips"><span class="chip">STAGES: detect → estimate_force → localise → choose_angle → grasp → lift → wrap_up</span></div>
   </div>
 </div>
 
 <!-- ══════════════ PHASE 1 ══════════════ -->
-<div class="phase"><span class="pn">PHASE 1</span><h2>Scripted expert — the data generator</h2><span class="freq">×229 episodes · 66.7/hr</span></div>
+<div class="phase"><span class="pn">PHASE 1</span><h2>Scripted expert — the data generator</h2><span class="freq">V1: ×229 episodes · 66.7/hr</span></div>
 <div class="steps">
 
   <div class="step"><span class="num">5</span>
-    <h3>Next grid target from the ledger</h3>
+    <h3>Next grid target from the ledger<span class="where">cell 10 · pipeline/grid_sequencer.py</span></h3>
     <p>Coverage is <b>designed, not random</b>: 5×5 positions at 3 cm spacing × 7 angles at 15°, plus
-    jitter (±1 cm, ±5°), extra edge repetitions, and ~15% deliberate-offset recovery episodes.
-    The ledger (<b>data/v1_coverage.json</b>) makes collection resume-safe.</p>
-    <div class="chips"><span class="chip">225 combos, serpentine order</span><span class="chip">V0 comparison: random ±4 cm → 71% one angle</span></div>
+    jitter (±1 cm, ±5°), 20 extra edge repetitions, and 30 deliberate-offset recovery episodes.
+    The ledger (<b>data/v1_coverage.json</b>) makes collection resume-safe. <b>PROBE = True</b> runs a
+    10-episode reliability probe first (edit it in the module). Single pickups skip this step: run cell 8.</p>
+    <div class="chips"><span class="chip">serpentine order</span><span class="chip">calls run_pickup() per combo</span><span class="chip">V0 comparison: random ±4 cm → 71% one angle</span></div>
   </div>
 
   <div class="step"><span class="num">6</span>
-    <h3>Detect the block — SAM3</h3>
-    <p>Text query → pixel-accurate mask + boxes + scores over the Unix-socket bridge.
-    Retried if nothing scores; the episode aborts if the block truly isn’t there.</p>
-    <div class="chips"><span class="chip">query: "red block"</span><span class="chip">mask → 2D PCA / minAreaRect</span></div>
+    <h3>Detect the object — Gemini + SAM3<span class="where">pipeline/detect.py</span></h3>
+    <p>Back to home if the arm is off it. <b>Gemini</b> names the object (or <b>ACTIVE_OVERRIDE</b>), then
+    SAM3 turns the name into a pixel-accurate mask over the Unix-socket bridge. Depth validity check;
+    <b>TABLE_Z</b> from a depth ring around the object.</p>
+    <div class="branches">
+      <div class="br yes"><span class="tag">MASK FOUND</span>continue to step 7</div>
+      <div class="br alt"><span class="tag">MISS</span>↩ move 2 cm closer and retry (×3), then a better description, then depth clustering</div>
+      <div class="br no"><span class="tag">ALL FAIL</span>raise — the pickup stops (“no detection”)</div>
+    </div>
   </div>
 
-  <div class="step"><span class="num">7</span>
-    <h3>Move above + closed-loop centering</h3>
-    <p>Arm moves over the detection, then visual-servoes until the mask centroid sits under the TCP.
-    Recording starts at the <b>first manipulation move</b> — the reach is training signal too.</p>
+  <div class="step gate"><span class="num">7</span>
+    <h3>Estimate the grip force<span class="where">pipeline/estimate_force.py</span></h3>
+    <p>Memory prior first (named Kalman state, DINOv2 nearest-neighbour for unseen objects). Otherwise
+    <b>DeliGrasp</b> in a background thread: Gemini estimates mass, friction μ, stiffness k →
+    <code>fi = clip(m·9.81/μ, 0.15, 16)</code> N; the force cap is <code>clip(k·0.012, 1, 16)</code> N for
+    soft objects (k &lt; 400 N/m), <code>clip(k·0.025, 1, 16)</code> N for stiff ones.</p>
+    <div class="branches">
+      <div class="br yes"><span class="tag">MEMORY CONFIDENT (n ≥ 2, std &lt; 0.6 N)</span>skip DeliGrasp — force from memory</div>
+      <div class="br alt"><span class="tag">OTHERWISE</span>DeliGrasp runs alongside steps 8–9</div>
+    </div>
   </div>
 
   <div class="step gate"><span class="num">8</span>
-    <h3>Choose the grasp angle — flat-face snap</h3>
-    <p>Segmented point cloud → <b>minAreaRect on the SAM3 mask</b> snaps the grasp perpendicular to the
-    block’s flat face. Deterministic — this replaced the Gemini angle arbiter that caused V0’s
-    42/62-at-90° angle collapse.</p>
+    <h3>Localise — top-down scan, recording starts<span class="where">pipeline/localise.py</span></h3>
+    <p>Rough XY from the mask's depth. Then a top-down scan above the object, centring, side + top-down
+    scan merge and a stray-point filter. Recording starts at the <b>first manipulation move</b> — the
+    reach is training signal too.</p>
     <div class="branches">
-      <div class="br yes"><span class="tag">ANGLE CONSISTENT</span>proceed to step 9</div>
-      <div class="br no"><span class="tag">GEOMETRIC GATE FAILS</span>episode tagged <code>issue=angle</code> → never committed (kills action divergence)</div>
+      <div class="br yes"><span class="tag">≤ 15 cm FROM HOME</span>move over the object</div>
+      <div class="br no"><span class="tag">&gt; 15 cm</span>abort before moving — SAM3 grabbed the mat edge or a distractor</div>
+    </div>
+  </div>
+
+  <div class="step gate"><span class="num">9</span>
+    <h3>Choose the grasp angle — flat-face contract<span class="where">pipeline/choose_angle.py</span></h3>
+    <p>PCA on the top layer of the cloud gives the axes and the width. <b>GraspGenX</b> proposes grasps in a
+    background thread; the <b>Gemini arbiter</b> picks between the PCA angle and up to two GraspGenX
+    clusters. The <b>V1 angle contract</b> has the final word: <b>minAreaRect</b> on the mask snaps the
+    grasp to the object’s flat face — this replaced the free arbiter choice that caused V0’s
+    42/62-at-90° angle collapse. The shape ladder logs <code>[ladder]</code> but drives the angle only
+    when <b>LADDER_DRIVES_ANGLE = True</b> (currently False).</p>
+    <div class="branches">
+      <div class="br yes"><span class="tag">ANGLE CONSISTENT</span>proceed to step 10</div>
+      <div class="br no"><span class="tag">DEVIATION &gt; 10° FROM FLAT FACE</span>recorded in the result → the reward gate (step 13) rejects it</div>
     </div>
     <div class="hwnote"><span class="tag">⚠ known residual: 0°/90° aliasing</span>
     A square block at 0° and 90° is the same scene with two labels — slipped the mod-90 gate, taught the
-    policy to rotate ~43° on straight blocks. Fix queued (V1.1): canonical labels + ~35 replacement episodes.</div>
+    V1 policy to rotate ~43° on straight blocks. V1.1 fix: canonical labels + replacement episodes.</div>
   </div>
 
-  <div class="step"><span class="num">9</span>
-    <h3>Re-localise AT the grasp angle</h3>
-    <p>Detect again after rotating to the grasp angle, so the camera offset (frozen at scan angle) and the
-    finger offset (rotates with the grasp) <b>co-rotate and cancel</b>. This killed a systematic
-    left/right drift that flipped sides with the angle.</p>
+  <div class="step gate"><span class="num">10</span>
+    <h3>Re-localise AT the grasp angle, descend, close<span class="where">pipeline/grasp.py</span></h3>
+    <p>Detect again after rotating, so the camera offset (frozen at scan angle) and the finger offset
+    (rotates with the grasp) <b>co-rotate and cancel</b>. Then descend, pre-position the fingers to
+    <b>max(10, width + 8) mm</b>, and close with up to <b>4 attempts</b> — each one runs
+    <code>grip_refresh</code>: clear_error → set_force → close (the 2 N trap, step 3, is why).</p>
+    <div class="branches">
+      <div class="br yes"><span class="tag">FORCE ≥ slip_thresh</span>contact → lift</div>
+      <div class="br alt"><span class="tag">BELOW</span>↩ cf += 1 N (capped), retry</div>
+      <div class="br no"><span class="tag">RE-LOCALISE JUMP &gt; 60 mm</span>live auto_calibrate(); if that fails the episode is flagged unreliable</div>
+    </div>
+    <div class="chips"><span class="chip">slip_thresh = clip(F_min·0.9, 0.15, cap·0.9)</span><span class="chip">2.5 s per attempt</span></div>
   </div>
 
-  <div class="step"><span class="num">10</span>
-    <h3>Descend + DeliGrasp close</h3>
-    <p>Drop to grasp height (z-floor enforced), pre-position fingers to <b>width + 8 mm</b>, then
-    DeliGrasp force closure using VLM physics priors. Up to <b>3 physical grip attempts</b> — each one
-    runs <code>grip_refresh</code>: clear_error → set_force → close (the 2 N trap, step 3, is why).</p>
-    <div class="chips"><span class="chip">aperture staircase: 104 → width+8 → 20 mm</span><span class="chip">grip force ≈ 16 N</span></div>
-  </div>
-
-  <div class="step"><span class="num">11</span>
-    <h3>Slip-guarded incremental lift</h3>
-    <p>Lift in steps, re-asserting grip between each (AX-12 torque dies after ~1–2 s of holding).
-    The slip-guard node watches depth for the object dropping and reclamps.</p>
-    <div class="chips"><span class="chip">gripper-measured width recorded (truth beats the PCD guess)</span></div>
+  <div class="step gate"><span class="num">11</span>
+    <h3>Slip-guarded lift + hold check<span class="where">pipeline/lift.py</span></h3>
+    <p>Grip tightened to <code>min(cap, cf + 0.5)</code> before the arm rises (AX-12 torque dies after
+    ~1–2 s of holding). The slip-guard node watches depth for the object dropping and reclamps in
+    steps of <code>clip(k/2000, 0.15, 1.0)</code> N.</p>
+    <div class="branches">
+      <div class="br yes"><span class="tag">HELD</span>force ≥ slip_thresh·0.6 AND aperture ≥ width·0.4</div>
+      <div class="br no"><span class="tag">NOT HELD</span>result marks it; the reward gate rejects it</div>
+    </div>
   </div>
 
   <div class="step"><span class="num">12</span>
-    <h3>Recorder buffers the episode @ 10 Hz</h3>
-    <p>Wrist image + 9-dim state + 7-dim <b>declared action</b> (the expert’s waypoint targets, not
-    measured next-states — AWE-validated). <b>Episode ends at lift</b>: V0 wasted ~40% of frames on
-    carry/place and dithered after grasping.</p>
+    <h3>Episode ends at lift — wrap up<span class="where">pipeline/wrap_up.py</span></h3>
+    <p>The recorder has buffered wrist image + 9-dim state + 7-dim <b>declared action</b> (the expert’s
+    waypoint targets, not measured next-states — AWE-validated) at 10 Hz. <b>Episode ends at lift</b>:
+    V0 wasted ~40% of frames on carry/place. Slip-guard reclamps give the <b>true force label</b>;
+    grasp memory is updated with it.</p>
     <div class="chips"><span class="chip">state = [xyz, rotvec, grip_mm, grip_force, wrist_fz]</span>
-    <span class="chip">action = [target xyz, rotvec, aperture_mm]</span><span class="chip">median 11.2 s (V0: 39.6 s)</span></div>
+    <span class="chip">action = [target xyz, rotvec, grip_cmd (aperture mm)]</span><span class="chip">V1 median 11.2 s (V0: 39.6 s)</span></div>
   </div>
 
   <div class="step gate"><span class="num">13</span>
-    <h3>THE REWARD GATE — the robot judges itself</h3>
-    <p>Commit only if <b>physically held</b> (aperture band through the lift) AND the <b>Gemini quality
-    judge scores ≥ 0.6</b> (image of the grasp, temperature 0, deterministic rubric).</p>
+    <h3>THE REWARD GATE — the robot judges itself<span class="where">cell 9 · pipeline/judge.py + recording/reward_gate.py</span></h3>
+    <p>Commit only if <b>physically held</b> AND the <b>Gemini quality judge scores ≥ 0.6</b> (grasp and
+    held images, temperature 0, deterministic rubric), and the geometric checks pass: angle within 10°
+    of the flat face, deformation check, centring not unreliable.</p>
     <div class="branches">
-      <div class="br yes"><span class="tag">HELD ∧ JUDGE ≥ 0.6</span>episode → <code>data/lerobot_v1</code> (the trainable set)</div>
-      <div class="br no"><span class="tag">EITHER FAILS</span>→ <code>_attempts.jsonl</code> — auditable forever, trainable never</div>
+      <div class="br yes"><span class="tag">ALL PASS</span>episode → <code>data/lerobot_v2</code> (the trainable set)</div>
+      <div class="br no"><span class="tag">ANY FAILS</span>→ <code>lerobot_v2_attempts.jsonl</code> — auditable forever, trainable never</div>
     </div>
-    <div class="chips"><span class="chip">save rate at scale: 99.1% (231 attempts)</span><span class="chip">mean reward 0.90</span></div>
+    <div class="chips"><span class="chip">V1 save rate at scale: 99.1% (231 attempts)</span><span class="chip">mean reward 0.90</span></div>
   </div>
 
   <div class="step"><span class="num">14</span>
-    <h3>Self-reset: place at the NEXT grid target</h3>
-    <p>The expert places the block at the next combo’s position and angle itself — no human between
-    episodes. This is what makes 66.7 episodes/hour possible.</p>
-    <div class="loopback">↩ back to <b>step 5</b> for the next combo (225×)</div>
+    <h3>Self-reset: place at the NEXT grid target<span class="where">pipeline/wrap_up.py</span></h3>
+    <p>With <b>AUTO_PLACE_TARGET</b> set by the sequencer, the expert places the object at the next combo’s
+    position and angle itself — no human between episodes. That is what made 66.7 episodes/hour
+    possible in V1. Manual runs place at a random spot (<b>AUTO_PLACE_RANDOM</b>) or back at the centre.</p>
+    <div class="loopback">↩ back to <b>step 5</b> for the next combo</div>
   </div>
 
   <div class="step gate"><span class="num">15</span>
-    <h3>Auto-recovery (V1.1 collector)</h3>
-    <p>On a miss or crash: servo release → gripper driver reboot with verified open → home → <b>retry the
-    same combo</b>. Per-episode detail goes to a log file, the screen gets one line per 10 episodes
-    (20k output lines once froze VS Code).</p>
+    <h3>Failure handling<span class="where">pipeline/grid_sequencer.py</span></h3>
+    <p>A failed episode leaves the object at the next combo’s cell, so the sequencer runs an unrecorded
+    pickup to put it back and <b>retries the same combo</b>. Per-episode detail goes to a log file; the
+    screen gets a progress line every 10 saved episodes (20k output lines once froze VS Code).</p>
     <div class="branches">
-      <div class="br yes"><span class="tag">RECOVERED</span>↩ retry same combo (step 5)</div>
-      <div class="br no"><span class="tag">3 CRASHES IN A ROW / NO BLOCK</span>stop — block left the table; human places it back</div>
+      <div class="br yes"><span class="tag">FAILED</span>↩ re-position, retry same combo (up to MAX_RETRIES = 2)</div>
+      <div class="br no"><span class="tag">A PICKUP RAISES</span>stop for safety, ledger saved — run cell 7, fix, re-run cell 10</div>
     </div>
   </div>
 </div>
@@ -313,10 +352,11 @@ PHASE 4 DEPLOY (10 Hz control loop, steps 23–30)  ─▶  PHASE 5 EVAL (×100 
 <div class="phase"><span class="pn">PHASE 2</span><h2>Audit — data ships only if it passes</h2><span class="freq">once per dataset</span></div>
 <div class="steps">
   <div class="step gate"><span class="num">16</span>
-    <h3>Pre-training audit<span class="where">DATA_STANDARD step 4</span></h3>
-    <p>Four checks against the finished dataset: episode count ≥ target · angle histogram (worst bin
-    &lt; 45% — the collapse check) · grid coverage (0/25 holes) · episode-length outliers. In the
-    automated overnight cycle this audit <b>is the decision-maker</b>.</p>
+    <h3>Pre-training audit<span class="where">cell 11 · tools/data/audit_dataset.py · DATA_STANDARD step 4</span></h3>
+    <p>Checks against the finished dataset: episode count · angle histogram over the 7 bins (flags
+    LOW/HIGH bins — the collapse check) · grid coverage (holes) · episode-length outliers (&gt; 1.8× median).
+    In the automated overnight cycle this audit <b>is the decision-maker</b>. It reads the V1 dataset
+    paths (<code>paths.lerobot_v1</code>, <code>paths.lerobot_v1_attempts</code>).</p>
     <div class="branches">
       <div class="br yes"><span class="tag">PASS</span>V1 read: 229 eps · bins ~uniform · 25/25 cells · 0 outliers → push</div>
       <div class="br no"><span class="tag">FAIL</span>nothing ships; fix the data, re-collect the gap, re-audit</div>
@@ -331,14 +371,15 @@ PHASE 4 DEPLOY (10 Hz control loop, steps 23–30)  ─▶  PHASE 5 EVAL (×100 
 <div class="steps">
 
   <div class="step"><span class="num">17</span>
-    <h3>Authenticate once — SSH ControlMaster</h3>
+    <h3>Authenticate once — SSH ControlMaster<span class="where">docs/guides/DELTAAI_TRAINING.md</span></h3>
     <p><code>ssh deltaai exit</code> = password + Duo <b>once</b>; the socket persists 12 h and every
-    later ssh/rsync/sbatch rides it. This is what makes the unattended overnight cycle possible.</p>
+    later ssh/rsync/sbatch rides it. This is what makes the unattended overnight cycle
+    (<code>cluster/auto_train_cycle.sh</code>) possible.</p>
     <div class="chips"><span class="chip">aabid@dtai-login.delta.ncsa.illinois.edu</span><span class="chip">ControlPersist 12h</span></div>
   </div>
 
   <div class="step"><span class="num">18</span>
-    <h3>Push the dataset</h3>
+    <h3>Push the dataset<span class="where">cluster/nsf_push_v1.sh</span></h3>
     <p>rsync is incremental — re-running ships only new episodes.</p>
     <div class="chips"><span class="chip">rsync -az data/lerobot_v1/ deltaai:~/lerobot_v1/</span></div>
   </div>
@@ -354,7 +395,7 @@ PHASE 4 DEPLOY (10 Hz control loop, steps 23–30)  ─▶  PHASE 5 EVAL (×100 
   </div>
 
   <div class="step"><span class="num">20</span>
-    <h3>Submit + babysit for 2 minutes</h3>
+    <h3>Submit + babysit for 2 minutes<span class="where">cluster/nsf_train_v1.slurm</span></h3>
     <p>sbatch on one GH200 · ~0.037 s/step → 150k steps ≈ 1.5 h. Watch the first loss lines, then leave.
     ARM gotchas baked into the job: site pytorch module 2.7.0 (newest removed VideoReader),
     <code>--policy.push_to_hub=false</code> (job dies in 33 s without it), lerobot==0.4.4 pinned.</p>
@@ -385,7 +426,7 @@ PHASE 4 DEPLOY (10 Hz control loop, steps 23–30)  ─▶  PHASE 5 EVAL (×100 
 <div class="steps">
 
   <div class="step"><span class="num">23</span>
-    <h3>Load the policy<span class="where">v1_test DEPLOY cell</span></h3>
+    <h3>Load the policy<span class="where">v1_test notebook, DEPLOY cell (not in this repository)</span></h3>
     <p>ACT 51.6M on CUDA with a <b>real</b> CPU fallback (config.device must be re-set to 'cpu' before the
     retry — safetensors loads to config.device). Override <b>n_action_steps 100 → 10</b>: execute 1 s of
     each predicted chunk, then re-infer. <b>No temporal ensembling</b> — averaging rotation vectors near
@@ -466,7 +507,7 @@ PHASE 4 DEPLOY (10 Hz control loop, steps 23–30)  ─▶  PHASE 5 EVAL (×100 
 <div class="steps">
 
   <div class="step"><span class="num">31</span>
-    <h3>Stagehand places the block<span class="where">v1_eval.ipynb, last cell</span></h3>
+    <h3>Stagehand places the block<span class="where">v1_eval.ipynb, last cell (not in this repository)</span></h3>
     <p>The scripted expert (phase 1 machinery, nothing recorded) puts the block at the combo’s cell +
     angle — or it’s <b>already there</b>: a clean pick (grade ≥ 0.8, yaw error &lt; 15°) gets placed
     directly at the next combo’s pose, wrist-rotating the held block to the next angle. 90° is skipped
@@ -518,7 +559,7 @@ PHASE 4 DEPLOY (10 Hz control loop, steps 23–30)  ─▶  PHASE 5 EVAL (×100 
     success-by-ring-distance, yaw-error and aperture histograms. Renders on partial data too.</p>
     <div class="chips"><span class="chip">RESULT: 97/100 · rotated 75/75 · 0° = 22/25</span>
     <span class="chip">mean grade 0.70</span><span class="chip">no spatial falloff (97% @6 cm ring)</span>
-    <span class="chip">docs/figures/v1_eval_heatmap.png</span><span class="chip">full analysis: docs/V1_EVAL_REPORT.md</span></div>
+    <span class="chip">docs/figures/v1_eval_heatmap.png</span><span class="chip">full analysis: docs/reports/V1_EVAL_REPORT.md</span></div>
     <div class="loopback">↩ findings drive the next data design — V1.1 fixes the 0° aliasing, then <b>back to step 5</b> with better data. That loop IS the method.</div>
   </div>
 </div>
@@ -526,10 +567,12 @@ PHASE 4 DEPLOY (10 Hz control loop, steps 23–30)  ─▶  PHASE 5 EVAL (×100 
 </div><!-- /#full -->
 
 <footer>
-  Source of truth: <code>docs/FULL_PIPELINE.md</code> (every option explored + failure→fix ledger) ·
-  method: <code>docs/DATA_STANDARD.md</code> · cluster runbook: <code>docs/NSF_TRAINING.md</code> ·
-  measured comparison: <code>docs/V0_V1_COMPARISON.md</code>. Notebooks: v1_collect / v1_1_collect
-  (collection), v1_test (deploy), v1_eval (the 100-grasp eval).
+  Source of truth: <code>docs/guides/FULL_PIPELINE.md</code> (every option explored + failure→fix ledger) ·
+  method: <code>docs/guides/DATA_STANDARD.md</code> · cluster runbook: <code>docs/guides/DELTAAI_TRAINING.md</code> ·
+  measured comparison: <code>docs/reports/V0_V1_COMPARISON.md</code>. Collection (phases 0–2):
+  <code>notebooks/v2_collect.ipynb</code> driving <code>src/magpie_control/pipeline/</code>, see
+  <code>docs/guides/pickup_pipeline.md</code>. The V1 notebooks behind phases 4–5 (v1_test deploy,
+  v1_eval) are not in this repository.
 </footer>
 </div>
 
