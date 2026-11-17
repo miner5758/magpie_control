@@ -2,7 +2,25 @@
 
 ## Overview
 
-The pickup pipeline takes a single command — "pick up the object" — and executes a full grasp cycle: detect, localise, plan, grasp, lift, and record training data. It runs in two Jupyter cells from `notebooks/magpie_collect.ipynb`.
+The pickup pipeline takes a single command, "pick up the object", and runs a full grasp
+cycle: detect, estimate force, localise, choose the angle, grasp, lift, and record training
+data. It lives in `src/magpie_control/pipeline/`, one module per stage, and runs from
+cell 8 of `notebooks/v2_collect.ipynb`:
+
+```python
+run_pickup(globals())     # pipeline/run.py
+```
+
+`run_pickup` runs `context.prepare` and then each stage in `STAGES` order. Every stage
+runs with the notebook's namespace as its globals (`pipeline/context.py`), so the values
+one stage sets are what the next one reads, and all of them can be inspected in the
+notebook afterwards. Cell 9 then runs the judge (`pipeline/judge.py`) and the reward gate
+(`recording/reward_gate.py`).
+
+```
+context.prepare → detect → estimate_force → localise → choose_angle → grasp → lift → wrap_up
+                                                               (cell 9) → judge → reward_gate
+```
 
 ---
 
@@ -20,109 +38,179 @@ The pickup pipeline takes a single command — "pick up the object" — and exec
 ## Software Stack
 
 ```
-Gemini 2.5 Flash          — object identification, grasp strategy, DeliGrasp physics priors
-SAM3 (Segment Anything 3) — pixel-accurate object mask from text query
-GraspGenX (NVlabs)        — cross-embodiment 6-DOF grasp pose generation (MAGPIE gripper)
+Gemini (vlm.GEMINI_MODEL) — object naming, DeliGrasp physics priors, angle arbiter, judge
+SAM3 (Segment Anything 3) — pixel-accurate object mask from a text query (servers/sam3/)
+GraspGenX (NVlabs)        — cross-embodiment 6-DOF grasp proposals for the MAGPIE gripper
+                            (servers/graspgenx/)
 Open3D                    — point cloud build, denoise, PCA
-DeliGrasp                 — adaptive grip force from object physics
+DeliGrasp                 — grip force from estimated object physics
 LeRobot                   — 10 Hz episode recorder for VLA training
-Rerun                     — live + offline trajectory visualiser
+Rerun                     — live + offline trajectory viewer
 ```
+
+Physical constants (heights, offsets, sockets, data paths) come from `config/robot.yaml`.
 
 ---
 
-## Pipeline Steps
+## Pipeline stages
 
-### 1. Auto-Setup (start of cell 7)
-- Loads saved camera calibration from `data/last_calibration.json` (clocking angle Rz, z-offset, lateral offset) — no manual calibration cell needed after first session
-- TABLE_Z is auto-measured from the depth ring around the detected object — no clear-table step needed
+### 0. Setup: `context.prepare`
+- Loads the saved camera calibration from `data/last_calibration.json` (clocking angle Rz,
+  z-offset, lateral offset `_CAM_XY_OFFSET_M`), so no calibration cell is needed after the
+  first session
+- Fills in defaults for the settings a manual run does not set (for example
+  `AUTO_PLACE_RANDOM = False`)
 
-### 2. Object Detection
-- **Gemini** looks at the wrist camera image and names the object (2–4 words)
-- **SAM3** uses that name to produce a pixel mask; retries by moving 2 cm closer if it misses
+### 1. Detect: `detect.py`
+- **Gemini** names the main graspable object from the wrist image (`ACTIVE`);
+  `ACTIVE_OVERRIDE` (cell 2) wins if set
+- **SAM3** turns the name into a pixel mask. If it misses, the arm moves 2 cm closer
+  (`CLOSE_STEP_M`) and retries, up to 3 times (`MAX_DET_RETRIES`), then asks Gemini for a
+  better description
+- Depth validity check on the mask
+- `TABLE_Z` is measured from a ring of depth around the object, so no clear-table step is
+  needed; the detection crop is kept for the memory lookup
 
 ![Detection](../../data/grasp_log/20260629_143039_image_detect.jpg)
 
-### 3. Point Cloud Build
-Two scans are merged for a complete 3D model:
-1. Detection scan — arm at home height, wide view
-2. Close-up scan — arm moves 5 cm closer, denser points
+### 2. Estimate force: `estimate_force.py`
+- Memory prior from `GraspMemory.get_prior`: the object's named Kalman state, or a DINOv2
+  nearest-neighbour lookup for objects not in memory
+- If memory is confident (n≥2 and force std < 0.6 N) DeliGrasp is skipped and the force
+  parameters come from memory
+- Otherwise **DeliGrasp** runs in a background thread: Gemini estimates mass, friction μ
+  and stiffness k, which give `fi = clip(m·9.81/μ, 0.15, 16)` N and
+  `fc = clip(k·0.008, 1, 16)` N. A spec lookup can override mass, μ and k; the force cap is
+  then `clip(k·0.012, 1, 16)` N for soft objects (k < 400 N/m) or `clip(k·0.025, 1, 16)` N
+  for stiff ones
 
-Both scans are back-projected through the calibrated `_TCP_TO_CAM` extrinsic and merged via centroid alignment. Background (table) is subtracted using the pre-captured `BG_PTS` cloud.
+### 3. Localise: `localise.py`
+- Rough XY from the mask centroid's depth, in world frame
+- Workspace guard: the pickup stops if the detection is more than 0.15 m from home
+- Top-down scan above the object (second SAM3 call)
+- The VLA episode starts recording here
+- Centre over the object, merge the side and top-down scans, filter stray points
 
-### 4. Grasp Angle Selection
-PCA on the top-layer point cloud gives the object's major/minor axes. Three strategies compete:
-- `symmetric` — 45° (works for any object)
-- `short_side` — grip across the narrow axis (most stable)
-- `long_side` — grip along the long axis (for flat objects)
+### 4. Choose the angle: `choose_angle.py`
+PCA on the top layer of the point cloud gives the object's major and minor axes and the
+width the gripper spans (`obj_w_mm`). A shape model in grasp memory adds past extents.
 
-**GraspGenX** (NVlabs cross-embodiment model, conditioned on MAGPIE's swept volume) proposes a 6-DOF grasp pose, clustered into up to 3 candidate angles. It runs in a **background thread fired immediately after the point cloud is built**, overlapping the ~350 ms of PCA computation/visualisation on the main thread — by the time PCA finishes, GraspGenX is usually already done, so the parallelisation is close to free.
+**GraspGenX** (conditioned on the MAGPIE gripper's swept volume) proposes 6-DOF grasps,
+clustered into candidate angles. It runs in a **background thread started as soon as the
+point cloud is built**, overlapping the PCA work on the main thread, and the stage joins it
+(30 s timeout) before the arbiter.
 
-The PCA angle and the GraspGenX cluster angles are pooled into a candidate list, and **Gemini arbitrates across all of them** (`rank_grasp_angles_visual`) rather than a simple 2-way PCA-vs-GraspGenX disagreement check — it looks at the live wrist image and picks the candidate that grips the narrowest stable width across two flat faces.
+The **Gemini arbiter** (`rank_grasp_angles_visual`) sees the PCA angle and up to two
+GraspGenX clusters drawn on the live wrist image and picks one. With a single candidate it
+only verifies and nudges it.
 
-**VRAM: SAM3 and GraspGenX coexist** on the 8 GB card (measured: SAM3 ≈3.9 GB + GraspGenX ≈0.8 GB, peak ≈4.8 GB during real inference, ≈3 GB headroom). Both are preloaded at notebook startup and **stay warm for the entire session** — no per-grasp kill/reload of either model. This also keeps SAM3 available for the centering check and live recalibration below, which previously broke under an earlier kill/swap design.
+The **V1 angle contract** has the final word: the grasp angle must match the object's
+flat-face orientation from `minAreaRect`. A safety net catches elongated objects. The
+shape-gated ladder (box → minAreaRect, apple/lemon → polygon, banana → skeleton) logs a
+`[ladder]` line every pickup, and only drives the angle when `LADDER_DRIVES_ANGLE = True`
+(currently `False`).
+
+The stage ends with the offsets: `grasp_off = clip(obj_height/2, 10 mm, 40 mm)`, the
+fingertip-arc compensation, and the approach and grasp poses.
+
+**VRAM: SAM3 and GraspGenX coexist** on the 8 GB card (measured: SAM3 ≈3.9 GB + GraspGenX
+≈0.8 GB, peak ≈4.8 GB, ≈3 GB headroom). Cell 1 starts both and they stay warm for the whole
+session, so SAM3 is available for the centring check below.
 
 ![PCA Plot](../../data/grasp_log/20260629_143039_pca_plot.jpg)
 
-### 5. Grasp Execution
+### 5. Grasp: `grasp.py`
+- Starting force `cf_gp = clip(max(GP.initial_force, F_min·1.5), 0.5, force_cap)`, with
+  `F_min = m·9.81 / (2μ)`; blended with memory when n≥2 (`_w = min(0.9, n/4)`); after 3
+  grasps memory can raise the cap to `memory_mean·1.5`
+- `slip_thresh = clip(F_min·0.9, 0.15, force_cap·0.9)`
+
 ```
 open gripper
-→ approach (APPROACH_H = 10 cm above object)
-→ rotate wrist to grasp angle
-→ pre-descent centering check (SAM3 re-detects the object live, mask centroid vs image centre, ≤80 px threshold; if off and a simple XY correction is unreliable, triggers live `auto_calibrate()` recalibration before continuing)
-→ descend to grasp Z (object midpoint − arc compensation for finger drop)
-→ DeliGrasp close: Gemini estimates mass/stiffness/friction → force setpoint
-→ slip guard: monitors wrist Fz; re-closes if grip slips
-→ lift to approach height
+→ approach above the object (APPROACH_H) and rotate the wrist to the grasp angle
+→ pre-descent check: SAM3 re-detects the object at the grasp angle and the target XY is
+  re-localised in world frame (ignored if it disagrees with the top-down position by
+  >80 mm). If the correction is too large to trust (>60 mm), auto_calibrate() runs live,
+  then the object is re-localised. If that fails, the episode is flagged 'unreliable'
+→ descend to grasp Z; snapshot snap_grasp
+→ pre-position the gripper to max(10, obj_w_mm + 8) mm
+→ up to 4 close attempts, 2.5 s each; force below slip_thresh → cf += 1.0 N (capped)
 ```
 
 ![Grasp](../../data/grasp_log/20260629_143039_image_grasp.jpg)
+
+### 6. Lift: `lift.py`
+- `lift_force = min(force_cap, cf + 0.5)` is set before the arm moves
+- The slip guard runs during the rise with `force_step = clip(k/2000, 0.15, 1.0)` N
+  (0.5 N without k); it re-clamps if the object slips
+- Hold check at the top: force ≥ `slip_thresh·0.6` and aperture ≥ `obj_w_mm·0.4`
+
 ![Held](../../data/grasp_log/20260629_143039_image_held.jpg)
 
-### 6. DeliGrasp Force Policy
-After contact, Gemini is queried with the wrist camera image to estimate:
-- Object mass (g)
-- Spring constant / stiffness (N/m)
-- Coefficient of friction
+### 7. Wrap up: `wrap_up.py`
+- The VLA episode ends at the lift
+- Slip-guard re-clamp events give `true_force_label`, the force training target
+- Grasp offset measurement
+- Memory write-back: point cloud, outcome, and `gm.update` with `true_force_label`
+- Result dict, then place-down: at `AUTO_PLACE_TARGET` (grid sequencer), else a random
+  spot within `PLACE_HALF_M` (`AUTO_PLACE_RANDOM`), else back at the centre; lowered to
+  grasp Z + 8 mm and released
+- Summary print
 
-These feed a physics-based force model (`F = mg / (2μ)`) with safety margins. The gripper closes incrementally, checking for slip between each step.
+### 8. Judge and reward gate (cell 9)
+- **Judge** (`pipeline/judge.py`): Gemini at temperature 0 scores the grasp from 0 to 1
+  using `snap_grasp`, `snap_held` and the PCA plot
+- **Reward gate** (`recording/reward_gate.py`): the episode is committed to the LeRobot
+  dataset only if the object is held, quality ≥ 0.6, the measured angle deviation from the
+  flat face is ≤ 10°, the deformation check passes, and centring was not `unreliable`.
+  Everything else goes to the attempts log, never the trainable set. Each episode is
+  written to disk as soon as it is committed
 
-### 7. VLA Data Recording
-Throughout the grasp, `VLARecorder` samples at 10 Hz:
-- **State**: TCP pose (x,y,z,rx,ry,rz), gripper aperture (mm), grip force (N), wrist Fz (N)
+---
+
+## VLA data recording
+
+From the localise stage until the lift, `VLARecorder` (`recording/vla_recorder.py`)
+samples at 10 Hz:
+- **State**: TCP pose (x, y, z, rx, ry, rz), gripper aperture (mm), grip force (N), wrist Fz (N)
 - **Action**: commanded TCP pose + grip open/close
-- **Image**: wrist camera RGB (848×480)
-
-Episodes pass a **reward gate** (object held AND grasp quality ≥ 0.6) before being committed to the LeRobot dataset at `data/lerobot_magpie/`. An episode whose centering check above ended in `unreliable` (object lost after rotation, or recalibration itself was untrustworthy) is excluded from the gate regardless of grasp success, since the recorded pose can't be trusted as a clean demonstration. Each episode is flushed to disk immediately after commit — no data loss if the kernel dies.
+- **Image**: wrist camera RGB
 
 ---
 
 ## Calibration
 
-### Camera Clocking (Rz)
-`auto_calibrate()` jogs the arm ±30 mm in world X and Y, measures the pixel shift of the detected object, and finds the rotation angle that best predicts those shifts. Two-stage search: coarse 4-quadrant then fine ±45° at 1° resolution. Result saved to `data/last_calibration.json`.
+### Camera clocking (Rz)
+`auto_calibrate()` jogs the arm ±30 mm in world X and Y, measures the pixel shift of the
+detected object, and finds the rotation angle that best predicts those shifts. Two-stage
+search: coarse 4-quadrant, then fine ±45° at 1° resolution. The result is saved to
+`data/last_calibration.json`. It also runs live from the grasp stage when the pre-descent
+correction is too large (see above).
 
-### Z-Offset
-Camera-to-TCP distance = 0.144 m (0.120 m nominal + 0.024 m measured mount offset). This sets the TABLE_Z correctly (~33 mm above base).
+### Z-offset
+Camera-to-TCP distance = 0.144 m (0.120 m nominal + 0.024 m measured mount offset;
+`tcp_to_camera_z_measured_m` in `config/robot.yaml`).
 
-### Lateral Offset
-`_CAM_XY_OFFSET_M` in constants cell compensates for the colour lens not being centred in the camera housing (two IR holes visible). Tunable by observing consistent grasp miss direction.
+### Lateral offset
+`_CAM_XY_OFFSET_M` compensates for the colour lens not being centred in the camera
+housing. It is loaded with the calibration; tune it by watching for a consistent grasp
+miss direction.
 
 ---
 
-## Running It
+## Running it
 
 ```
-notebooks/magpie_collect.ipynb
-  Cell 0:   title / notes
-  Cells 1–6: startup (ROS nodes, imports, constants, Demo node, GraspGenX preload)
-  Cell 7:   full pickup  ← run this each grasp
-  Cell 8:   summary + commit + Rerun  ← run after each grasp
+notebooks/v2_collect.ipynb
+  Cells 1–7: startup (services, settings, ROS libraries, constants, client, go home)
+  Cell 8:    full pickup  ← run this each grasp
+  Cell 9:    judge + reward gate  ← run after each grasp
+  Cell 10:   grid sequencer (many pickups, optional)
+  Cell 12:   shutdown
 ```
 
-Cell 1 starts the GraspGenX ZMQ server in the background during startup so it's warm by the first grasp; it then stays resident alongside SAM3 for the rest of the session (see VRAM note above).
-
-Between grasps: reset the object, re-run cells 7 → 8.
+Between grasps: reset the object, re-run cells 8 → 9. Full session steps:
+[RUNNING.md](RUNNING.md).
 
 ---
 
@@ -131,16 +219,17 @@ Between grasps: reset the object, re-run cells 7 → 8.
 | Field | Value |
 |---|---|
 | Format | LeRobot v3 (parquet + MP4 video) |
-| repo_id | `magpie/grasp` |
-| Root | `~/magpie_control/data/lerobot_magpie/` |
+| repo_id | `magpie/v1` |
+| Root | `~/magpie_control/data/lerobot_v2/` (`paths.lerobot_v2`) |
+| Attempts log | `~/magpie_control/data/lerobot_v2_attempts.jsonl` |
 | FPS | 10 Hz |
-| State dim | 9 (x,y,z,rx,ry,rz, grip_mm, grip_force, wrist_fz) |
-| Action dim | 7 (x,y,z,rx,ry,rz, grip_cmd) |
+| State dim | 9 (x, y, z, rx, ry, rz, grip_mm, grip_force, wrist_fz) |
+| Action dim | 7 (x, y, z, rx, ry, rz, grip_cmd) |
 
 Visualise a recorded episode:
 ```bash
 python -m lerobot.scripts.lerobot_dataset_viz \
-  --repo-id magpie/grasp \
-  --root ~/magpie_control/data/lerobot_magpie \
+  --repo-id magpie/v1 \
+  --root ~/magpie_control/data/lerobot_v2 \
   --episode-index 0
 ```
