@@ -298,11 +298,26 @@ def test_soft_threshold_boundary_matches_the_notebook_rule():
 
 
 # Each caller must use its prompt module (guards against re-inlining a prompt).
+PIPELINE_SOURCES = [
+    REPO_ROOT / "src" / "magpie_control" / "pipeline",
+    REPO_ROOT / "src" / "magpie_control" / "recording",
+]
+
+
+def pickup_source(cell_index):
+    """A notebook cell plus the pipeline modules its code moved into (rollout step 9)."""
+    texts = [notebook_cell_source(cell_index)]
+    for folder in PIPELINE_SOURCES:
+        for module_path in sorted(folder.glob("*.py")):
+            texts.append(module_path.read_text(encoding="utf-8"))
+    return "\n".join(texts)
+
+
 CALLER_WIRING = {
-    "notebook cell 8": (partial(notebook_cell_source, 8), [
+    "notebook cell 8": (partial(pickup_source, 8), [
         "OBJECT_NAMING_PROMPT", "BETTER_DESCRIPTION_PROMPT", "GRASP_DESCRIPTOR_SYSTEM_PROMPT",
         "grasp_descriptor_user_prompt(", "object_spec_lookup_prompt("]),
-    "notebook cell 9": (partial(notebook_cell_source, 9), [
+    "notebook cell 9": (partial(pickup_source, 9), [
         "grasp_judge.caption_before_close(", "grasp_judge.caption_at_close(", "grasp_judge.caption_after_lift(",
         "grasp_judge.caption_pca_plot(", "grasp_judge.caption_closing_axis(",
         "grasp_judge.orientation_history_note(", "grasp_judge.stiffness_note(", "grasp_judge.grasp_judge_prompt("]),
