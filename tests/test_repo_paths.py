@@ -25,12 +25,10 @@ GITIGNORED_TOP_LEVEL = {"data", "models"}
 RUNTIME_MARKERS = ("{", "$", "*")
 
 # Paths referenced today that are known not to exist. Recorded here, not fixed.
-KNOWN_MISSING_PATHS = {
-    # notebook cell 10 (grid sequencer) reads the pickup cell's source from
-    # this notebook, which is not on v2-dev. Restructure Plan open decision;
-    # cell 10 is rewritten in rollout step 9.
-    "notebooks/v1_collect.ipynb": "cell 10 grid sequencer source; not on this branch",
-}
+# Currently none: the last one, notebooks/v1_collect.ipynb (read by the grid
+# sequencer in notebook cell 10), went when the sequencer was rewritten to call
+# run_pickup() in rollout step 9.13.
+KNOWN_MISSING_PATHS = {}
 
 
 def tracked_files():
