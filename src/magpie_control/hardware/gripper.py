@@ -1,5 +1,6 @@
 import asyncio
 from magpie_control.hardware.ax12 import Ax12
+from magpie_control import config as robot_config
 import math
 import copy
 import time
@@ -68,13 +69,14 @@ class Gripper:
         self.Finger1.set_torque_limit(self.torque)
         self.Finger2.set_torque_limit(self.torque)
 
-        # Finger angle limits
-        self.Finger1theta_max = 176
-        self.Finger1theta_min = 85
-        self.Finger2theta_max = 304
-        self.Finger2theta_min = 218
-        self.Finger1theta_90 = 150
-        self.Finger2theta_90 = 245
+        # Finger angle limits (degrees), from config/robot.yaml gripper.finger_angles_deg
+        self.Finger1theta_max = robot_config.value('gripper.finger_angles_deg.left.max')
+        self.Finger1theta_min = robot_config.value('gripper.finger_angles_deg.left.min')
+        self.Finger2theta_max = robot_config.value('gripper.finger_angles_deg.right.max')
+        self.Finger2theta_min = robot_config.value('gripper.finger_angles_deg.right.min')
+        self.Finger1theta_90 = robot_config.value('gripper.finger_angles_deg.left.parallel')
+        self.Finger2theta_90 = robot_config.value('gripper.finger_angles_deg.right.parallel')
+        self.open_close_margin_deg = robot_config.value('gripper.open_close_margin_deg')
 
         self.default_parameters = {
             'torque': 200,
@@ -271,15 +273,15 @@ class Gripper:
                     print(f"  Failed to zero sensor {i+1}: {e}")
 
     def open_gripper(self):
-        open1 = int((self.Finger1theta_min+4)*1023/300)
-        open2 = int((self.Finger2theta_max-4)*1023/300)
+        open1 = int((self.Finger1theta_min+self.open_close_margin_deg)*1023/300)
+        open2 = int((self.Finger2theta_max-self.open_close_margin_deg)*1023/300)
         self.Finger1.set_goal_position(open1)
         self.Finger2.set_goal_position(open2)
         time.sleep( 0.005 ) # 5ms
 
     def close_gripper(self):
-        close1 = int((self.Finger1theta_max-4)*1023/300)
-        close2 = int((self.Finger2theta_min+4)*1023/300)
+        close1 = int((self.Finger1theta_max-self.open_close_margin_deg)*1023/300)
+        close2 = int((self.Finger2theta_min+self.open_close_margin_deg)*1023/300)
         self.Finger1.set_goal_position(close1)
         self.Finger2.set_goal_position(close2)
         time.sleep( 0.005 ) # 5ms

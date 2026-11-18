@@ -11,6 +11,14 @@ from magpie_control import config
 EXPECTED_VALUES = {
     # ur5.py magpie_tooltip; z = deligrasp_node GRIPPER_LENGTH and notebook GRIPPER_LEN
     "gripper.tooltip_offset_m": [0.012, 0.006, 0.231],
+    # hardware/gripper.py Finger1theta_* / Finger2theta_* and the +-4 in open/close_gripper
+    "gripper.finger_angles_deg.left.min": 85,
+    "gripper.finger_angles_deg.left.parallel": 150,
+    "gripper.finger_angles_deg.left.max": 176,
+    "gripper.finger_angles_deg.right.min": 218,
+    "gripper.finger_angles_deg.right.parallel": 245,
+    "gripper.finger_angles_deg.right.max": 304,
+    "gripper.open_close_margin_deg": 4,
     # ur5.py _CAMERA_XFORM, deligrasp_node _TCP_TO_CAM, auto_calib z_off default
     "camera.tcp_to_camera_z_m": 0.120,
     # notebook cell 5 _TCP_TO_CAM (0.120 + 0.024 measured mount error)

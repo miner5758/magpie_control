@@ -17,6 +17,22 @@ gripper:
   # component is the fingertip length (0.231 m) used by ur5.py,
   # deligrasp_node.py and the notebook.
   tooltip_offset_m: [0.012, 0.006, 0.231]
+  # AX-12 finger angles in degrees (servo units x 300/1023), read by
+  # hardware/gripper.py. left = Finger1 (servo ID 1), right = Finger2 (servo
+  # ID 2). min/max bound each finger's travel; parallel is the angle with the
+  # crank pointing straight down the gripper's centre line (aperture maths is
+  # relative to it). The left finger closes towards max, the right towards min.
+  finger_angles_deg:
+    left:
+      min: 85
+      parallel: 150
+      max: 176
+    right:
+      min: 218
+      parallel: 245
+      max: 304
+  # open_gripper()/close_gripper() stop this many degrees inside min/max.
+  open_close_margin_deg: 4
 
 pickup:
   # Notebook pickup tuning (cell 5). hard_floor_default_z_m is only the starting value:
