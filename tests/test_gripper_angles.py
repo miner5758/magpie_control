@@ -2,15 +2,20 @@
 
 Builds the real Gripper against a fake servo bus (no hardware) and checks the
 servo positions open_gripper() and close_gripper() send, and the aperture read
-back at the parallel pose. The expected positions are the ones the code sent
-before the angles moved to robot.yaml; changing them is a behaviour change.
+back at the parallel pose. Changing the expected positions is a behaviour
+change.
+
+The new gripper (calibrated 2026-11-18) refuses goals outside its servos'
+stored angle limits, so every commanded position must stay inside them.
+(The original gripper sent open 303/1023 and close 586/757.)
 """
 import pytest
 
 from magpie_control.hardware import gripper as gripper_module
 
-EXPECTED_OPEN_POSITIONS = {1: 303, 2: 1023}
-EXPECTED_CLOSE_POSITIONS = {1: 586, 2: 757}
+EXPECTED_OPEN_POSITIONS = {1: 298, 2: 717}
+EXPECTED_CLOSE_POSITIONS = {1: 570, 2: 444}
+SERVO_ANGLE_LIMITS = {1: (295, 574), 2: (441, 721)}
 
 
 class FakeServo:
@@ -58,6 +63,14 @@ def test_open_sends_the_configured_positions(gripper):
 def test_close_sends_the_configured_positions(gripper):
     gripper.close_gripper()
     assert goal_positions(gripper) == EXPECTED_CLOSE_POSITIONS
+
+
+@pytest.mark.parametrize("command", ["open_gripper", "close_gripper"])
+def test_commands_stay_inside_the_servo_angle_limits(gripper, command):
+    getattr(gripper, command)()
+    for servo_id, position in goal_positions(gripper).items():
+        lowest, highest = SERVO_ANGLE_LIMITS[servo_id]
+        assert lowest <= position <= highest
 
 
 def test_parallel_pose_reads_as_the_centre_offset_aperture(gripper):

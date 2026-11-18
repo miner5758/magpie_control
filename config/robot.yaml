@@ -22,17 +22,27 @@ gripper:
   # ID 2). min/max bound each finger's travel; parallel is the angle with the
   # crank pointing straight down the gripper's centre line (aperture maths is
   # relative to it). The left finger closes towards max, the right towards min.
+  #
+  # Calibrated 2026-11-18 for the new MAGPIE gripper. min/max are the servos'
+  # stored angle limits (left 295-574, right 441-721 servo units), rounded
+  # inward to 0.1 deg; a goal outside them is refused ("Angle limit error").
+  # parallel was measured with a 27.4 mm gap between the finger pads, which
+  # the aperture maths puts at crank straight down; fully closed then reads
+  # 1.6 mm, so the linkage matches the original gripper's.
+  # Original gripper (before 2026-11-18): left 85/150/176, right 218/245/304,
+  # margin 4.
   finger_angles_deg:
     left:
-      min: 85
-      parallel: 150
-      max: 176
+      min: 86.6
+      parallel: 148.4
+      max: 168.3
     right:
-      min: 218
-      parallel: 245
-      max: 304
+      min: 129.4
+      parallel: 145.2
+      max: 211.4
   # open_gripper()/close_gripper() stop this many degrees inside min/max.
-  open_close_margin_deg: 4
+  # 1 deg: opens to ~107 mm and closes to ~1 mm, so thin objects can be gripped.
+  open_close_margin_deg: 1
 
 pickup:
   # Notebook pickup tuning (cell 5). hard_floor_default_z_m is only the starting value:
