@@ -7,7 +7,10 @@ Two kinds of check:
 - known answer: block tilting gives one velocity axis along the arc, a force
   pressing toward the pivot, and about 0 N along the edge.
 """
-import time
+import os
+import pathlib
+import subprocess
+import sys
 
 import numpy as np
 import pytest
@@ -200,15 +203,38 @@ def test_block_tilt_forces_satisfy_newton_and_the_guards(block_tilt, angle_deg):
     assert np.all(problem.guard_matrix @ stacked - problem.guard_vector <= 1e-6)
 
 
-def test_block_tilt_step_solves_within_the_time_budget(block_tilt):
-    fingertip_position_m = block_tilt.fingertip_position_at_angle(np.radians(10.0))
-    durations_s = []
-    for _ in range(30):
-        start_s = time.perf_counter()
-        problem = block_tilt.build_problem(fingertip_position_m)
-        ochs.solve_force(problem, ochs.solve_velocity(problem))
-        durations_s.append(time.perf_counter() - start_s)
-    assert np.median(durations_s) < MAX_SOLVE_TIME_S
+TIMING_SCRIPT = """
+import time
+import numpy as np
+from magpie_control.control.hybrid import ochs
+from magpie_control.control.hybrid.primitives.{module} import {primitive}
+primitive = {primitive}.from_config()
+fingertip_position_m = primitive.fingertip_position_at_angle(primitive.start_angle_rad + np.radians(10.0))
+durations_s = []
+for _ in range(50):
+    start_s = time.perf_counter()
+    problem = primitive.build_problem(fingertip_position_m)
+    ochs.solve_force(problem, ochs.solve_velocity(problem))
+    durations_s.append(time.perf_counter() - start_s)
+print(np.median(durations_s))
+"""
+
+
+@pytest.mark.parametrize("module, primitive", [("block_tilt", "BlockTilt"), ("lever_up", "LeverUp")])
+def test_one_step_solves_within_the_time_budget(module, primitive):
+    """Design doc M1: each step solves in under 5 ms.
+
+    Timed in a fresh interpreter: inside a long pytest run on Windows, after
+    the MuJoCo tests, everything in the process ran ~3x slower (numpy, scipy
+    and plain Python alike; not memory, threads or GC), while a fresh process
+    and a plain script running the same scenarios stayed at ~1.7 ms.
+    """
+    source_dir = pathlib.Path(__file__).resolve().parents[1] / "src"
+    environment = dict(os.environ, PYTHONPATH=str(source_dir))
+    completed = subprocess.run([sys.executable, "-c", TIMING_SCRIPT.format(module=module, primitive=primitive)],
+                               capture_output=True, text=True, env=environment, check=True)
+    median_s = float(completed.stdout.strip().splitlines()[-1])
+    assert median_s < MAX_SOLVE_TIME_S
 
 
 def test_velocity_only_action_follows_the_planned_fingertip_velocity(block_tilt):

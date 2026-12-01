@@ -25,6 +25,7 @@ import psutil
 from magpie_control import config
 
 UR5_NODE_MARKER = "ur5_node"
+FT_SENSOR_NODE_MARKER = "ft_sensor_node"
 
 
 @dataclasses.dataclass(frozen=True)
@@ -113,6 +114,10 @@ class UR5FingertipRobot:
         flange_pose = np.asarray(self.ur5.get_tcp_pose(), dtype=float)
         return flange_pose[:3, 3] + flange_pose[:3, :3] @ self._offset_flange_m
 
+    def flange_rotation(self):
+        """3x3 flange orientation in the base frame (the ATI adapter's frame at zero())."""
+        return np.asarray(self.ur5.get_tcp_pose(), dtype=float)[:3, :3]
+
     def command_fingertip_velocity(self, velocity_mps):
         velocity_mps = np.asarray(velocity_mps, dtype=float)
         twist = [float(velocity_mps[0]), float(velocity_mps[1]), float(velocity_mps[2]), 0.0, 0.0, 0.0]
@@ -181,8 +186,8 @@ class PreflightError(RuntimeError):
     """A live run must not start."""
 
 
-def running_ur5_nodes(process_iter=psutil.process_iter, own_pid=None):
-    """Command lines of running processes that look like ur5_node (not this one)."""
+def running_processes(marker, process_iter=psutil.process_iter, own_pid=None):
+    """Command lines of running processes containing marker (not this one)."""
     if own_pid is None:
         own_pid = os.getpid()
     found = []
@@ -191,9 +196,26 @@ def running_ur5_nodes(process_iter=psutil.process_iter, own_pid=None):
         if info.get("pid") == own_pid:
             continue
         command_line = " ".join(info.get("cmdline") or [])
-        if UR5_NODE_MARKER in command_line:
+        if marker in command_line:
             found.append(command_line)
     return found
+
+
+def running_ur5_nodes(process_iter=psutil.process_iter, own_pid=None):
+    """Command lines of running processes that look like ur5_node (not this one)."""
+    return running_processes(UR5_NODE_MARKER, process_iter, own_pid)
+
+
+def check_no_ft_sensor_node(process_iter=psutil.process_iter):
+    """Refuse if ft_sensor_node is polling the NetFT box too.
+
+    Whether two request-response clients can share the box is an open
+    question in the design doc; until M5 answers it, the controller reads the
+    sensor alone.
+    """
+    nodes = running_processes(FT_SENSOR_NODE_MARKER, process_iter)
+    if nodes:
+        raise PreflightError(f"ft_sensor_node is polling the force sensor too; stop it first: {nodes}")
 
 
 def check_no_ur5_node(process_iter=psutil.process_iter):

@@ -257,6 +257,12 @@ def test_ur5_node_check_needs_no_robot():
     robot_backend.check_no_ur5_node(processes("bash", "python3 other_node"))
 
 
+def test_ft_sensor_node_check():
+    with pytest.raises(PreflightError, match="ft_sensor_node"):
+        robot_backend.check_no_ft_sensor_node(processes("ros2 run magpie_control ft_sensor_node"))
+    robot_backend.check_no_ft_sensor_node(processes("ros2 run magpie_control ur5_node"))
+
+
 def test_live_script_checks_for_ur5_node_before_connecting():
     import pathlib
     script = pathlib.Path(__file__).resolve().parents[1] / "tools/experiments/hybrid/m4_control_path.py"

@@ -134,6 +134,28 @@ hybrid:
     speedl_acceleration_mps2: 0.5
     # speedStop deceleration on every stop and abort.
     stop_deceleration_mps2: 2.0
+  ati:
+    # The wrist ATI Mini45 over NetFT (control/hybrid/ati_sensor.py), read
+    # directly by the controller with no ROS hop. Stop ft_sensor_node first
+    # unless M5 shows two clients can share the box.
+    ip_address: 192.168.0.5
+    port: 49152
+    # NetFT honours 5, 10, 20, 50, 100, 250, 500 Hz. Target from the M5 plan.
+    rate_hz: 250
+    # Socket timeout per reading. Must fit inside one 8 ms control tick.
+    read_timeout_s: 0.004
+    # More lost readings in a row than this stops the arm (5 = 40 ms at 125 Hz).
+    max_consecutive_drops: 5
+    bias_samples: 100
+    # Rows: the sensor's x, y, z axes in the flange frame. PLACEHOLDER: set by
+    # the M5 hand-press check.
+    sensor_rotation_flange:
+      - [1.0, 0.0, 0.0]
+      - [0.0, 1.0, 0.0]
+      - [0.0, 0.0, 1.0]
+    # +1 if the ATI reports the force the world applies to the tool, -1 if
+    # the opposite. PLACEHOLDER: set by the M5 hand-press check.
+    force_sign: 1.0
   sim:
     # MuJoCo stand-in for the arm and the ATI (control/hybrid/sim/).
     timestep_s: 0.0005
