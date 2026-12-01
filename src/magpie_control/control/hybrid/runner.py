@@ -63,11 +63,14 @@ def plan_action(primitive, fingertip_position_m, mode):
     return action, time.perf_counter() - start_s
 
 
-def run_primitive(primitive, controller, mode, outer_period_s, timeout_s, after_step=None):
+def run_primitive(primitive, controller, mode, outer_period_s, timeout_s, after_step=None,
+                  planner=plan_action):
     """Run the primitive until it reports its goal, aborts, or times out.
 
     after_step(run) is called after every held step (the sim uses it to watch
     the ground truth); it may return a reason string to stop the run.
+    planner(primitive, fingertip_position_m, mode) -> (action, solve time);
+    the M4 checks pass their own to hold still without a real plan.
     """
     if mode not in CONTROLLER_MODES:
         raise ValueError(f"mode must be one of {CONTROLLER_MODES}")
@@ -81,7 +84,7 @@ def run_primitive(primitive, controller, mode, outer_period_s, timeout_s, after_
                 run.reached_goal = True
                 break
             try:
-                action, solve_time_s = plan_action(primitive, fingertip_position_m, mode)
+                action, solve_time_s = planner(primitive, fingertip_position_m, mode)
             except (ochs.InfeasibleGoalError, ochs.InfeasibleForceError) as error:
                 controller.stop()
                 run.abort_reason = f"OCHS infeasible: {error}"

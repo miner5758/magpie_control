@@ -10,8 +10,9 @@ Model error shifts the planner's object size and pivot/wall location, never
 the simulated scene. Results (one record per trial) go to
 <output-dir>/<date>/m3_<time>.json, and a summary table is printed.
 
---backend robot arrives with M4 (URSim) and runs on the arm in M7/M8; it is
-refused for now, and will send nothing to the arm without --live.
+--backend robot runs primitives on the arm from M7/M8 and is refused until
+then; it will send nothing to the arm without --live. M4's control-path checks
+are in m4_control_path.py.
 """
 import argparse
 import collections
@@ -74,7 +75,8 @@ def main():
     arguments = parser.parse_args()
 
     if arguments.backend == "robot":
-        sys.exit("--backend robot arrives with M4 (URSim); nothing was sent.")
+        sys.exit("--backend robot runs primitives on the arm from M7/M8 (it needs the ATI adapter from M5); "
+                 "nothing was sent. The M4 control-path checks are tools/experiments/hybrid/m4_control_path.py.")
 
     primitive_names = PRIMITIVE_NAMES
     if arguments.primitive != "all":

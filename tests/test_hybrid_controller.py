@@ -54,7 +54,9 @@ class SpringFloorSensor:
 
     def __init__(self, robot, extra_force_n=None):
         self.robot = robot
-        self.extra_force_n = np.zeros(3) if extra_force_n is None else np.asarray(extra_force_n, dtype=float)
+        if extra_force_n is None:
+            extra_force_n = np.zeros(3)
+        self.extra_force_n = np.asarray(extra_force_n, dtype=float)
 
     def zero(self):
         pass

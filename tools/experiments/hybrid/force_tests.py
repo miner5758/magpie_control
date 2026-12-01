@@ -4,8 +4,8 @@
     python tools/experiments/hybrid/force_tests.py --backend sim --test slide --yaw-deg 45
 
 --backend sim runs MuJoCo (pip install -e .[sim]). --backend robot is M6: it
-is refused until the robot path is built in M4, and even then sends nothing
-to the arm without --live (design doc, "Safety rules").
+is refused until the ATI adapter exists (M5), and even then sends nothing to
+the arm without --live (design doc, "Safety rules").
 """
 import argparse
 import sys
@@ -28,7 +28,9 @@ def report_slide(force_scenarios, arguments):
             arguments.force_n, distance_m=0.10, speed_mps=0.010, yaw_rad=np.radians(arguments.yaw_deg),
             side_push_n=2.0, side_axis_force_controlled=side_axis_force_controlled)
         held_n = result.slide_log.applied_force_task_n[int(0.5 * 125):, 0]
-        side_label = "0 N force (negative control)" if side_axis_force_controlled else "velocity"
+        side_label = "velocity"
+        if side_axis_force_controlled:
+            side_label = "0 N force (negative control)"
         print(f"slide at {arguments.yaw_deg:.0f} deg, 2 N side push, side axis {side_label}: "
               f"{1e3 * result.distance_m:.1f} mm, max off the line {1e3 * result.max_off_line_m:.3f} mm, "
               f"force {held_n.min():.2f}-{held_n.max():.2f} N")
@@ -63,10 +65,12 @@ def main():
     arguments = parser.parse_args()
 
     if arguments.backend == "robot":
-        sys.exit("--backend robot arrives with M4 (URSim) and runs on the arm in M6; nothing was sent.")
+        sys.exit("--backend robot runs on the arm in M6 (it needs the ATI adapter from M5); nothing was sent.")
 
     from magpie_control.control.hybrid.sim import force_scenarios
-    selected = list(REPORTS) if arguments.test == "all" else [arguments.test]
+    selected = list(REPORTS)
+    if arguments.test != "all":
+        selected = [arguments.test]
     for name in selected:
         REPORTS[name](force_scenarios, arguments)
 

@@ -123,6 +123,17 @@ hybrid:
     # the fixture before M6.
     workspace_min_m: [-0.45, -0.75, 0.0]
     workspace_max_m: [0.15, -0.35, 0.40]
+  robot:
+    # The real control path (control/hybrid/robot_backend.py). URSim: pass
+    # --robot-ip 127.0.0.1 to the scripts instead.
+    robot_ip: 192.168.0.4
+    # Fingertip offset from the flange, flange frame (m). PLACEHOLDER: the
+    # closed MAGPIE fingers (gripper.tooltip_offset_m) until the probe tip is
+    # chosen (design doc open question).
+    fingertip_offset_flange_m: [0.012, 0.006, 0.231]
+    speedl_acceleration_mps2: 0.5
+    # speedStop deceleration on every stop and abort.
+    stop_deceleration_mps2: 2.0
   sim:
     # MuJoCo stand-in for the arm and the ATI (control/hybrid/sim/).
     timestep_s: 0.0005
