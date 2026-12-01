@@ -55,7 +55,8 @@ class BlockTilt(Primitive):
 
     @property
     def fingertip_point_on_object_m(self):
-        return np.array([self.settings.fingertip_offset_from_pivot_m, 0.0, self.settings.block_size_m])
+        return np.array([self.settings.fingertip_offset_from_pivot_m, 0.0,
+                         self.settings.block_size_m + self.fingertip_radius_m])
 
     @property
     def centre_of_mass_on_object_m(self):
@@ -78,14 +79,6 @@ class BlockTilt(Primitive):
         # The pivot sticks, so the block never moves along the edge.
         return rotation_about_y(angle_rad), np.zeros(3)
 
-    def object_angle_from_scene_fingertip(self, fingertip_position_scene_m):
-        # Turning by theta about y lowers the fingertip's polar angle in the
-        # x-z plane (measured from +x toward +z) by theta.
-        planned_point = self.fingertip_point_on_object_m
-        planned_polar_rad = np.arctan2(planned_point[2], planned_point[0])
-        current_polar_rad = np.arctan2(fingertip_position_scene_m[2], fingertip_position_scene_m[0])
-        return planned_polar_rad - current_polar_rad
-
     def contacts(self, object_rotation_base):
         settings = self.settings
         table_normal_base = self.scene_rotation @ TABLE_NORMAL_SCENE
@@ -102,7 +95,7 @@ class BlockTilt(Primitive):
             ))
         fingertip_contact = ContactSpec(
             name="fingertip",
-            point_on_object_m=self.fingertip_point_on_object_m,
+            point_on_object_m=self.fingertip_contact_point_for_rotation(object_rotation_base),
             surface_normal_base=object_rotation_base @ TOP_FACE_NORMAL_OBJECT,
             mode=STICKING,
             friction_coefficient_min=settings.fingertip_friction_coefficient_min,

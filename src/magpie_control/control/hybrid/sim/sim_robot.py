@@ -6,26 +6,23 @@ command takes effect command_delay_s after it is sent, and the physics then
 advances one control period per wait_for_next_tick(), like the CB3 clocking
 the loop at the control rate.
 
-Needs the optional sim extra: pip install -e .[sim]
+Scenes come from sim/scenes.py. Needs the optional sim extra: pip install -e .[sim]
 """
 import collections
 import dataclasses
-import pathlib
 
 import mujoco
 import numpy as np
 
 from magpie_control import config
-
-SCENE_DIRECTORY = pathlib.Path(__file__).resolve().parent
-FINGERTIP_SCENE = SCENE_DIRECTORY / "fingertip.xml"
 SERVO_NAMES = ("servo_x", "servo_y", "servo_z")
 SLIDE_JOINT_NAMES = ("slide_x", "slide_y", "slide_z")
 CARRIAGE_BODY = "carriage"
 TOOL_BODY = "tool"
 FINGERTIP_GEOM = "fingertip"
-TABLE_GEOM = "table"
 SENSOR_SITE = "force_sensor_site"
+OBJECT_BODY = "object"
+HOLD_OBJECT_EQUALITY = "hold_object"
 
 
 @dataclasses.dataclass(frozen=True)
@@ -36,7 +33,6 @@ class SimSettings:
     command_delay_s: float
     sensor_rate_hz: float
     sensor_noise_std_n: float
-    table_friction_coefficient: float
 
     @classmethod
     def from_config(cls):
@@ -47,9 +43,10 @@ class SimSettings:
 
 
 class SimRobot:
-    def __init__(self, settings, control_rate_hz, start_position_m, scene_path=FINGERTIP_SCENE):
+    def __init__(self, settings, control_rate_hz, start_position_m, scene_xml):
+        """scene_xml: a scene from sim/scenes.py (it must contain the fingertip rig)."""
         self.settings = settings
-        self.model = mujoco.MjModel.from_xml_path(str(scene_path))
+        self.model = mujoco.MjModel.from_xml_string(scene_xml)
         self._apply_settings()
         self.data = mujoco.MjData(self.model)
         self._joint_addresses = [self.model.joint(name).qposadr[0] for name in SLIDE_JOINT_NAMES]
@@ -81,8 +78,6 @@ class SimRobot:
             actuator.gainprm[0] = settings.servo_stiffness_n_per_m
             actuator.biasprm[1] = -settings.servo_stiffness_n_per_m
             actuator.biasprm[2] = -critical_damping
-        model.geom(TABLE_GEOM).friction[0] = settings.table_friction_coefficient
-        model.geom(FINGERTIP_GEOM).friction[0] = settings.table_friction_coefficient
 
     # ---- the interface HybridController uses --------------------------------
 
@@ -124,6 +119,15 @@ class SimRobot:
         """Advance time with no new commands (for test set-up)."""
         for _ in range(int(round(duration_s / self.settings.timestep_s))):
             self._step()
+
+    def object_pose_base(self):
+        """(rotation, position) of the scene's object body, the ground truth for scoring."""
+        body = self.model.body(OBJECT_BODY).id
+        return self.data.xmat[body].reshape(3, 3).copy(), self.data.xpos[body].copy()
+
+    def release_object(self):
+        """Switch off the weld that holds the object at its start pose."""
+        self.data.eq_active[self.model.equality(HOLD_OBJECT_EQUALITY).id] = 0
 
     def apply_external_force_base_n(self, force_base_n):
         """A push on the tool, like a hand on the fingertip. Zero to remove it."""

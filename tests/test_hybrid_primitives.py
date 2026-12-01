@@ -34,7 +34,8 @@ def test_object_angle_estimate_inverts_the_fingertip_position(primitive_class, s
     primitive = make_primitive(primitive_class, scene_origin_base_m, scene_yaw_rad)
     for angle_rad in np.linspace(primitive.start_angle_rad, primitive.goal_angle_rad, 9):
         fingertip_position_m = primitive.fingertip_position_at_angle(angle_rad)
-        assert primitive.object_angle_rad(fingertip_position_m) == pytest.approx(angle_rad, abs=1e-9)
+        # 1e-6 rad: lever-up estimates by a bounded 1-D search, not in closed form.
+        assert primitive.object_angle_rad(fingertip_position_m) == pytest.approx(angle_rad, abs=1e-6)
 
 
 @pytest.mark.parametrize("primitive_class", [BlockTilt, LeverUp])
@@ -47,7 +48,9 @@ def test_contacts_hold_at_the_estimated_pose(primitive_class):
         for contact in primitive.contacts(rotation):
             point_base_m = position_m + rotation @ contact.point_on_object_m
             if contact.contact_type == "fingertip":
-                np.testing.assert_allclose(point_base_m, fingertip_position_m, atol=1e-9)
+                # The ball touches the face one radius below its centre.
+                ball_centre_m = point_base_m + primitive.fingertip_radius_m * contact.surface_normal_base
+                np.testing.assert_allclose(ball_centre_m, fingertip_position_m, atol=1e-9)
             else:
                 surface_point_m = primitive.surface_point_base_m(contact.name)
                 gap_m = (point_base_m - surface_point_m) @ contact.surface_normal_base

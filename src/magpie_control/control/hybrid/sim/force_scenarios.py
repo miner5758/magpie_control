@@ -11,9 +11,11 @@ import dataclasses
 
 import numpy as np
 
+from magpie_control import config
 from magpie_control.control.hybrid.controller import ControllerAbort, ControllerSettings, HybridController
 from magpie_control.control.hybrid.primitives.base import rotation_about_z
 from magpie_control.control.hybrid.sim.sim_force_sensor import SimForceSensor
+from magpie_control.control.hybrid.sim.scenes import fingertip_scene_xml
 from magpie_control.control.hybrid.sim.sim_robot import SimRobot, SimSettings
 from magpie_control.control.hybrid.types import HybridAction
 
@@ -47,7 +49,8 @@ def make_rig(start_position_m=None, controller_settings=None, sim_settings=None,
         controller_settings = sim_controller_settings()
     if sim_settings is None:
         sim_settings = SimSettings.from_config()
-    robot = SimRobot(sim_settings, controller_settings.control_rate_hz, [0.0, 0.0, FREE_SPACE_HEIGHT_M])
+    scene_xml = fingertip_scene_xml(float(config.value("hybrid.fingertip_radius_m")))
+    robot = SimRobot(sim_settings, controller_settings.control_rate_hz, [0.0, 0.0, FREE_SPACE_HEIGHT_M], scene_xml)
     if start_position_m is None:
         start_position_m = [0.0, 0.0, robot.fingertip_radius_m + START_HEIGHT_ABOVE_CONTACT_M]
     robot.reset_to(start_position_m)

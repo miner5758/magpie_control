@@ -139,11 +139,20 @@ def block_tilt():
     return BlockTilt.from_config()
 
 
+def contact_point_base_m(block_tilt, angle_rad):
+    """The face point the ball touches: one radius below its centre, along the top-face normal."""
+    fingertip_position_m = block_tilt.fingertip_position_at_angle(angle_rad)
+    rotation, _ = block_tilt.object_pose(fingertip_position_m)
+    return fingertip_position_m - block_tilt.fingertip_radius_m * (rotation @ [0.0, 0.0, 1.0])
+
+
 def tilt_geometry(block_tilt, angle_rad):
+    """The paper's answer. The ball never turns, so it rolls: its centre moves
+    with the block's face point it touches, i.e. along the arc of that point."""
     fingertip_position_m = block_tilt.fingertip_position_at_angle(angle_rad)
     pivot_m = block_tilt.pivot_position_base_m
     edge_axis = block_tilt.edge_axis_base
-    lever_arm = fingertip_position_m - pivot_m
+    lever_arm = contact_point_base_m(block_tilt, angle_rad) - pivot_m
     lever_arm = lever_arm - (lever_arm @ edge_axis) * edge_axis
     arc_tangent = np.cross(edge_axis, lever_arm)
     arc_tangent = arc_tangent / np.linalg.norm(arc_tangent)
@@ -160,7 +169,8 @@ def test_block_tilt_has_one_velocity_axis_along_the_arc(block_tilt, angle_deg):
     velocity_axis = solution.task_rotation[2]
     assert abs(velocity_axis @ arc_tangent) == pytest.approx(1.0, abs=1e-9)
     fingertip_velocity_mps = velocity_axis * solution.velocity_setpoints_mps[0]
-    lever_arm_m = np.linalg.norm(fingertip_position_m - block_tilt.pivot_position_base_m)
+    lever_arm_m = np.linalg.norm(contact_point_base_m(block_tilt, np.radians(angle_deg))
+                                 - block_tilt.pivot_position_base_m)
     expected_speed_mps = block_tilt.settings.rotation_rate_radps * lever_arm_m
     assert fingertip_velocity_mps @ arc_tangent == pytest.approx(expected_speed_mps, rel=1e-6)
 

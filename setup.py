@@ -10,7 +10,6 @@ setup(
     version=package_version,
     packages=find_packages(where='src', exclude=['test']),
     package_dir={'': 'src'},
-    package_data={'magpie_control.control.hybrid.sim': ['*.xml']},
     data_files=[
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),

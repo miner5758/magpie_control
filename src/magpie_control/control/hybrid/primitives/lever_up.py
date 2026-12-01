@@ -65,11 +65,13 @@ class LeverUpSettings:
 
 class LeverUp(Primitive):
     settings_class = LeverUpSettings
+    tilt_sign = -1.0
 
     @property
     def fingertip_point_on_object_m(self):
         settings = self.settings
-        return np.array([settings.fingertip_distance_from_table_edge_m, 0.0, settings.tile_thickness_m])
+        return np.array([settings.fingertip_distance_from_table_edge_m, 0.0,
+                         settings.tile_thickness_m + self.fingertip_radius_m])
 
     @property
     def centre_of_mass_on_object_m(self):
@@ -89,31 +91,6 @@ class LeverUp(Primitive):
             0.0,
         ])
         return rotation_about_y(-angle_rad), table_edge_scene_m
-
-    def _fingertip_scene_xz(self, angle_rad):
-        rotation_scene, position_scene_m = self.object_pose_in_scene(angle_rad, np.zeros(3))
-        fingertip_scene_m = position_scene_m + rotation_scene @ self.fingertip_point_on_object_m
-        return fingertip_scene_m[0], fingertip_scene_m[2]
-
-    def object_angle_from_scene_fingertip(self, fingertip_position_scene_m):
-        # Height: z = s sin(theta) + h cos(theta) = rho sin(theta + alpha).
-        # Two angles fit it; the fingertip's x picks the right one.
-        along_m = self.settings.fingertip_distance_from_table_edge_m
-        thickness_m = self.settings.tile_thickness_m
-        radius_m = np.hypot(along_m, thickness_m)
-        phase_rad = np.arctan2(thickness_m, along_m)
-        height_ratio = np.clip(fingertip_position_scene_m[2] / radius_m, -1.0, 1.0)
-        principal_rad = np.arcsin(height_ratio)
-        candidates_rad = [principal_rad - phase_rad, np.pi - principal_rad - phase_rad]
-        best_angle_rad = candidates_rad[0]
-        best_error_m = np.inf
-        for candidate_rad in candidates_rad:
-            predicted_x_m, _ = self._fingertip_scene_xz(candidate_rad)
-            error_m = abs(predicted_x_m - fingertip_position_scene_m[0])
-            if error_m < best_error_m:
-                best_error_m = error_m
-                best_angle_rad = candidate_rad
-        return best_angle_rad
 
     def contacts(self, object_rotation_base):
         settings = self.settings
@@ -135,7 +112,7 @@ class LeverUp(Primitive):
                 ))
         fingertip_contact = ContactSpec(
             name="fingertip",
-            point_on_object_m=self.fingertip_point_on_object_m,
+            point_on_object_m=self.fingertip_contact_point_for_rotation(object_rotation_base),
             surface_normal_base=object_rotation_base @ TOP_FACE_NORMAL_OBJECT,
             mode=STICKING,
             friction_coefficient_min=settings.fingertip_friction_coefficient_min,

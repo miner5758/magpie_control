@@ -97,6 +97,10 @@ hybrid:
   # Sticking contacts keep their friction force inside a polygon with this many
   # sides, drawn inside the friction cone (8 sides: within 8% of the true cone).
   friction_cone_facets: 8
+  # Ball-tip radius: the robot reports the ball's centre, one radius off the
+  # face it touches. PLACEHOLDER until the tip is chosen (design doc open
+  # question); the sim's fingertip uses the same value.
+  fingertip_radius_m: 0.005
   ochs:
     # Singular values below this count as zero when taking ranks and null spaces.
     rank_tolerance: 1.0e-9
@@ -133,7 +137,23 @@ hybrid:
     # PLACEHOLDER: replace both with the M5 measurements.
     sensor_rate_hz: 250.0
     sensor_noise_std_n: 0.05
-    table_friction_coefficient: 0.5
+    # The true friction in each scene. Planning uses the lower bounds in
+    # block_tilt/lever_up, and models table and wall sliding as frictionless.
+    scenes:
+      fingertip:
+        fingertip_table_friction: 0.5
+      block_tilt:
+        block_table_friction: 1.0      # the paper's 1.5 mm rubber sheet
+        fingertip_object_friction: 1.0
+      lever_up:
+        # The plan treats these contacts as frictionless. M3 (2026-12-01):
+        # both controllers succeed at mu <= 0.05 and both fail at mu = 0.1
+        # (the tile stays put and the fingertip slides off), so the real
+        # surfaces must be PTFE-slick, or the planner must model sliding
+        # friction.
+        tile_table_friction: 0.05
+        tile_wall_friction: 0.05
+        fingertip_object_friction: 1.0
   block_tilt:
     # The paper's setup: a 75 mm wooden cube on a thin cloth.
     block_size_m: 0.075
@@ -161,17 +181,21 @@ hybrid:
     # table edge (m).
     fingertip_distance_from_table_edge_m: 0.04
     # Table and wall contacts slide and carry no friction in the model.
-    fingertip_friction_coefficient_min: 0.8
+    # Deliberately stricter than the real fingertip friction: the force QP's
+    # minimum-norm objective always puts the fingertip force on the edge of
+    # this cone, so this sets the slip margin (the OCHS paper, Sec. III-C:
+    # "make the guard condition stricter than necessary"). M3, 2026-12-01: at
+    # 0.8 (true 1.0) every lever-up trial slipped; at 0.5 none did.
+    fingertip_friction_coefficient_min: 0.5
     min_normal_force_n: 1.0
     rotation_rate_radps: 0.1
-    # With one fixed fingertip contact the force QP is only feasible over a
-    # narrow window of tilt, set by where the fingertip touches (M1 sweep,
-    # 2026-12-01, at the values above): about 22-50 deg at 40 mm, 34-66 deg at
-    # 80 mm, 46-74 deg at 120 mm; mu = 1.5 widens 40 mm to 14-62 deg. A tile
-    # lying flat cannot be started at all (no lever arm at 0 deg). Both angles
-    # PLACEHOLDER, kept inside the 40 mm window.
-    start_angle_deg: 24.0
-    goal_angle_deg: 48.0
+    # With one fixed fingertip contact the friction the plan needs is near zero
+    # at one tilt and grows by about 0.07 per degree either side (M3 map; at
+    # 40 mm the sweet spot is 32-40 deg). The window must keep the need below
+    # the guard above: 26-46 deg needs at most about 0.3 here. A tile lying flat
+    # cannot be started at all (no lever arm at 0 deg). Both angles PLACEHOLDER.
+    start_angle_deg: 26.0
+    goal_angle_deg: 46.0
 
 ros:
   # Shell prefix that sources ROS 2 and the colcon workspace before `ros2 run ...`.
