@@ -49,6 +49,8 @@ ENVIRONMENT_PROVIDED_MODULES = {
     "dynamixel_sdk",
     "anyskin",
     "serial",
+    # simulation only (pip install -e .[sim]); not on the robot PC
+    "mujoco",
 }
 
 # Modules whose import is known to be broken, recorded here instead of fixed:

@@ -72,6 +72,11 @@ legacy = [
   'transformers>=4.44.0',
   'magpie_perception @ git+https://github.com/correlllab/magpie_perception@fd6668bccfad083328497fe1debc19f6e33b1e8d',
 ]
+# Stage 1 hybrid servoing in simulation (control/hybrid/sim/); not needed on
+# the robot PC
+sim = [
+  'mujoco>=3.1',
+]
 dev = [
   'pytest',
   'nbstripout>=0.6',

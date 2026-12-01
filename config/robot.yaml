@@ -105,6 +105,35 @@ hybrid:
     # SLSQP settings for the force QP.
     force_solver_max_iterations: 100
     force_solver_tolerance: 1.0e-9
+  controller:
+    # Inner force-velocity loop (control/hybrid/controller.py).
+    # 0.0005 (m/s)/N is the gain ur5.py get_control_update() used; tune in
+    # M2 (sim) and M6 (arm).
+    force_gain_mps_per_n: 0.0005
+    speed_limit_mps: 0.020
+    # Abort above this contact force (the paper stopped at about 25 N).
+    force_limit_n: 15.0
+    # Expected CB3 speedL rate; check in M5.
+    control_rate_hz: 125.0
+    # Fingertip workspace box in the base frame (m). PLACEHOLDER: set around
+    # the fixture before M6.
+    workspace_min_m: [-0.45, -0.75, 0.0]
+    workspace_max_m: [0.15, -0.35, 0.40]
+  sim:
+    # MuJoCo stand-in for the arm and the ATI (control/hybrid/sim/).
+    timestep_s: 0.0005
+    # Stiffness of the servo that tracks the integrated speedL target, in
+    # series with the contact. Sets how fast force builds when pushing.
+    # PLACEHOLDER: fit to M5/M6 data.
+    servo_stiffness_n_per_m: 20000.0
+    fingertip_mass_kg: 0.1
+    # speedL commands take effect this long after they are sent.
+    # PLACEHOLDER: the paper's ABB had 25 ms; measure the CB3 in M5.
+    command_delay_s: 0.016
+    # PLACEHOLDER: replace both with the M5 measurements.
+    sensor_rate_hz: 250.0
+    sensor_noise_std_n: 0.05
+    table_friction_coefficient: 0.5
   block_tilt:
     # The paper's setup: a 75 mm wooden cube on a thin cloth.
     block_size_m: 0.075
