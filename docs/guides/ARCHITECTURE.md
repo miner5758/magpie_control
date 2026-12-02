@@ -107,6 +107,11 @@ on the same grid, producing a per-cell success heat-map.*
 | `magpie_control.perception.pointcloud_utils` | Depth→world point cloud, dual-scan merge, spatial crop, PCA grasp angle, multi-candidate Gemini arbiter (`rank_grasp_angles_visual`) |
 | `magpie_control.perception.server_clients` (`GraspGenXZMQ`) | ZMQ client for the GraspGenX server (cross-embodiment 6-DOF grasp poses, MAGPIE gripper conditioning) |
 | `servers/graspgenx/run_graspgenx_server.sh` | Launches the GraspGenX ZMQ server (`:5557`); preloaded at notebook startup, coexists with SAM3 in VRAM all session |
+| `magpie_control.grasping.grasp_shape_selector` | Picks the grasp method (minAreaRect / polygon / skeleton) from the mask's shape; `plan()` adds force and width priors |
+| `magpie_control.pipeline.session` | Start/stop every process (notebook cells 1 and 12), load the ROS libraries, go home and reset the gripper (cell 7) |
+| `tools/diagnostics/smoke_test_detector.py` | Check a grasp-detector server (`graspgen`, `graspgenx`, `gsnet`) before any arm motion |
+| `tools/diagnostics/no_arm_pickup.py` | Run one full pickup with only the gripper and camera connected (arm stood in for, data redirected) |
+| `tools/calibration/auto_calibrate.py` | Hand-run camera clocking calibration from known arm jogs |
 | `tools/data/seed_ycb_priors.py` | Pre-populate force priors from YCB dataset (50 objects) — so first grasp isn't cold |
 | `tools/diagnostics/measure_poll_rates.py` | Measure actual ROS publish rates for all sensors |
 | `vlm_consistency.py` | Test Gemini detection/DeliGrasp stability across N repeated calls (not in the repository) |

@@ -8,6 +8,9 @@ from the upstream `correlllab/magpie_control`, which keeps the flat layout.
 
 ## Package modules
 
+Several right-hand entries were merged or renamed again in phase 2; see
+[Phase 2 renames and merges](#phase-2-renames-and-merges) at the end.
+
 | Old import path | New import path |
 |---|---|
 | `magpie_control.ax12` | `magpie_control.hardware.ax12` |
