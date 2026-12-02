@@ -74,12 +74,12 @@ on the same grid, producing a per-cell success heat-map.*
 ┌──────────────────────────────────────────────────────────────────────┐
 │  notebooks/v2_collect.ipynb  (thin driver; code is in the package)   │
 │                                                                      │
-│  1    pipeline.services.start_all(): nodes, SAM3, GraspGenX, memory  │
+│  1    pipeline.session.start_all(): nodes, SAM3, GraspGenX, memory   │
 │  2-3  Settings: ACTIVE_OVERRIDE, GRASP_METHOD                        │
 │  4    Load ROS shared libs into the kernel                           │
 │  5    Imports + constants from config/robot.yaml                     │
 │  6    MagpieClient ROS client (arm + gripper + slip guard)           │
-│  7    pipeline.recover: go home, reset gripper                       │
+│  7    pipeline.session: go home, reset gripper                       │
 │  8    run_pickup(): detect -> estimate_force -> localise ->          │
 │         choose_angle -> grasp -> lift -> wrap_up                     │
 │  9    Gemini judge (quality 0-1) + reward gate (commit at >= 0.6)    │

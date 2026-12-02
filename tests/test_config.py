@@ -52,11 +52,11 @@ EXPECTED_VALUES = {
     "paths.lerobot_v1_attempts": "~/magpie_control/data/lerobot_v1_attempts.jsonl",
     "paths.gsnet_io": "~/magpie_control/data/gsnet_io",
     "paths.gsnet_weights": "~/GSNetModels/graspness_realsense.tar",
-    # notebook cell 1 ros_proc / cell 7 gripper reboot (pipeline.services, pipeline.recover)
+    # notebook cell 1 ros_proc / cell 7 gripper reboot (pipeline.session)
     "ros.setup_command": "source /opt/ros/humble/setup.bash && source ~/ws_ctrl/install/setup.bash",
-    # notebook cell 1 GraspGenX preload (pipeline.services.start_all)
+    # notebook cell 1 GraspGenX preload (pipeline.session.start_all)
     "graspgenx.launcher": "~/magpie_control/servers/graspgenx/run_graspgenx_server.sh",
-    # notebook cell 4 (pipeline.services.load_ros_libraries)
+    # notebook cell 4 (pipeline.session.load_ros_libraries)
     "ros.shared_library_dirs": [
         "/opt/ros/humble/lib/x86_64-linux-gnu",
         "/opt/ros/humble/lib",

@@ -45,18 +45,18 @@ Run cells 1 to 7 in order at the start of every session:
 
 | Cell | What it does | Must run? |
 |---|---|---|
-| 1 | `pipeline.services.start_all()`: stops old processes; launches the UR5, gripper, F/T, camera and slip-guard nodes, the SAM3 and GraspGenX servers; creates `GraspMemory` (`gm`) | **Yes** |
+| 1 | `pipeline.session.start_all()`: stops old processes; launches the UR5, gripper, F/T, camera and slip-guard nodes, the SAM3 and GraspGenX servers; creates `GraspMemory` (`gm`) | **Yes** |
 | 2 | Settings: `ACTIVE_OVERRIDE`; prints every object in memory with n, force mean and std | **Yes** |
 | 3 | Settings: `GRASP_METHOD` (`graspgenx` / `graspgen` / `pca`), `VLA_RERUN`, the method-comparison log `CMP_RESULTS` | **Yes** |
-| 4 | `pipeline.services.load_ros_libraries()`, then `import rclpy` | **Yes** |
+| 4 | `pipeline.session.load_ros_libraries()`, then `import rclpy` | **Yes** |
 | 5 | Imports, and constants read from `config/robot.yaml` (`APPROACH_H`, `GRIPPER_LEN`, `HARD_FLOOR_Z`, `_TCP_TO_CAM`, the SAM3 socket, …) | **Yes** |
 | 6 | Creates the ROS client `node = MagpieClient()` (`client.py`, wraps every ROS service) and waits for sensors | **Yes** |
-| 7 | `pipeline.recover`: go home and reset the gripper. Run it any time things go wrong | **Yes** |
+| 7 | `pipeline.session`: go home and reset the gripper. Run it any time things go wrong | **Yes** |
 | 8 | **One full pickup**: `run_pickup(globals())` (Step 3 below) | Each pickup |
 | 9 | Judge, then reward gate (Step 4 below) | After each pickup |
 | 10 | Grid sequencer: many pickups over a position × angle grid (`pipeline/grid_sequencer.py`; edit `PROBE` and the other settings in that module) | Optional |
 | 11 | Dataset audit before pushing to the cluster (`tools/data/audit_dataset.py`) | Optional |
-| 12 | Shutdown: `pipeline.services.stop_all()` stops everything cell 1 started | End of session |
+| 12 | Shutdown: `pipeline.session.stop_all()` stops everything cell 1 started | End of session |
 
 `TABLE_Z` no longer needs its own cell: the detect stage measures it from a ring of depth
 around each object.

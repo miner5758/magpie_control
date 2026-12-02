@@ -51,6 +51,8 @@ was before the restructure.
 | `state_builder.py` | `src/magpie_control/recording/state_builder.py` | Merged into `recording/episode_schema.py` (unchanged) | P2 6.1 |
 | `episode_meta.py` | `src/magpie_control/recording/episode_meta.py` | Merged into `recording/episode_schema.py` (unchanged) | P2 6.1 |
 | `lift.py` | `src/magpie_control/pipeline/lift.py` | Merged into `pipeline/grasp.py` as `lift()` / `_lift_stage()` (stage body unchanged) | P2 6.4 |
+| `services.py` | `src/magpie_control/pipeline/services.py` | Merged into `pipeline/session.py` (unchanged) | P2 6.5 |
+| `recover.py` | `src/magpie_control/pipeline/recover.py` | Merged into `pipeline/session.py` (unchanged) | P2 6.5 |
 
 ## Notes
 

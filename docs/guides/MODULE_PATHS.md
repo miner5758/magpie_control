@@ -81,3 +81,4 @@ The old paths no longer work; files that were merged away are kept in `deleted/`
 | `magpie_control.recording.state_builder`, `magpie_control.recording.episode_meta` | `magpie_control.recording.episode_schema` (same names) |
 | `magpie_control.recording.reward_gate` | `magpie_control.pipeline.reward_gate` |
 | `magpie_control.pipeline.lift.run` | `magpie_control.pipeline.grasp.lift` |
+| `magpie_control.pipeline.services`, `magpie_control.pipeline.recover` | `magpie_control.pipeline.session` (same names) |

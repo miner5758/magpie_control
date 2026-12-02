@@ -164,7 +164,7 @@ PHASE 4 DEPLOY (10 Hz control loop, steps 23–30)  ─▶  PHASE 5 EVAL (×100 
 <div class="steps">
 
   <div class="step"><span class="num">1</span>
-    <h3>Launch the driver stack<span class="where">cell 1 · pipeline/services.py start_all()</span></h3>
+    <h3>Launch the driver stack<span class="where">cell 1 · pipeline/session.py start_all()</span></h3>
     <p>Kill any stale nodes (SIGTERM first so the UR5e releases RTDE cleanly, then SIGKILL), then spawn
     each driver as a child of the kernel, logging to <b>/tmp/log_*.txt</b>. SAM3 is a separate
     subprocess over a Unix socket (~90&nbsp;s boot); GraspGenX serves on ZMQ. Both stay resident all
@@ -188,7 +188,7 @@ PHASE 4 DEPLOY (10 Hz control loop, steps 23–30)  ─▶  PHASE 5 EVAL (×100 
   </div>
 
   <div class="step gate"><span class="num">3</span>
-    <h3>GO HOME + verified gripper reset<span class="where">cell 7 · pipeline/recover.py — run whenever things go wrong</span></h3>
+    <h3>GO HOME + verified gripper reset<span class="where">cell 7 · pipeline/session.py — run whenever things go wrong</span></h3>
     <p>Release servo mode (<b>/arm/stop</b> — after servoL streaming the controller refuses moveL until stopped),
     two-stage move to the dataset home pose (vertical first, then lateral), then <b>reboot the gripper driver</b>:
     pkill + relaunch re-runs <code>Gripper.__init__</code> → torque=200 written to both AX-12s, USB port reopened.

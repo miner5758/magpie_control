@@ -16,7 +16,7 @@ Figures the stages draw are saved under <scratch>/figures/.
 
 Before running:
 - start everything (notebook cell 1, or: python3 -c "from magpie_control.pipeline
-  import services; services.start_all()") so the camera, gripper, slip guard,
+  import session; session.start_all()") so the camera, gripper, slip guard,
   SAM3 and GraspGenX are up;
 - export GEMINI_API_KEY;
 - point the camera straight down at the object from 30-45 cm, object centred.
@@ -164,10 +164,10 @@ def main():
     print(f"Data redirected to {scratch_directory / 'data'} (config {scratch_config_path})")
 
     import matplotlib.pyplot as pyplot_module
-    from magpie_control.pipeline import services
+    from magpie_control.pipeline import session
 
     namespace = {"__name__": "__no_arm_pickup__", "os": os, "sys": sys}
-    namespace["gm"] = services.load_grasp_memory()
+    namespace["gm"] = session.load_grasp_memory()
     namespace["PROCS"] = {}
     for cell_index, cell_source in settings_cell_sources():
         print(f"--- notebook cell {cell_index}")
