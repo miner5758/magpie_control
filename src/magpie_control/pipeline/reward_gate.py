@@ -15,7 +15,7 @@ def run(ns):
 
 def _run_stage():
     global _adev, _angle_reject, _centering_bad, _ds_root, _ep_files, _ep_idx, _pp, _q
-    global _rr_cmd, _sp, _v0_n, _v2_deform, _v2_gentle, _v2_method, _v2d, _v2de
+    global _rr_cmd, _sp, _dataset_episode_count, _assess_deformation, _gentleness, _shape_method, _deformation, _deformation_error
     global _vla_saved
     # ── Commit the VLA episode through the reward gate ──────────────────────────
     # Saved to the trainable LeRobot dataset ONLY if held AND quality >= 0.6.
@@ -52,22 +52,22 @@ def _run_stage():
         # (max_deform_ratio 0.6) so a normal firm rigid grip never false-rejects; only
         # an egregious squish (soft object crushed well past its width) is excluded.
         # Tighten once calibrated on real produce with priors.
-        _v2_gentle = None; _v2_method = globals().get('_shape_grasp_method')
+        _gentleness = None; _shape_method = globals().get('_shape_grasp_method')
         try:
-            from magpie_control.grasping.grasp_checks import assess_deformation as _v2_deform
-            _v2d = _v2_deform(result.get('obj_width_mm',0.) or 0.,
+            from magpie_control.grasping.grasp_checks import assess_deformation as _assess_deformation
+            _deformation = _assess_deformation(result.get('obj_width_mm',0.) or 0.,
                               result.get('final_aperture',0.) or 0.,
                               max_deform_ratio=0.6, min_gentleness=0.4)
-            _v2_gentle = _v2d.gentleness
+            _gentleness = _deformation.gentleness
             # RECORD ONLY — do NOT hard-reject. Geometric width-vs-aperture is not a
             # reliable crush gate on rigid objects: perception over-estimates the
             # graspable width, so a firm grip reads ~35% "over-closed" (the cube: 48->31mm)
             # yet is perfect. It becomes a real gate only once a per-object seated-aperture
             # PRIOR exists to compare against. For now log the signal; the VLM judge decides.
-            print(f'  [V2 deform] gentle={_v2d.gentleness} method={_v2_method} '
+            print(f'  [V2 deform] gentle={_deformation.gentleness} method={_shape_method} '
                   f'(recorded, NOT gated — needs a per-object prior to gate reliably)')
-        except Exception as _v2de:
-            print(f'  [V2 deform gate] skipped: {_v2de}')
+        except Exception as _deformation_error:
+            print(f'  [V2 deform gate] skipped: {_deformation_error}')
         _vla_saved = vla_rec.commit(
             success=bool(result.get('held')) and not _centering_bad and not _angle_reject,
             reward=_q, threshold=0.6,
@@ -77,16 +77,16 @@ def _run_stage():
                    'combo_id': globals().get('GRID_COMBO_ID'),   # grid-ledger traceability (Finding C)
                    'centering_flag': result.get('centering_flag'),
                    'sg_fires': result.get('sg_fires'),
-                   'v2_gentleness': _v2_gentle,           # V2 squish score
-                   'v2_ladder_method': _v2_method,        # V2 grasp-strategy used
+                   'v2_gentleness': _gentleness,           # V2 squish score
+                   'v2_ladder_method': _shape_method,        # V2 grasp-strategy used
                    'task': f"pick up the {result.get('object','object')}",  # V2 language label
                    'wrist_fz': result.get('final_wrist_fz'),  # V2: 0 while FT down, live when it returns
                    'v1_run': RUN_NUMBER if 'RUN_NUMBER' in globals() else None,
                    'v1_label': RUN_LABEL if 'RUN_LABEL' in globals() else None})
-        _v0_n = getattr(getattr(vla_rec, '_ds', None), 'num_episodes', '?')
+        _dataset_episode_count = getattr(getattr(vla_rec, '_ds', None), 'num_episodes', '?')
         print(f'  [V2] run #{RUN_NUMBER if "RUN_NUMBER" in globals() else "?"} -> '
               + ('SAVED to V2 dataset' if _vla_saved else 'NOT saved (failed reward gate)')
-              + f'  |  V2 now has {_v0_n} good episodes')
+              + f'  |  V2 now has {_dataset_episode_count} good episodes')
         if _vla_saved:
             # Flush the episode to disk immediately so the file is valid even if kernel dies
             vla_rec.flush_episode()
