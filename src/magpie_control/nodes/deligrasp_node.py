@@ -45,7 +45,7 @@ from magpie_control import config as robot_config
 from magpie_control import vlm
 from magpie_control.prompts.dg_grasp_descriptor import dg_descriptor_user_prompt
 from magpie_control.prompts.dg_bbox_detection import dg_bbox_detection_prompt
-from magpie_control.geometry.ros_conversions import (
+from magpie_control.geometry.poses import (
     pose_msg_to_matrix as _pose_msg_to_matrix,
     matrix_to_pose_msg as _matrix_to_pose_msg,
 )

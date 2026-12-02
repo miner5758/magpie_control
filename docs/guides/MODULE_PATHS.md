@@ -55,3 +55,13 @@ from the upstream `correlllab/magpie_control`, which keeps the flat layout.
 The executable names are unchanged (`gripper_node`, `ur5_node`, `ft_sensor_node`,
 `deligrasp_node`), and `slip_guard_node` is new. After pulling, run `colcon build` in
 `~/ws_ctrl` so the installed entry points point at the new modules.
+
+## Phase 2 renames and merges
+
+Phase 2 of the cleanup (December 2026) merged small modules and renamed confusing ones.
+The old paths no longer work; files that were merged away are kept in `deleted/`
+(see `deleted/INDEX.md`).
+
+| Old | New |
+|---|---|
+| `magpie_control.geometry.ros_conversions` | `magpie_control.geometry.poses` (same function names) |

@@ -3,7 +3,7 @@
 The REFERENCE_* functions below are verbatim copies of every former duplicate,
 taken from the code as it was before the merge (deligrasp_node.py, notebook
 cell 6, vla_recorder.py). The canonical versions in
-magpie_control.geometry.ros_conversions are the ur5_node.py copies. Each pair
+magpie_control.geometry.poses are the ur5_node.py copies. Each pair
 must give bitwise-identical output on random and edge-case inputs; that is the
 condition the Restructure Plan set for merging them.
 """
@@ -14,7 +14,6 @@ import numpy as np
 import pytest
 
 from magpie_control.geometry import poses
-from magpie_control.geometry import ros_conversions
 
 
 # ── Reference copies (verbatim, pre-merge) ─────────────────────────────────────
@@ -137,7 +136,7 @@ def pose_from_matrix_fields(matrix):
     pose = ReferencePose()
     vec = poses.pose_mtrx_to_vec(np.array(matrix))
     pose.position.x, pose.position.y, pose.position.z = vec[0], vec[1], vec[2]
-    w, x, y, z = ros_conversions.axisangle_to_quat(np.array(vec[3:]))
+    w, x, y, z = poses.axisangle_to_quat(np.array(vec[3:]))
     pose.orientation.w, pose.orientation.x = w, x
     pose.orientation.y, pose.orientation.z = y, z
     return pose
@@ -151,7 +150,7 @@ def pose_fields(pose):
 
 @pytest.fixture
 def fake_geometry_msgs(monkeypatch):
-    """Let ros_conversions.matrix_to_pose_msg import Pose without ROS installed."""
+    """Let poses.matrix_to_pose_msg import Pose without ROS installed."""
     message_module = types.ModuleType("geometry_msgs.msg")
     message_module.Pose = ReferencePose
     package_module = types.ModuleType("geometry_msgs")
@@ -165,13 +164,13 @@ def fake_geometry_msgs(monkeypatch):
 @pytest.mark.parametrize("reference", [deligrasp_axisangle_to_quat, cell6_rv_to_quat])
 def test_axisangle_to_quat_is_bitwise_equal(reference):
     for rv in rotation_vectors():
-        assert np.array_equal(np.array(ros_conversions.axisangle_to_quat(rv)), np.array(reference(rv)))
+        assert np.array_equal(np.array(poses.axisangle_to_quat(rv)), np.array(reference(rv)))
 
 
 @pytest.mark.parametrize("reference", [deligrasp_quat_to_axisangle, cell6_quat_to_rv, vla_quat_to_rotvec])
 def test_quat_to_axisangle_is_bitwise_equal(reference):
     for quat in quaternions():
-        assert np.array_equal(ros_conversions.quat_to_axisangle(*quat), reference(*quat))
+        assert np.array_equal(poses.quat_to_axisangle(*quat), reference(*quat))
 
 
 def outcome(function, argument):
@@ -193,13 +192,13 @@ def test_pose_msg_to_matrix_is_bitwise_equal():
         if pose_outcome[0] == "raised":
             continue
         pose = pose_outcome[1]
-        assert np.array_equal(ros_conversions.pose_msg_to_matrix(pose), deligrasp_pose_msg_to_matrix(pose))
+        assert np.array_equal(poses.pose_msg_to_matrix(pose), deligrasp_pose_msg_to_matrix(pose))
 
 
 @pytest.mark.parametrize("reference", [deligrasp_matrix_to_pose_msg, cell6_mat_to_pose])
 def test_matrix_to_pose_msg_is_bitwise_equal(reference, fake_geometry_msgs):
     for matrix in pose_matrices():
-        canonical_kind, canonical_result = outcome(ros_conversions.matrix_to_pose_msg, matrix)
+        canonical_kind, canonical_result = outcome(poses.matrix_to_pose_msg, matrix)
         reference_kind, reference_result = outcome(reference, matrix)
         assert canonical_kind == reference_kind
         if canonical_kind == "raised":
@@ -211,5 +210,5 @@ def test_matrix_to_pose_msg_is_bitwise_equal(reference, fake_geometry_msgs):
 def test_rotvec_from_matrix_round_trips():
     for rv in rotation_vectors()[5:]:
         matrix = poses.pose_vec_to_mtrx([0.0, 0.0, 0.0, *rv])
-        recovered = ros_conversions.rotvec_from_matrix(matrix[:3, :3])
+        recovered = poses.rotvec_from_matrix(matrix[:3, :3])
         assert np.allclose(recovered, rv, atol=1e-6)

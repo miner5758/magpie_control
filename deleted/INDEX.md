@@ -33,6 +33,7 @@ was before the restructure.
 | `v2__init__.py` | `src/magpie_control/v2/__init__.py` | The `v2` subpackage's one-line `__init__` (a comment pointing at the V2 plan). The package was dissolved: its modules moved to `magpie_control.grasping` and `magpie_control.recording`. Renamed on retirement so the flat folder doesn't hold a bare `__init__.py` | 5.3 |
 | `compare_grasp_angles_visual.py` | function in `src/magpie_control/perception/pointcloud_utils.py` | Uncalled A-vs-B grasp-angle arbiter and its Gemini prompt; retired instead of moving its prompt | 7.2 |
 | `cell09_grip_summary_disabled.py` | last block of notebook cell 9 | Disabled (`and False`) one-sentence grip description and its Gemini prompt; never ran | 7.2 |
+| `ros_conversions.py` | `src/magpie_control/geometry/ros_conversions.py` | Merged into `geometry/poses.py` (all five functions, unchanged except `poses.` prefixes) | P2 2.1 |
 
 ## Notes
 

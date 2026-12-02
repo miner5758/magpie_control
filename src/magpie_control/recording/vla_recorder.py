@@ -42,7 +42,7 @@ try:
 except Exception:                                   # pragma: no cover
     cv2 = None
 from magpie_control import config as robot_config
-from magpie_control.geometry.ros_conversions import (
+from magpie_control.geometry.poses import (
     rotvec_from_matrix as _rotvec,
     quat_to_axisangle as _quat_to_rotvec,
 )

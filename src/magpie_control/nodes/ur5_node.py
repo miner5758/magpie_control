@@ -15,7 +15,7 @@ from magpie_msgs.srv import MoveJoint, MoveLinear, GetPose, SetSpeed
 
 from magpie_control.hardware.ur5 import UR5_Interface
 from magpie_control.geometry import poses
-from magpie_control.geometry.ros_conversions import (
+from magpie_control.geometry.poses import (
     pose_msg_to_matrix as _pose_msg_to_matrix,
     matrix_to_pose_msg as _matrix_to_pose_msg,
 )

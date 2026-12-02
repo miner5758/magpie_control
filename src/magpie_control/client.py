@@ -17,7 +17,7 @@ from magpie_msgs.msg import GripperState
 from magpie_msgs.srv import MoveLinear, SetGripperForce, SetGripperPosition
 
 from magpie_control.geometry import poses
-from magpie_control.geometry.ros_conversions import (
+from magpie_control.geometry.poses import (
     quat_to_axisangle as _quat_to_rv,
     matrix_to_pose_msg as _mat_to_pose,
 )
