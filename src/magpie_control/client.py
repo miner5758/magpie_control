@@ -2,7 +2,7 @@
 
 Moved verbatim from notebook cell 6 (rollout step 8), where it was ``class Demo(Node)``;
 renamed MagpieClient as the Restructure Plan names it. The ROS node name is still
-'magpie_demo'. Call rclpy.init() before constructing it.
+'magpie_client'. Call rclpy.init() before constructing it.
 """
 import time
 
@@ -31,7 +31,7 @@ inf_qos = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
 
 class MagpieClient(Node):
     def __init__(self):
-        super().__init__('magpie_demo')
+        super().__init__('magpie_client')
         self.bridge = CvBridge()
         self.color = self.depth = self.caminfo = self.tcp = self.gs = None
         self.wrench = None   # WrenchStamped from OptoForce FT (may be None)
