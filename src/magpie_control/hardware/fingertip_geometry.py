@@ -1,5 +1,6 @@
-"""
-Magpie gripper fingertip-drop model from the 4-bar linkage geometry in:
+"""Fingertip drop of the MAGPIE gripper: how far the fingertips fall as the gripper closes.
+
+The model comes from the 4-bar linkage geometry in
   https://github.com/correlllab/h1_mujoco/blob/main/magpie/ur5e.xml
 
 Mechanism

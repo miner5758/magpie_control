@@ -1,1 +1,1 @@
-"""Pose and vector maths: SE(3) helpers, homogeneous transforms, general utilities."""
+"""Pose and vector maths, all in poses.py: SE(3) poses, transforms, rotations, ROS pose conversions."""

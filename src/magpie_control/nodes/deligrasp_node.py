@@ -1,8 +1,7 @@
-"""
-DeliGrasp ROS2 Node - Perception-driven grasping pipeline
+"""Legacy DeliGrasp ROS 2 node: detect, localise and grasp one object with force-controlled DeliGrasp.
 
-LEGACY: the V2 Auto-Grasp pipeline (notebooks/v2_collect.ipynb) does not use
-this node. It is kept, unchanged, for the original DeliGrasp workflow.
+The V2 Auto-Grasp pipeline (notebooks/v2_collect.ipynb) does not use this node; it
+serves the original DeliGrasp workflow.
 
 Pipeline per grasp:
   1. Detect object in color image (Grounding DINO)

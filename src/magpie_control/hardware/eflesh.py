@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+"""eFlesh tactile sensor driver: EfleshDriver gives a calibrated contact force from an AnySkin magnetometer board."""
 
 import time
 import numpy as np

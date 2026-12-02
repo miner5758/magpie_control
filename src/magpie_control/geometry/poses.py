@@ -1,3 +1,13 @@
+"""Pose and vector maths: SE(3) poses as 4x4 matrices or [x, y, z, rx, ry, rz] vectors.
+
+- Pose vectors and matrices: pose_vec_to_mtrx, pose_mtrx_to_vec, translate/rotate/invert,
+  roll-pitch-yaw and quaternion conversions, pose error.
+- Vector helpers: transform_6d (a wrench or twist between frames), skew_sym, vec_unit.
+- Rotation about an axis and homogeneous transforms: R_krot, homog_xform.
+- ROS geometry_msgs/Pose conversions and quaternion / axis-angle helpers.
+
+Importing this module sets numpy's print precision to 3 decimals.
+"""
 import math
 
 import numpy as np

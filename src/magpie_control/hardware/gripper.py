@@ -1,3 +1,10 @@
+"""MAGPIE gripper driver: two AX-12 fingers, aperture/finger-angle kinematics, force control, DeliGrasp.
+
+Gripper finds the Dynamixel port (or takes one), sets speed and torque, and provides
+open/close, set_goal_aperture (mm), set_force (N, through the calibrated N-to-load curve),
+state reads and the adaptive DeliGrasp routines. The finger angles and their limits come
+from config/robot.yaml (gripper.finger_angles_deg, gripper.open_close_margin_deg).
+"""
 import asyncio
 from magpie_control.hardware.ax12 import Ax12
 from magpie_control import config as robot_config

@@ -1,6 +1,4 @@
-"""
-UR5 ROS2 Node - Wraps existing UR5_Interface for ROS control
-"""
+"""ROS 2 node for the UR5 arm: arm/* motion services, arm/tcp_pose and arm/joint_states, servo command topics."""
 
 import numpy as np
 import rclpy

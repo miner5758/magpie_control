@@ -1,3 +1,4 @@
+"""OptoForce force/torque sensor driver over UDP: OptoForceCmd builds command datagrams, OptoForce streams readings."""
 import struct
 import socket
 import numpy as np
@@ -6,8 +7,8 @@ from time import sleep
 import random
 
 RESPONS_SZ = 36
-FORCE_DIV  =  10000.0 # -------------- Default Force  divide value
-TORQUE_DIV = 100000.0 # -------------- Default Torque divide value
+FORCE_DIV  =  10000.0  # default force divide value
+TORQUE_DIV = 100000.0  # default torque divide value
 
 
 class OptoForceCmd:

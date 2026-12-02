@@ -1,5 +1,4 @@
-"""
-SlipGuardNode — monitors grip after contact is confirmed, using:
+"""Slip guard: re-clamps the gripper during a lift when the held object starts to slip.
 
   PRIMARY  — Depth channel:
       Camera is palm-facing. When arm lifts with object held, camera-to-object
@@ -15,10 +14,10 @@ cause constant false positives.
 Activation:
   - Called ONLY after grasp contact is confirmed (never during approach/descend)
   - Reference depth captured from first camera frame after enable
-  - Object pixel location (u, v) passed from notebook so depth is sampled at
+  - Object pixel location (u, v) passed from the pickup so depth is sampled at
     the correct spot, not just the image centre
 
-Config topic: /slip_guard/config  [force_n, slip_thresh, obj_u, obj_v]
+Config topic: /slip_guard/config  [force_n, slip_thresh, obj_u, obj_v, force_step]
 Services:     slip_guard/enable   (Trigger)
               slip_guard/disable  (Trigger)
 Events:       /slip_guard/events  (String)

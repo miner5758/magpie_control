@@ -1,3 +1,10 @@
+"""UR5 arm interface over RTDE: moves, TCP pose, servo streaming, F/T-guarded motion, camera transform.
+
+- UR5_Interface wraps rtde_control / rtde_receive for the arm and holds the gripper.
+- RunUntilAnyT, FTCondition and HeartRate run motion until a condition (such as an F/T
+  threshold) is met, at a fixed rate.
+- _CAMERA_XFORM is the TCP-to-camera transform (camera.tcp_to_camera_z_m in robot.yaml).
+"""
 
 import time, threading
 from time import sleep

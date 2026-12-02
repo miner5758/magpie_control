@@ -1,6 +1,4 @@
-"""
-F/T Sensor ROS2 Node - Wraps OptoForce sensor for ROS
-"""
+"""ROS 2 node for the OptoForce F/T sensor: publishes ft_sensor/wrench and offers the ft_sensor/zero service."""
 
 import rclpy
 from rclpy.node import Node

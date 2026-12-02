@@ -1,6 +1,4 @@
-"""
-Gripper ROS2 Node - Wraps existing Gripper class for ROS control
-"""
+"""ROS 2 node for the MAGPIE gripper: gripper/* services, gripper/state at 10 Hz and the DeliGrasp action."""
 
 import time
 import rclpy

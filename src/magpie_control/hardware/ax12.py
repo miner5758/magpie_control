@@ -1,5 +1,11 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
+"""Dynamixel AX-12 servo driver: control-table register addresses and the Ax12 class the gripper uses.
+
+Ax12.connect() opens the shared serial port (Ax12.DEVICENAME, Ax12.BAUDRATE); each Ax12(id)
+then reads and writes one servo's registers (goal position, speed, torque limit, load, ...)
+over Dynamixel protocol 1.0.
+"""
 
 from dynamixel_sdk import *  # Uses Dynamixel SDK library
 
