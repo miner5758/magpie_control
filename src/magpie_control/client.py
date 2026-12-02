@@ -1,8 +1,8 @@
-"""ROS 2 client the notebook drives the robot through: arm, gripper, camera, F/T, slip guard.
+"""ROS 2 client the pickup drives the robot through: arm, gripper, camera, F/T sensor and slip guard.
 
-Moved verbatim from notebook cell 6 (rollout step 8), where it was ``class Demo(Node)``;
-renamed MagpieClient as the Restructure Plan names it. The ROS node name is still
-'magpie_client'. Call rclpy.init() before constructing it.
+MagpieClient is a ROS node named 'magpie_client'. Call rclpy.init() before constructing
+it. Its service calls spin the node while they wait, so the cached camera frames, TCP pose
+and gripper state stay fresh during a move.
 """
 import time
 

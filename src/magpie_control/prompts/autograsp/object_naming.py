@@ -1,4 +1,4 @@
-"""Naming the object to grasp (notebook cell 8, detection step)."""
+"""Naming the object to grasp (magpie_control pipeline/detect.py)."""
 
 # Ask Gemini what the main graspable object is (when ACTIVE_OVERRIDE is empty).
 OBJECT_NAMING_PROMPT = 'What is the main graspable object? Reply 2-4 words only, no punctuation.'

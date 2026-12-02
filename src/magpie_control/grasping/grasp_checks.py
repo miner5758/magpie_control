@@ -1,11 +1,10 @@
 """Physical checks on a grasp: the object's weight from the wrist F/T, and whether it was squished.
 
-- assess_weight() (formerly weight_estimate.assess): weight from the wrist Fz drop at lift,
-  the grip force that weight needs, and whether it exceeds a delicate force cap;
-  weight_from_fz() and reconcile_force() are its helpers.
-- assess_deformation() (formerly deformation_check.assess): a 0..1 gentleness score from
-  how far the fingers closed past the object's width and from excess force; the reward
-  gate uses it beside the Gemini judge.
+- assess_weight(): weight from the wrist Fz drop at lift, the grip force that weight needs,
+  and whether it exceeds a delicate force cap; weight_from_fz() and reconcile_force() are
+  its helpers.
+- assess_deformation(): a 0..1 gentleness score from how far the fingers closed past the
+  object's width and from excess force; the reward gate uses it beside the Gemini judge.
 """
 from __future__ import annotations
 

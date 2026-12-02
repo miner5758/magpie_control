@@ -1,9 +1,8 @@
-"""Shared vision-language-model (Gemini) call code: the one place the model and client are set.
+"""Gemini model and client in one place: GEMINI_MODEL and make_client().
 
-Rollout step 7 ("repurpose for shared vlm stuff"). Before this, every call site
-wrote out 'gemini-2.5-flash' and built its own genai.Client. Prompt text lives in
-magpie_control.prompts (and later magpie_prompts); reply parsers stay with their
-callers for now. Other backends (Claude, GPT) and a benchmark are out of scope.
+Every Gemini call site uses these instead of writing out the model name or building its
+own genai.Client. Prompt text lives in magpie_control.prompts; reply parsers stay with
+their callers.
 """
 import os
 

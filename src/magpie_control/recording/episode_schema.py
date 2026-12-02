@@ -1,10 +1,9 @@
 """What one recorded VLA episode contains: the per-frame state vector and the phase/task labels.
 
-- State (formerly recording/state_builder.py): STATE_NAMES / STATE_DIM, build_state() with a
-  live wrist_fz (V1 recorded it as all zeros), wrist_fz_from_wrench(), fz_is_live(),
-  WrenchCapture.
-- Labels (formerly recording/episode_meta.py): PHASES, the fixed phase vocabulary, and
-  EpisodeMeta, which tags each frame with a phase and the episode with its task string.
+- State: STATE_NAMES / STATE_DIM, build_state() with a live wrist_fz (V1 recorded it as
+  all zeros), wrist_fz_from_wrench(), fz_is_live(), WrenchCapture.
+- Labels: PHASES, the fixed phase vocabulary, and EpisodeMeta, which tags each frame with
+  a phase and the episode with its task string.
 """
 from __future__ import annotations
 

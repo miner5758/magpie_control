@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""
-Point cloud utilities for segmented object grasping.
+"""Point clouds of a segmented object: build from a SAM3 mask and depth, PCA grasp angle, Gemini angle checks.
 
 Builds a world-frame point cloud from a SAM3 mask + RealSense depth image,
 then computes centroid, principal axes, and gripper orientation via PCA.

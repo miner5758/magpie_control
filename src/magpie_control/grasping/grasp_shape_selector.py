@@ -1,4 +1,6 @@
-"""Shape-gated grasp selector for AutoGrasp V2 (docs/plans/V2_AUTOGRASP_PLAN.md, C1/C2).
+"""Shape-gated grasp selector: picks a minAreaRect, polygon or skeleton grasp from the mask's shape.
+
+Design: docs/plans/V2_AUTOGRASP_PLAN.md, C1/C2.
 
 V1 used cv2.minAreaRect on the SAM3 mask. That won the live bake-off on the
 cube (4.5 deg vs mask-PCA 11.5 / depth-PCA 12.7 / fixed-90 22.5) because a
@@ -26,7 +28,7 @@ Width is measured along the finger-close direction (perpendicular to axis).
 
 Zero new dependencies: cv2 + numpy only (skeleton = distance-transform ridge).
 
-plan() (formerly grasping/grasp_planner.py) combines the selected grasp with per-object
+plan() combines the selected grasp with per-object
 force and width priors from GraspMemory into one GraspPlan; priors_from_memory() pulls
 those priors from a live GraspMemory.
 """

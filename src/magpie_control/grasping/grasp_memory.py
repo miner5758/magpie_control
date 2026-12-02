@@ -1,5 +1,4 @@
-"""
-GraspMemory — persistent force priors for VLA training.
+"""Grasp memory: per-object force priors (Kalman filter), DINOv2 retrieval for new objects, grasp history.
 
 Two-layer lookup:
   1. DINO RAG   — embed detection crop with DINOv2 ViT-S, retrieve k nearest

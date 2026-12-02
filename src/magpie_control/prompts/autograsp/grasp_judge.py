@@ -1,6 +1,6 @@
-"""Grasp quality judge: the reward signal for VLA training (notebook cell 9).
+"""Grasp quality judge: the reward signal for VLA training (magpie_control pipeline/judge.py).
 
-The notebook sends the images in order, each followed by its caption, then the
+The judge sends the images in order, each followed by its caption, then the
 main prompt. Its parser reads HELD / SCORE / CATEGORY / ISSUE / ALIGN_DX /
 ALIGN_DY / ANGLE_OFF / REASON lines.
 """

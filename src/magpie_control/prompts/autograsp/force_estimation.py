@@ -1,6 +1,6 @@
-"""DeliGrasp force estimation (notebook cell 8, background worker).
+"""DeliGrasp force estimation (magpie_control pipeline/estimate_force.py, background worker).
 
-The descriptor reply is parsed by the notebook's _parse_dg; the spec lookup reply
+The descriptor reply is parsed by estimate_force's _parse_dg; the spec lookup reply
 by the MASS_G / FRICTION / STIFFNESS regexes next to it.
 """
 

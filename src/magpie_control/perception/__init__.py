@@ -1,1 +1,1 @@
-"""Perception: point clouds and PCA grasp angle, camera auto-calibration, grasp-detector clients."""
+"""Perception: point clouds and the PCA grasp angle, the grasp-detector interface, clients for the model servers."""

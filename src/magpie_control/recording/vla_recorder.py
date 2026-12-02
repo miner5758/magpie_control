@@ -1,5 +1,4 @@
-"""
-VLARecorder — record each grasp as a LeRobot episode for VLA training (π0/SmolVLA/ACT).
+"""VLARecorder: records each grasp as a LeRobot episode for VLA training (π0/SmolVLA/ACT).
 
 A background thread samples, at `fps`, the wrist camera + arm state + the action the
 pickup declares (target EE pose + gripper command), buffering frames in memory.
@@ -14,9 +13,9 @@ dataset. This is standard imitation-learning practice: only train on good demos.
 
 Schema (single UR5 + MAGPIE gripper, end-effector control):
     observation.images.wrist : (H, W, 3) uint8 video, palm/wrist RealSense
-    observation.state        : [x,y,z, rx,ry,rz, grip_mm, grip_force]   (8,)
+    observation.state        : [x,y,z, rx,ry,rz, grip_mm, grip_force, wrist_fz]   (9,)
     action                   : [x,y,z, rx,ry,rz, grip_cmd]              (7,)
-                               grip_cmd: 0=open, 1=closed (commanded)
+                               grip_cmd: commanded aperture in mm (104 = open)
     task                     : language instruction, e.g. "pick up the red cube"
 
 Usage (notebook):
@@ -255,7 +254,7 @@ class VLARecorder:
     # public API
     def set_action(self, target_mat, grip):
         """Declare the action the pickup is commanding: target EE pose (4x4) and
-        gripper command (0=open, 1=closed). The recorder logs it alongside state."""
+        gripper command (commanded aperture in mm, 104 = open). The recorder logs it alongside state."""
         self._action = (np.asarray(target_mat, dtype=float), float(grip))
 
     def _rerun_setup(self):
