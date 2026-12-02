@@ -28,7 +28,7 @@ def _run_stage():
     global _mmpp, _mp, _mpts, _mrect, _mrh, _mrw, _mw, _mxs, _mys, _near, _new_ext
     global _norm_sc, _obb_centre, _obj_ctr, _obj_rad, _pca_buf, _pca_plot_bytes, _pos
     global _pr3, _r3, _sc, _shape, _short_px, _skip_visual, _sym, _symm, _th3, _topk
-    global _tz, _v2_propose, _v2e, _v2p, _valid, _ve, _wdev, _we, _wp, _wrh
+    global _tz, _select_grasp, _shape_error, _shape_grasp, _valid, _ve, _wdev, _we, _wp, _wrh
     global _wrw, _wz, _xy_mask, afz, ang, ap, ap_rot, ax_g, ax_s, axp1, axp2, c2, cen
     global col, dm, ev, evec, ext, fig, gfz, grasp_off, grasp_pose, i, idx, lbl
     global obj_height_est, obj_w_mm, p2, p_cam, p_obj, pca, ptc, pts_top, reason, s2
@@ -87,9 +87,9 @@ def _run_stage():
                     _tz=TABLE_Z, _cam_h=CAMERA_MOUNT_Z_OFFSET_M, _strat=strategy,
                     _res=_ggx_result):
         try:
-            from magpie_control.perception import grasp_detection as _sdc
-            _det = {'graspgen': _sdc.graspgen,
-                    'graspgenx': _sdc.graspgenx}[_GMETHOD_raw]()
+            from magpie_control.perception import grasp_detection as _detector_factories
+            _det = {'graspgen': _detector_factories.graspgen,
+                    'graspgenx': _detector_factories.graspgenx}[_GMETHOD_raw]()
             if not _det.available():
                 # Server should be preloaded at startup. If it isn't, give it a bounded
                 # wait that covers the measured ~10s cold-start — NOT a 60s stall with
@@ -480,16 +480,16 @@ def _run_stage():
                     _flat_mask = (90. - float(_mrect)) % 90.
                     # ── V2 shape selector: measure grasp_yaw + aspect (logged and saved only; never sets the angle) ──
                     try:
-                        from magpie_control.grasping.grasp_shape_selector import select_grasp as _v2_propose
-                        _v2p = _v2_propose((mask_use > 0).astype('uint8') * 255)
-                        globals()['_v2_ladder_method'] = _v2p.method
-                        globals()['_v2_grasp_yaw']     = float(_v2p.grasp_yaw_deg)
-                        globals()['_v2_aspect']        = float(_v2p.aspect)
-                        print(f'  [shape] {_v2p.method} aspect={_v2p.aspect:.1f} '
-                              f'grasp_yaw={_v2p.grasp_yaw_deg:.0f}deg (perpendicular to long axis)')
-                    except Exception as _v2e:
-                        globals()['_v2_aspect'] = 1.0
-                        print(f'  [shape] measure skipped: {_v2e}')
+                        from magpie_control.grasping.grasp_shape_selector import select_grasp as _select_grasp
+                        _shape_grasp = _select_grasp((mask_use > 0).astype('uint8') * 255)
+                        globals()['_shape_grasp_method'] = _shape_grasp.method
+                        globals()['_shape_grasp_yaw']     = float(_shape_grasp.grasp_yaw_deg)
+                        globals()['_shape_aspect']        = float(_shape_grasp.aspect)
+                        print(f'  [shape] {_shape_grasp.method} aspect={_shape_grasp.aspect:.1f} '
+                              f'grasp_yaw={_shape_grasp.grasp_yaw_deg:.0f}deg (perpendicular to long axis)')
+                    except Exception as _shape_error:
+                        globals()['_shape_aspect'] = 1.0
+                        print(f'  [shape] measure skipped: {_shape_error}')
         # pick the flat-face reference: agree -> cloud; disagree >15° -> MASK wins (dropout-immune)
         _flat = _flat_cloud
         if _flat_cloud is not None and _flat_mask is not None and _angdiff90(_flat_cloud, _flat_mask) > 15.:

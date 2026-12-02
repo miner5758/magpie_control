@@ -52,7 +52,7 @@ def _run_stage():
         # (max_deform_ratio 0.6) so a normal firm rigid grip never false-rejects; only
         # an egregious squish (soft object crushed well past its width) is excluded.
         # Tighten once calibrated on real produce with priors.
-        _v2_gentle = None; _v2_method = globals().get('_v2_ladder_method')
+        _v2_gentle = None; _v2_method = globals().get('_shape_grasp_method')
         try:
             from magpie_control.grasping.grasp_checks import assess_deformation as _v2_deform
             _v2d = _v2_deform(result.get('obj_width_mm',0.) or 0.,
