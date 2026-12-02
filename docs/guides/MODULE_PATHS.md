@@ -76,3 +76,5 @@ The old paths no longer work; files that were merged away are kept in `deleted/`
 | `magpie_control.perception.auto_calib` | `tools/calibration/auto_calibrate.py`, a hand-run tool (load it with `runpy.run_path`) |
 | `magpie_control.grasping.grasp_ladder` (`propose`, `GraspProposal`, `all_rungs`) | `magpie_control.grasping.grasp_shape_selector` (`select_grasp`, `ShapeGrasp`, `all_candidates`) |
 | `magpie_control.grasping.grasp_planner` | `magpie_control.grasping.grasp_shape_selector` (same names) |
+| `magpie_control.grasping.weight_estimate` (`assess`, ...) | `magpie_control.grasping.grasp_checks` (`assess_weight`; other names unchanged) |
+| `magpie_control.grasping.deformation_check` (`assess`, `DeformResult`) | `magpie_control.grasping.grasp_checks` (`assess_deformation`, `DeformResult`) |

@@ -54,7 +54,7 @@ def _run_stage():
         # Tighten once calibrated on real produce with priors.
         _v2_gentle = None; _v2_method = globals().get('_v2_ladder_method')
         try:
-            from magpie_control.grasping.deformation_check import assess as _v2_deform
+            from magpie_control.grasping.grasp_checks import assess_deformation as _v2_deform
             _v2d = _v2_deform(result.get('obj_width_mm',0.) or 0.,
                               result.get('final_aperture',0.) or 0.,
                               max_deform_ratio=0.6, min_gentleness=0.4)

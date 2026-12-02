@@ -46,6 +46,8 @@ was before the restructure.
 | `grasp_detectors__init__.py` | `src/magpie_control/perception/grasp_detectors/__init__.py` | Package marker of the merged `grasp_detectors/` package | P2 4.2 |
 | `sam3_client.py` | `src/magpie_control/perception/sam3_client.py` | Merged into `perception/server_clients.py` (`SAM3_SOCK`, `sam3_query`, unchanged) | P2 4.3 |
 | `grasp_planner.py` | `src/magpie_control/grasping/grasp_planner.py` | Merged into `grasping/grasp_shape_selector.py` (`GraspPlan`, `plan`, `priors_from_memory` and its two constants, unchanged); it was the selector's only wrapper | P2 5.3 |
+| `weight_estimate.py` | `src/magpie_control/grasping/weight_estimate.py` | Merged into `grasping/grasp_checks.py` (unchanged; `assess` renamed `assess_weight`) | P2 5.4 |
+| `deformation_check.py` | `src/magpie_control/grasping/deformation_check.py` | Merged into `grasping/grasp_checks.py` (unchanged; `assess` renamed `assess_deformation`) | P2 5.4 |
 
 ## Notes
 

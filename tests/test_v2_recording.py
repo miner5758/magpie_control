@@ -1,8 +1,8 @@
-"""Tests for V2 state_builder (wrist_fz fix) + deformation_check."""
+"""Tests for V2 state_builder (wrist_fz fix) + grasp_checks.assess_deformation."""
 import numpy as np
 from magpie_control.recording.state_builder import (
     build_state, wrist_fz_from_wrench, fz_is_live, STATE_DIM, STATE_NAMES)
-from magpie_control.grasping.deformation_check import assess
+from magpie_control.grasping.grasp_checks import assess_deformation
 
 
 # ---- state_builder ----
@@ -43,34 +43,34 @@ def test_bad_tcp_length_rejected():
 
 def test_rigid_block_is_gentle():
     # block 50mm, seated at 49mm, force on target -> pristine
-    r = assess(expected_width_mm=50, seated_aperture_mm=49,
+    r = assess_deformation(expected_width_mm=50, seated_aperture_mm=49,
                applied_force_n=16, target_force_n=16)
     assert r.ok and r.gentleness > 0.9, r
 
 
 def test_crushed_strawberry_flagged_geometric():
     # expected 40mm, fingers closed to 22mm -> 45% over-close -> squish
-    r = assess(expected_width_mm=40, seated_aperture_mm=22)
+    r = assess_deformation(expected_width_mm=40, seated_aperture_mm=22)
     assert not r.ok and 'over-closed' in r.reason, r
     assert r.deform_ratio > 0.4
 
 
 def test_over_forced_flagged():
     # geometry fine, but 2x the target force -> over-forced
-    r = assess(expected_width_mm=40, seated_aperture_mm=39,
+    r = assess_deformation(expected_width_mm=40, seated_aperture_mm=39,
                applied_force_n=30, target_force_n=15)
     assert not r.ok and 'over-forced' in r.reason, r
 
 
 def test_missing_signals_do_not_fabricate_squish():
     # no width, no force -> cannot judge -> must NOT falsely fail
-    r = assess(expected_width_mm=0, seated_aperture_mm=20)
+    r = assess_deformation(expected_width_mm=0, seated_aperture_mm=20)
     assert r.ok, r
 
 
 def test_worst_of_two_signals():
     # geometry pristine but force terrible -> overall must fail on force
-    r = assess(expected_width_mm=40, seated_aperture_mm=40,
+    r = assess_deformation(expected_width_mm=40, seated_aperture_mm=40,
                applied_force_n=40, target_force_n=10)
     assert not r.ok and r.gentleness < 0.6
 
