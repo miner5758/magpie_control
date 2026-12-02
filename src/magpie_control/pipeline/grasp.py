@@ -114,20 +114,9 @@ def _run_stage():
     # centre, re-localise in world frame from THIS view and CORRECT grasp_pose's XY
     # before descending — previously this only printed a warning and still
     # descended on the old (possibly off-centre) XY, so the gripper closed lopsided.
-    # _centering_flag drives the reward gate below: 'ok' (no drift, or fixed by a
-    # simple re-localise, or fixed by live RECALIBRATION) vs 'unreliable' (nothing
-    # worked) — only 'unreliable' forces this episode to fail the reward gate.
-    #
-    # Escalation ladder when the object is off-centre after wrist rotation:
-    #   1. Re-localise from this view and snap grasp XY to it (cheap, no arm move).
-    #   2. If that jump is too large to trust (>60mm), the EXTRINSIC itself is
-    #      probably off, not just this one detection — call auto_calibrate() live.
-    #      It re-derives the camera clocking angle from a 30mm jog using the SAME
-    #      object already on the table (no clearing needed), updates _TCP_TO_CAM
-    #      for this AND future grasps this session, and persists it to disk.
-    #   3. Re-localise again with the fixed extrinsic and proceed normally.
-    #   4. Only if recalibration itself fails/is untrustworthy do we give up and
-    #      exclude this episode from the trainable set.
+    # _centering_flag is read by the reward gate ('unreliable' fails the episode), but
+    # this stage only ever sets it to 'ok'. There is no live recalibration here:
+    # auto_calibrate() is a hand-run tool (tools/calibration/auto_calibrate.py).
     # ── Re-localise the object AT the grasp angle, then descend ──────────────
     # THE FIX for left/right drift: the object used to be localised at the SCAN wrist angle,
     # but the grasp happens at the GRASP angle. The camera is bolted OFF the rotation axis,

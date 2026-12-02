@@ -290,7 +290,7 @@ PHASE 4 DEPLOY (10 Hz control loop, steps 23–30)  ─▶  PHASE 5 EVAL (×100 
     <div class="branches">
       <div class="br yes"><span class="tag">FORCE ≥ slip_thresh</span>contact → lift</div>
       <div class="br alt"><span class="tag">BELOW</span>↩ cf += 1 N (capped), retry</div>
-      <div class="br no"><span class="tag">RE-LOCALISE JUMP &gt; 60 mm</span>live auto_calibrate(); if that fails the episode is flagged unreliable</div>
+      <div class="br no"><span class="tag">RE-LOCALISE SHIFT ≥ 80 mm</span>treated as a bad detection; the top-down target is kept</div>
     </div>
     <div class="chips"><span class="chip">slip_thresh = clip(F_min·0.9, 0.15, cap·0.9)</span><span class="chip">2.5 s per attempt</span></div>
   </div>
@@ -320,7 +320,8 @@ PHASE 4 DEPLOY (10 Hz control loop, steps 23–30)  ─▶  PHASE 5 EVAL (×100 
     <h3>THE REWARD GATE — the robot judges itself<span class="where">cell 9 · pipeline/judge.py + recording/reward_gate.py</span></h3>
     <p>Commit only if <b>physically held</b> AND the <b>Gemini quality judge scores ≥ 0.6</b> (grasp and
     held images, temperature 0, deterministic rubric), and the geometric checks pass: angle within 10°
-    of the flat face, deformation check, centring not unreliable.</p>
+    of the flat face, deformation check. (A centring flag is also checked, but nothing sets it, so it
+    never rejects.)</p>
     <div class="branches">
       <div class="br yes"><span class="tag">ALL PASS</span>episode → <code>data/lerobot_v2</code> (the trainable set)</div>
       <div class="br no"><span class="tag">ANY FAILS</span>→ <code>lerobot_v2_attempts.jsonl</code> — auditable forever, trainable never</div>

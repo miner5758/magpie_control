@@ -129,9 +129,8 @@ session, so SAM3 is available for the centring check below.
 open gripper
 → approach above the object (APPROACH_H) and rotate the wrist to the grasp angle
 → pre-descent check: SAM3 re-detects the object at the grasp angle and the target XY is
-  re-localised in world frame (ignored if it disagrees with the top-down position by
-  >80 mm). If the correction is too large to trust (>60 mm), auto_calibrate() runs live,
-  then the object is re-localised. If that fails, the episode is flagged 'unreliable'
+  shifted by how far the object moved in world frame; a shift of 80 mm or more is treated
+  as a bad detection and the top-down target is kept
 → descend to grasp Z; snapshot snap_grasp
 → pre-position the gripper to max(10, obj_w_mm + 8) mm
 → up to 4 close attempts, 2.5 s each; force below slip_thresh → cf += 1.0 N (capped)
@@ -162,7 +161,8 @@ open gripper
   using `snap_grasp`, `snap_held` and the PCA plot
 - **Reward gate** (`recording/reward_gate.py`): the episode is committed to the LeRobot
   dataset only if the object is held, quality ≥ 0.6, the measured angle deviation from the
-  flat face is ≤ 10°, the deformation check passes, and centring was not `unreliable`.
+  flat face is ≤ 10° and the deformation check passes. (The gate also rejects episodes whose
+  centring flag is `unreliable`, but nothing sets that flag today, so it is always `ok`.)
   Everything else goes to the attempts log, never the trainable set. Each episode is
   written to disk as soon as it is committed
 
@@ -184,8 +184,8 @@ samples at 10 Hz:
 `auto_calibrate()` jogs the arm ±30 mm in world X and Y, measures the pixel shift of the
 detected object, and finds the rotation angle that best predicts those shifts. Two-stage
 search: coarse 4-quadrant, then fine ±45° at 1° resolution. The result is saved to
-`data/last_calibration.json`. It also runs live from the grasp stage when the pre-descent
-correction is too large (see above).
+`data/last_calibration.json`. It is a hand-run tool
+(`tools/calibration/auto_calibrate.py`); the pickup does not call it.
 
 ### Z-offset
 Camera-to-TCP distance = 0.144 m (0.120 m nominal + 0.024 m measured mount offset;
