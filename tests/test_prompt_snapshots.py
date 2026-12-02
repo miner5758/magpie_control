@@ -38,7 +38,7 @@ RESULT_HELD = {"object": OBJECT_NAME, "grasp_strategy": "short_side", "grasp_ang
 RESULT_DROPPED = {"object": "foam cube", "grasp_strategy": "symmetric", "grasp_angle_deg": 90.0, "held": False}
 
 
-# ── Fake Gemini client (records what would be sent) ───────────────────────────
+# Fake Gemini client (records what would be sent)
 
 class RecordingModels:
     def __init__(self, reply_text):
@@ -96,7 +96,7 @@ def render_angle_rank(candidate_count):
     return PART_SEPARATOR.join(client.models.sent_text_parts)
 
 
-# ── Inline prompts: locate in source, evaluate with fixed inputs ───────────────
+# Inline prompts: locate in source, evaluate with fixed inputs
 
 def notebook_cell_source(cell_index):
     with open(NOTEBOOK_PATH, encoding="utf-8") as notebook_file:
@@ -223,7 +223,7 @@ def test_prompt_matches_snapshot(case_name):
     assert SNAPSHOT_CASES[case_name]() == load_snapshots()[case_name]
 
 
-# ── The same prompts rendered from magpie_control.prompts (rollout step 7.3) ───
+# The same prompts rendered from magpie_control.prompts (rollout step 7.3)
 
 from magpie_control.prompts import dg_bbox_detection, dg_grasp_descriptor  # noqa: E402
 from magpie_control.prompts.autograsp import force_estimation, grasp_angle, grasp_judge, object_naming  # noqa: E402

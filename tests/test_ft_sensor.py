@@ -16,9 +16,7 @@ from magpie_control.hardware.ft_sensor import OptoForce, OptoForceCmd, RESPONS_S
 SENSOR_IP = "192.168.0.3"
 
 
-# ---------------------------------------------------------------------------
 # Helpers
-# ---------------------------------------------------------------------------
 
 def make_packet(fx=0, fy=0, fz=0, tx=0, ty=0, tz=0) -> bytes:
     """Build a valid 36-byte response packet with given raw integer values."""
@@ -26,9 +24,7 @@ def make_packet(fx=0, fy=0, fz=0, tx=0, ty=0, tz=0) -> bytes:
     return struct.pack('! 3I 6i', 0, 0, 0, fx, fy, fz, tx, ty, tz)
 
 
-# ---------------------------------------------------------------------------
 # Unit tests (no hardware)
-# ---------------------------------------------------------------------------
 
 class TestUnpacking:
     def test_response_size(self):
@@ -117,9 +113,7 @@ class TestSpeedCommand:
         assert speed_reg == 2  # snaps to 500 Hz max
 
 
-# ---------------------------------------------------------------------------
 # Integration tests (live sensor required)
-# ---------------------------------------------------------------------------
 
 @pytest.mark.integration
 class TestSpeedProbe:

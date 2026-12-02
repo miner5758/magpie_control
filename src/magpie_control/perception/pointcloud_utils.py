@@ -347,7 +347,7 @@ def smart_grasp_angle(pca_result, object_name='', image_rgb=None,
         if ratio < 1.3:
             ratio = mask_ratio   # cleaner ratio for near-symmetric shapes
 
-    # ── 1. Geometry default ───────────────────────────────────────────────────
+    # 1. Geometry default
     # If extents are too small the point cloud is noise (e.g. IR-opaque object
     # on a textured mat) — can't trust PCA angle, force symmetric.
     if major < 0.025:
@@ -360,7 +360,7 @@ def smart_grasp_angle(pca_result, object_name='', image_rgb=None,
         strategy = 'short_side'
         reason   = f'geometry: ratio={ratio:.2f} (rectangle)'
 
-    # ── 2. Gemini override ────────────────────────────────────────────────────
+    # 2. Gemini override
     if gemini_client is not None and image_rgb is not None and object_name:
         try:
             from google.genai import types as gtypes
@@ -385,7 +385,7 @@ def smart_grasp_angle(pca_result, object_name='', image_rgb=None,
         except Exception as e:
             reason += f' [gemini failed: {e}]'
 
-    # ── 3. Apply strategy ─────────────────────────────────────────────────────
+    # 3. Apply strategy
     # ROOT-CAUSE FIX (2026-07-28, proven on real screwdriver/tube clouds): long
     # objects gripped end-to-end because the elongated branch drove the wrist with the
     # MASK angle (raw image frame, measured ~89° off world) instead of analyse_pcd's

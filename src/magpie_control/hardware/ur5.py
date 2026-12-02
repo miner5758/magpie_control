@@ -1,6 +1,4 @@
-########## INIT ####################################################################################
 
-##### Imports ####################################
 import time, threading
 from time import sleep
 import asyncio
@@ -31,7 +29,6 @@ from magpie_control.geometry import poses
 # FT Sensor
 from magpie_control.hardware.ft_sensor import OptoForceCmd, OptoForce
 
-##### Constants ##################################
 from magpie_control.geometry.poses import homog_xform, R_krot
 from magpie_control import config as robot_config
 
@@ -177,7 +174,7 @@ class FTCondition:
         return False
 
 
-########## HELPER FUNCTIONS ########################################################################
+# HELPER FUNCTIONS
 
 
 def get_USB_port_with_desc( descStr ):
@@ -190,7 +187,7 @@ def get_USB_port_with_desc( descStr ):
     return match
 
 
-########## UR5 INTERFACE ###########################################################################
+# UR5 INTERFACE
 from typing import Callable
 
 class UR5_Interface:

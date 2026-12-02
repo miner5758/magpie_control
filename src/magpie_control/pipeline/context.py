@@ -26,7 +26,6 @@ def run_in_namespace(stage_function, namespace):
     return bound_stage()
 
 
-# ─────────────────────────────────────────────────────────────────────────────
 # Pickup setup: build banner, section timer, calibration load, gripper pre-flight, move speed-up, plot toggle, recording counters
 # Moved verbatim from notebook cell 8 in rollout step 9.
 
@@ -69,7 +68,7 @@ def _prepare_stage():
     if 'CALIB_MODE' not in globals(): CALIB_MODE = False
     if CALIB_MODE: print('  [CALIB_MODE] will measure + correct the camera offset from the held block')
 
-    # ── Section timer ────────────────────────────────────────────────────────────
+    # Section timer
     # Logs wall-clock per section so you can see what's slow (usually the Gemini/SAM3
     # calls). Summary (slowest first) prints at the end of the cell.
     import time as _time
@@ -79,7 +78,7 @@ def _prepare_stage():
         _now = _time.time(); _seg = _now - _tprev; _tprev = _now
         _timings.append((_label, _seg))
         print(f'  ⏱ {_label}: {_seg:.1f}s  (elapsed {_now-_T0:.1f}s)')
-    # ── Setup: auto-load calibration + auto-measure TABLE_Z ──────────────────────
+    # Setup: auto-load calibration + auto-measure TABLE_Z
     import pathlib as _pp, datetime as _dt
     _calib_path = _pp.Path(robot_config.value('paths.last_calibration')).expanduser()  # ~/magpie_control/data/last_calibration.json
     # auto-load the saved gripper mechanical offset (TCP-local constant — see the
@@ -119,7 +118,7 @@ def _prepare_stage():
         print('  [calib] no calibration file — default clocking -90°')
 
 
-    # ── Pre-flight gripper check ─────────────────────────────────────────────────
+    # Pre-flight gripper check
     # AX-12 servos overload-shutdown their torque after ~1-2s holding against
     # resistance — a recurring failure mode, not an edge case. Without this, a
     # leftover shutdown state from the END of the previous pickup silently carries
@@ -140,7 +139,7 @@ def _prepare_stage():
         import socket as _sock, json, base64, tempfile
         from magpie_control.perception.server_clients import sam3_query  # shared copy (was defined here)
 
-    # ── ~1.35x speedup on all UR5 moves (velocity + acceleration) ────────────────
+    # ~1.35x speedup on all UR5 moves (velocity + acceleration)
     # Scale every moveL's speed & accel without touching each call site or re-creating the
     # node. Guarded so re-running this cell does not stack the multiplier.
     MOVE_SPEEDUP = 1.35
@@ -152,7 +151,7 @@ def _prepare_stage():
         node._speed_patched = True
         print(f'  [speed] UR5 moves scaled x{MOVE_SPEEDUP} (velocity + accel)')
 
-    # ── Diagnostic plots: skip during data collection to save ~1-3s/grasp ────────
+    # Diagnostic plots: skip during data collection to save ~1-3s/grasp
     # The pickup renders ~7 matplotlib figures per grasp (detection, clouds, GraspGenX,
     # arbiter, angle-compare, summary) — for a human watching, pure overhead in a 100-episode
     # run. Set SHOW_VIZ=False to skip RENDERING (figures are closed instead of drawn); the
@@ -163,7 +162,7 @@ def _prepare_stage():
         plt._orig_show = plt.show
     plt.show = plt._orig_show if SHOW_VIZ else (lambda *a, **k: plt.close('all'))
 
-    # ── V1 data collection: SEPARATE LeRobot dataset + run counter ───────────────
+    # V1 data collection: SEPARATE LeRobot dataset + run counter
     # This V0 run is stored in its OWN dataset (rsync just V0 to NSF), separate from the main
     # magpie/grasp set. Memory (gm) is UNCHANGED — it still learns normally. Optionally set
     # RUN_LABEL (e.g. 'tile5_45deg') before a run to tag that episode in the dataset.

@@ -33,13 +33,13 @@ def _run_stage():
     global col, dm, ev, evec, ext, fig, gfz, grasp_off, grasp_pose, i, idx, lbl
     global obj_height_est, obj_w_mm, p2, p_cam, p_obj, pca, ptc, pts_top, reason, s2
     global sc_e, strategy, t_a, u, v, valid, verify_grasp_angle_visual, xs, ys
-    # ── 5. PCA + mask-based angle (stripe-free) ───────────────────────────────────
+    # 5. PCA + mask-based angle (stripe-free)
     pts_top  = top_layer(pts_use)  # PCA/angle only — do NOT augment from pts_top; augment_cloud_for_graspgenx uses raw pts_use for correct height
     pca      = analyse_pcd(pts_top)
     cen      = pca['centroid']
     ext      = pca['extent_m']
     obj_w_mm = ext[1] * 1000.
-    # ── Shape model: accumulated geometry from past grasps of THIS object ─────────
+    # Shape model: accumulated geometry from past grasps of THIS object
     # A single top-down scan is noisy; the model is the fuller picture built over many
     # grasps. If it's confident and the current grip-width disagrees a lot, trust it.
     _shape = gm.get_shape(ACTIVE) if 'gm' in globals() else None
@@ -73,7 +73,7 @@ def _run_stage():
     print(f'  PCA: major={ext[0]*1e3:.1f}mm  minor={ext[1]*1e3:.1f}mm  angle={ang:.1f}deg  [{strategy}]')
     print(f'  reason: {reason}')
     _ang_pca = float(ang)   # raw PCA angle — baseline for the angle feedback loop
-    # ── GraspGenX: fire in background thread IMMEDIATELY — runs concurrently with ──
+    # GraspGenX: fire in background thread IMMEDIATELY — runs concurrently with
     # PCA viz + depth centroid + safety check below (~350ms of free GPU time). The
     # server is warm (preloaded at startup, coexists with SAM3 in VRAM), so this is
     # just a ~0.5s ZMQ inference overlapped with the main-thread PCA work.
@@ -162,7 +162,7 @@ def _run_stage():
         print(f'  [{_GMETHOD}] inference started in background — PCA viz runs concurrently')
 
 
-    # ── Orientation feedback loop (VLA) — avoid orientations that slipped before ──
+    # Orientation feedback loop (VLA) — avoid orientations that slipped before
     # Symmetric-ish footprint (minor/major > 0.75) means rotating 90deg is a valid
     # alternative grip. If this angle has a losing track record, switch it.
     # Symmetric = square-ish -> flat-face snap is valid. Use BOTH the cloud extent
@@ -191,10 +191,10 @@ def _run_stage():
     elif _adv and _adv['n_at_proposed'] > 0:
         print(f'  [orientation memory] {_adv["reason"]} (advisory only, not applied)')
 
-    # ── Visual grasp verification — draw the grasp axis on the camera image (projected
+    # Visual grasp verification — draw the grasp axis on the camera image (projected
     #    from world coords so it lines up with the object) and let Gemini confirm or
     #    correct it. Catches degenerate cases (e.g. diagonal grasp on a square cube).
-    # ── Gripper-angle feedback loop — apply the learned PCA->good-angle correction.
+    # Gripper-angle feedback loop — apply the learned PCA->good-angle correction.
     #    Pose-invariant delta learned from past HELD grasps of this object. Once
     #    confident, trust it and skip the per-grasp Gemini visual check (like the
     #    DeliGrasp skip for force). The visual check still runs while unconfident,
@@ -212,7 +212,7 @@ def _run_stage():
     # Gemini visual check MOVED below: it now runs AFTER GraspGenX so it arbitrates the
     # FINAL PCA-vs-GraspGenX candidates right before descent (no more verify-then-override).
 
-    # ── Show: PCA ─────────────────────────────────────────────────────────────────
+    # Show: PCA
     fig = plt.figure(figsize=(14, 5))
     axp1 = fig.add_subplot(121, projection='3d')
     axp1.scatter(pts_use[:,0], pts_use[:,1], pts_use[:,2], c=pts_use[:,2], cmap='plasma', s=4, alpha=.3)
@@ -240,7 +240,7 @@ def _run_stage():
     _pca_plot_bytes = _pca_buf.getvalue()
     plt.tight_layout(); plt.show()
 
-    # ── 6. Depth centroid + TABLE_Z ───────────────────────────────────────────────
+    # 6. Depth centroid + TABLE_Z
     ys, xs = np.where(fp_mask)
     u, v   = int(xs.mean()), int(ys.mean())
     valid  = fp_depth[fp_mask].astype(float); valid = valid[valid > 0]
@@ -280,12 +280,12 @@ def _run_stage():
     grasp_off      = float(np.clip(obj_height_est / 2., 0.010, 0.040))
     print(f'  TABLE_Z={_tz*1000:.1f}mm  obj_h={obj_height_est*1000:.1f}mm  grasp_off={grasp_off*1000:.1f}mm')
 
-    # ── 7. Safety check ───────────────────────────────────────────────────────────
+    # 7. Safety check
     afz = p_obj[2] + APPROACH_H
     gfz = p_obj[2] - grasp_off
     # Raise gfz to compensate for fingertip arc-drop during close.
     # Fingers swing down ~21mm fully open→closed; compensate based on expected grip aperture.
-    # ── V2 ROBUST GRASP WIDTH ────────────────────────────────────────────────────
+    # V2 ROBUST GRASP WIDTH
     # The gripper closes across the SHORTER cross-dimension and only opens ~90mm.
     # A white/shiny object drops depth -> point-cloud extents get corrupted and
     # obj_w_mm can come out as the LENGTH ('grippers aren't that long'). Derive the
@@ -343,7 +343,7 @@ def _run_stage():
     print(f'Safety OK  approach_fz={afz:.3f}m  grasp_fz={gfz:.3f}m  (floor={HARD_FLOOR_Z*1000:.0f}mm)')
 
     _tick('PCA + angle + viz')
-    # ── Join GraspGenX thread + visualise results ────────────────────────────────
+    # Join GraspGenX thread + visualise results
     if _ggx_thread is not None:
         _ggx_thread.join(timeout=30.)
         if _ggx_thread.is_alive():
@@ -406,7 +406,7 @@ def _run_stage():
 
     _tick('graspgenx (wait + viz)')
     # (angle-candidates image removed — superseded by the unified ANGLE DECISION view below)
-    # ── Gemini MULTI-CANDIDATE ARBITER ──────────────────────────────────────────────
+    # Gemini MULTI-CANDIDATE ARBITER
     # Build a pool of up to 4 clamped angle candidates, show them all to Gemini as
     # labelled lines on the real image, and let it rank + fine-tune the best one.
     # Candidates: PCA-short, PCA-long (perpendicular), then up to 2 GraspGenX clusters.
@@ -451,9 +451,9 @@ def _run_stage():
             print(f'  [arbiter skipped: {_ve}]')
 
     _tick('gemini arbiter')
-    # ── 8. Poses ──────────────────────────────────────────────────────────────────
+    # 8. Poses
     ang = ((float(ang) + 90.) % 180. - 90.)   # wrist safety: WRAP to [-90,90) FIRST, direction-preserving (grasp centre uses it)
-    # ── V1 ANGLE CONTRACT: grasp angle MUST match the block's flat-face orientation ──
+    # V1 ANGLE CONTRACT: grasp angle MUST match the block's flat-face orientation
     # (DATA_STANDARD step 2). V0 let the arbiter pick ~90° regardless of block angle → 42/62
     # episodes at 90° → the policy froze on 45° blocks (mode averaging). minAreaRect gives the
     # true edge orientation; for a square-ish footprint, snap to the nearest flat-face axis.
@@ -478,7 +478,7 @@ def _run_stage():
                 (_mw, _mh), _mrect = _cv2ff.minAreaRect(_mpts)[1:]
                 if min(_mw, _mh) / max(_mw, _mh, 1e-6) > 0.72:
                     _flat_mask = (90. - float(_mrect)) % 90.
-                    # ── V2 shape selector: measure grasp_yaw + aspect (logged and saved only; never sets the angle) ──
+                    # V2 shape selector: measure grasp_yaw + aspect (logged and saved only; never sets the angle)
                     try:
                         from magpie_control.grasping.grasp_shape_selector import select_grasp as _select_grasp
                         _shape_grasp = _select_grasp((mask_use > 0).astype('uint8') * 255)
@@ -516,7 +516,7 @@ def _run_stage():
                   f'-> keep PCA perpendicular grasp {ang:.0f}deg, NO flat-face snap')
     except Exception as _ffe:
         print(f'  [angle contract] snap skipped: {_ffe}')
-    # ── V1.1 BOUNDARY CANONICALIZATION (the 0-degree fix) ────────────────────────
+    # V1.1 BOUNDARY CANONICALIZATION (the 0-degree fix)
     # The mod-90 flat-face angle is DISCONTINUOUS at the 0/90 boundary: a straight block reads
     # 0.3 deg or 89.7 deg on pixel noise alone, so the expert demonstrated BOTH "stay at 0" and
     # "rotate 90" on identical scenes (15 vs 45 episodes) -> imitation mode-averaged -> the
@@ -548,7 +548,7 @@ def _run_stage():
     # midpoint seats the object symmetrically BETWEEN the jaws. Equals the centroid for a
     # square, but for irregular shapes the centroid drifts off the closing line → lopsided
     # grip. _cdir/_cperp/_obb_centre are reused by the post-descent recentre below.
-    # ── ELONGATED SAFETY NET (2026-07-28h) ──────────────────────────────────────
+    # ELONGATED SAFETY NET (2026-07-28h)
     # A parallel gripper MUST close ACROSS the short axis of an elongated object.
     # analyse_pcd's perpendicular grasp is proven correct on real clouds; never let the
     # Gemini arbiter or a GraspGenX cluster flip an elongated object to an along-the-
@@ -572,7 +572,7 @@ def _run_stage():
         _pa = _xy @ _cdir; _pp = _xy @ _cperp
         return (0.5*(np.percentile(_pa,2)+np.percentile(_pa,98))) * _cdir + \
                (0.5*(np.percentile(_pp,2)+np.percentile(_pp,98))) * _cperp
-    # ── Tunable grasp-position nudge (fix the systematic 'closes in the wrong spot') ──
+    # Tunable grasp-position nudge (fix the systematic 'closes in the wrong spot')
     # Shifts the grasp target in WORLD XY. Dial it in a few grasps while watching: try
     # ±0.01 on each axis, see which way the fingers move on the block, home in on centre.
     _gc_xy = _obb_centre(pts_use[:, :2])   # diagnostic only; kept for the recentre check
@@ -582,7 +582,7 @@ def _run_stage():
     ap = tcp2.copy()
     ap[0, 3] = p_obj[0]; ap[1, 3] = p_obj[1]
     ap[2, 3] = p_obj[2] + APPROACH_H + GRIPPER_LEN
-    # ── ANGLE DECISION — one image: every candidate + the EXECUTED angle ─────────
+    # ANGLE DECISION — one image: every candidate + the EXECUTED angle
     # thin lines = proposals (PCA noise-prone on squares; GGX clusters; arbiter pick);
     # gray = measured flat-face reference; THICK MAGENTA = what actually executes.
     try:
@@ -614,7 +614,7 @@ def _run_stage():
     ap_rot     = ap.copy(); ap_rot[:3, :3] = R_grasp
     grasp_pose = ap_rot.copy(); grasp_pose[2, 3] = gfz + GRIPPER_LEN
 
-    # ── Gripper mechanical offset correction ──────────────────────────────────────
+    # Gripper mechanical offset correction
     # Camera + fingers are RIGIDLY bolted to the wrist — their offset is a FIXED
     # constant in the wrist's OWN rotating frame, not a fixed world-frame delta (a
     # world-frame constant is wrong the moment the wrist grasps at a different angle

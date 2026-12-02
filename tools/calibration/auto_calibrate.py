@@ -96,7 +96,7 @@ def auto_calibrate(node, sam3_query, object_name, step=0.03,
         sY = project_world_to_pixel(P, tY, Tc, K)[0] - p0
         return float(np.linalg.norm(sX - mX) + np.linalg.norm(sY - mY)), Tc
 
-    # ── Stage 1: coarse (4 quadrant candidates) ───────────────────────────────
+    # Stage 1: coarse (4 quadrant candidates)
     best_th, best_err, best_Tc = None, float('inf'), None
     for th in (0, 90, 180, 270):
         err, Tc = eval_theta(th)
@@ -108,7 +108,7 @@ def auto_calibrate(node, sam3_query, object_name, step=0.03,
     if verbose:
         print(f'  coarse best: Rz({best_th}deg) err={best_err:.1f}px — refining ±45° ...')
 
-    # ── Stage 2: fine sweep ±45° at 1° resolution ─────────────────────────────
+    # Stage 2: fine sweep ±45° at 1° resolution
     for th in range(best_th - 45, best_th + 46):
         if th % 90 == 0:
             continue           # already evaluated in coarse pass

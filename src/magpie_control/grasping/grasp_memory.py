@@ -29,7 +29,7 @@ import numpy as np
 
 from magpie_control import config as robot_config
 
-# ── Kalman constants ──────────────────────────────────────────────────────────
+# Kalman constants
 _Q = 0.25   # process noise  (N²) — how much force varies between placements
 _R = 0.50   # measurement noise (N²) — slip-guard + placement variability
 _P0 = 4.0   # initial uncertainty (N²) — wide prior on first grasp
@@ -40,7 +40,7 @@ _P0 = 4.0   # initial uncertainty (N²) — wide prior on first grasp
 # poses/lighting usually scores 0.6–0.9; different objects 0.2–0.5. Tunable.
 _NAMED_MATCH_MIN = 0.5
 
-# ── DINO ─────────────────────────────────────────────────────────────────────
+# DINO
 _DINO_MODEL  = None   # lazy-loaded
 _DINO_DEVICE = 'cpu'
 _DINO_DIM    = 384    # ViT-S output dim
@@ -118,7 +118,7 @@ class GraspMemory:
         # Try to load DINO now so first grasp isn't slow
         self._dino_ok = _load_dino()
 
-    # ── Public API ────────────────────────────────────────────────────────────
+    # Public API
 
     def get_prior(self, object_name: str,
                   image_crop: np.ndarray | None = None) -> dict:
@@ -196,7 +196,7 @@ class GraspMemory:
             emb = self._embed(image_crop)
             self._append_embedding(emb, true_force, key)
 
-    # ── Orientation feedback loop (VLA) ─────────────────────────────────────────
+    # Orientation feedback loop (VLA)
 
     @staticmethod
     def _circ180(a: float, b: float) -> float:
@@ -367,7 +367,7 @@ class GraspMemory:
         with open(self._shape_path, 'w') as f:
             json.dump(self._shapes, f, indent=2)
 
-    # ── Shape model (accumulated geometry per object) ───────────────────────────
+    # Shape model (accumulated geometry per object)
     def record_shape(self, object_name: str, major_mm: float, minor_mm: float,
                      height_mm: float | None = None) -> None:
         """Log one shape observation (top-down PCA extents + height, in mm). Over many
@@ -465,7 +465,7 @@ class GraspMemory:
             'n':         len(hist),
         }
 
-    # ── Internal ──────────────────────────────────────────────────────────────
+    # Internal
 
     def _embed(self, image_crop: np.ndarray) -> np.ndarray:
         if self._dino_ok:
@@ -552,7 +552,7 @@ class GraspMemory:
                  names=store['names'])
 
 
-# ── Listing (moved from notebook cell 2, rollout step 8) ─────────────────────
+# Listing (moved from notebook cell 2, rollout step 8)
 
 def _most_grasps_first(prior_item):
     """Sort key: objects with the most real grasps first (was `lambda x: -x[1]['n']`)."""

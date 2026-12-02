@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'src'))
 from magpie_control.grasping.grasp_memory import GraspMemory, _P0
 from magpie_control import config as robot_config
 
-# ── YCB + common objects ──────────────────────────────────────────────────────
+# YCB + common objects
 # (name_lower, mass_g, mu_gripper, notes)
 OBJECTS = [
     # YCB set — masses from Calli et al. 2015

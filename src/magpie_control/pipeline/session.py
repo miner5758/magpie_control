@@ -76,7 +76,7 @@ def start_all():
         [SAM3_PY, SAM3_SCR, '--socket'],
         stdout=open('/tmp/log_sam3.txt', 'w'), stderr=subprocess.STDOUT)
 
-    # ── Grasp memory (force priors + DINO RAG) ──────────────────────────
+    # Grasp memory (force priors + DINO RAG)
     gm = load_grasp_memory()
 
     print('Waiting for SAM3 (up to 90s)...')
@@ -102,7 +102,7 @@ def start_all():
         PROCS['ur5'] = ros_proc('ros2 run magpie_control ur5_node', '/tmp/log_ur5.txt')
         time.sleep(6)
 
-    # ── Preload GraspGenX server in background ────────────────────────────────────
+    # Preload GraspGenX server in background
     # GraspGenX (~0.8 GB) coexists with SAM3 (~3.9 GB) on the 8 GB card — measured
     # ~3 GB headroom. Start the ZMQ server now (loads in ~10s) so it's warm for the
     # first grasp and stays warm all session (no per-grasp swap).
@@ -154,7 +154,7 @@ def go_home(node, home_pose_vec):
     return _err
 
 
-# ── gripper reset: FULL DRIVER REBOOT, then verified open ────────────────────
+# gripper reset: FULL DRIVER REBOOT, then verified open
 # Why a reboot and not the calibrate service: 'calibrate' is just open/close and never
 # re-zeros anything (AX-12 encoders are absolute). Worse, clear_error re-enables torque
 # at 2N — too weak to move the fingers — so those calibrate strokes stalled silently and

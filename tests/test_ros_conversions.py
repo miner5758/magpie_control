@@ -16,7 +16,7 @@ import pytest
 from magpie_control.geometry import poses
 
 
-# ── Reference copies (verbatim, pre-merge) ─────────────────────────────────────
+# Reference copies (verbatim, pre-merge)
 
 class ReferencePose:
     """Stand-in for geometry_msgs/Pose: position and orientation fields only."""
@@ -100,7 +100,7 @@ def vla_quat_to_rotvec(w, x, y, z):
     return np.zeros(3) if s < 1e-10 else a * np.array([x, y, z]) / s
 
 
-# ── Inputs ─────────────────────────────────────────────────────────────────────
+# Inputs
 
 def rotation_vectors():
     generator = np.random.default_rng(20261116)
@@ -159,7 +159,7 @@ def fake_geometry_msgs(monkeypatch):
     monkeypatch.setitem(sys.modules, "geometry_msgs.msg", message_module)
 
 
-# ── Equivalence ────────────────────────────────────────────────────────────────
+# Equivalence
 
 @pytest.mark.parametrize("reference", [deligrasp_axisangle_to_quat, cell6_rv_to_quat])
 def test_axisangle_to_quat_is_bitwise_equal(reference):

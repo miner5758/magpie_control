@@ -23,12 +23,12 @@ def _run_stage():
     global _pre_col, _pre_dep, _pre_mask, _prepos_mm, _prior, _rdx, _rdy, _rre, _ug
     global _vdg, _vg, _w, _xs_p, _ys_p, attempt, cf, cf_gp, force_cap, grasp_log
     global grip_refresh, s, slip_thresh, snap_close, snap_grasp, status
-    # ── 9. Execute ────────────────────────────────────────────────────────────────
+    # 9. Execute
     # This section is a general execution primitive — no task-specific policy.
     # Force parameters come from GP (c14 / DeliGrasp). The operator or a future
     # VLA policy decides whether to re-run with different parameters.
 
-    # ── Await DeliGrasp result (fired at detection time, ran in background) ──────
+    # Await DeliGrasp result (fired at detection time, ran in background)
     if _dg_thread is not None:
         _dg_thread.join(timeout=20.)
         if _dg_thread.is_alive():
@@ -92,10 +92,10 @@ def _run_stage():
 
     print(f'\nGrasp params: force={cf:.1f}N  cap={force_cap:.1f}N  thresh={slip_thresh:.2f}N')
 
-    # ── VLA episode already started at the first manipulation move (the reach), above ──
+    # VLA episode already started at the first manipulation move (the reach), above
 
     _tick('deligrasp wait + force + poses')
-    # ── V1 RECOVERY EPISODES: inject a small deliberate offset into the approach; the
+    # V1 RECOVERY EPISODES: inject a small deliberate offset into the approach; the
     # re-localise below then CORRECTS it — recording correction behavior the policy can
     # imitate (RaC/IntervenGen). Set by the sequencer on ~15% of episodes.
     if 'RECOVERY_OFFSET_M' in globals() and RECOVERY_OFFSET_M:
@@ -103,7 +103,7 @@ def _run_stage():
         for _pm in (ap, ap_rot, grasp_pose):
             _pm[0, 3] += _rdx; _pm[1, 3] += _rdy
         print(f'  [recovery] injected ({_rdx*1000:+.0f},{_rdy*1000:+.0f})mm approach offset — re-localise will correct it')
-    # ── Approach ──────────────────────────────────────────────────────────────────
+    # Approach
     vla_rec.set_action(ap, grip=104.)
     node.clear_err(); node.open_g(); time.sleep(0.5)
     print('Approach...')
@@ -112,7 +112,7 @@ def _run_stage():
     node.move(ap_rot,   spd=0.05); time.sleep(0.4); node.spin(4)
 
     _tick('approach + rotate moves')
-    # ── Pre-descent centering check ──────────────────────────────────────────────
+    # Pre-descent centering check
     # Re-detect the object after wrist rotation. If its centroid drifted off image
     # centre, re-localise in world frame from THIS view and CORRECT grasp_pose's XY
     # before descending — previously this only printed a warning and still
@@ -120,7 +120,7 @@ def _run_stage():
     # _centering_flag is read by the reward gate ('unreliable' fails the episode), but
     # this stage only ever sets it to 'ok'. There is no live recalibration here:
     # auto_calibrate() is a hand-run tool (tools/calibration/auto_calibrate.py).
-    # ── Re-localise the object AT the grasp angle, then descend ──────────────
+    # Re-localise the object AT the grasp angle, then descend
     # THE FIX for left/right drift: the object used to be localised at the SCAN wrist angle,
     # but the grasp happens at the GRASP angle. The camera is bolted OFF the rotation axis,
     # so its localisation error is frozen at the angle it measured — it does NOT rotate with
@@ -184,7 +184,7 @@ def _run_stage():
     node.spin(4)
     snap_grasp = node.color.copy()
 
-    # ── Post-descent centering re-check (right before closing) ───────────────────
+    # Post-descent centering re-check (right before closing)
     # The approach-height check (10cm up) can pass, yet the descent still lands the
     # fingers off-centre (residual calib/kinematics) — then the first finger to touch
     # SHOVES the object (visible as the object moving on close). Re-verify at grasp
@@ -206,7 +206,7 @@ def _run_stage():
         print(f'  [recentre] check skipped: {_rre}')
 
     _tick('descend + recentre')
-    # ── Grasp ─────────────────────────────────────────────────────────────────────
+    # Grasp
     # clear_err → set_force → close_g each attempt.
     # +1N per slip is a mechanical characteristic (AX-12 needs authority to seat),
     # not a policy decision. 4 attempts max.
@@ -253,7 +253,7 @@ def _lift_stage():
     global _, _force_step, _gp_k, _init_pred, _m, _re, _sg_reclamps, aperture_ok
     global force_label_error, force_ok, held, lift_force, s_lift, sg_fires, snap_held
     global true_force_label
-    # ── Lift ──────────────────────────────────────────────────────────────────────
+    # Lift
     # Slip guard watches depth at object pixel during lift.
     # Re-clamps autonomously if object drops >1mm relative to camera.
     lift_force = min(force_cap, cf + 0.5)
@@ -278,7 +278,7 @@ def _lift_stage():
     snap_held = node.color.copy() if node.color is not None else None
 
     _tick('lift')
-    # ── Parse slip guard corrections (DAgger-style training labels) ──────────
+    # Parse slip guard corrections (DAgger-style training labels)
     import re as _re
     _sg_reclamps = [e for e in getattr(node, '_sg_events', []) if 'RECLAMP' in e]
     sg_fires = len(_sg_reclamps)

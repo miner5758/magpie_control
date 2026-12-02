@@ -19,7 +19,7 @@ def _run_stage():
     global _k, _last_rec, _lf, _line, _lines, _mp, _next, _np_, _ohist, _pa, _parts
     global _pl2, _qr, _reason, _rt_, _score, _seq, _stiff_note, _t, _to_jpg_bytes
     global _visual_held, _w, grasp_judge, vlm
-    # ── DeliGrasp Summary ────────────────────────────────────────────────────────
+    # DeliGrasp Summary
     # Concise post-grasp record: force, aperture, strategy, memory state, outcome.
     # Optionally asks Gemini to describe what it sees in the post-grasp image.
 
@@ -54,7 +54,7 @@ def _run_stage():
               f'P={_mp.get("P",4.0)**0.5:.2f}N std')
     print('='*55)
 
-    # ── Grasp quality assessment (reward signal for VLA training) ─────────────────
+    # Grasp quality assessment (reward signal for VLA training)
     # Sends camera + PCA view to Gemini → quality score 0–1 saved to JSONL.
     # This is the reward: did the robot grip the object correctly for its shape?
     if 'gc' in globals() and result.get('image_grasp') is not None:
@@ -135,14 +135,14 @@ def _run_stage():
 
             print(f'  Quality : {_score:.2f} [{_cat}]  issue={_issue} — {_reason}')
 
-            # ── (VLM alignment: diagnostic only) ─────────────────────────────────────
+            # (VLM alignment: diagnostic only)
             # The judge's ALIGN_DX/DY is logged for insight but does NOT drive the offset —
             # the aggressive VLM-driven version diverged (blew the offset to +54mm). The
             # calibration is now the small, clamped depth step in the pickup cell.
             if _align_dx is not None and _align_dy is not None:
                 print(f'  [align] judge sees object {_align_dx:+.2f},{_align_dy:+.2f} of width '
                       f'off finger-centre (info only)')
-            # ── Angle-bias self-calibration (small, clamped — same safe pattern as XY) ──
+            # Angle-bias self-calibration (small, clamped — same safe pattern as XY)
             # A consistent angle error is a fixed calibration bias; nudge GRASP_ANGLE_OFFSET a
             # SMALL step toward squaring up, hard-clamped so it cannot run away.
             if False and _angle_off is not None:   # V1: anglecal DISABLED — flat-face snap is the angle authority

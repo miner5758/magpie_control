@@ -27,7 +27,7 @@ def _run_stage():
     global _sq_pose_of, _sq_probe_keys, _sq_q, _sq_reward_gate, _sq_rng_rec
     global _sq_run_pickup, _sq_run_quiet, _sq_save_ledger, _sq_saved_n, _sq_show_prev
     global _sq_summary, _sq_todo, _stime, np
-    # ============ GRID SEQUENCER — systematic coverage collection ============
+    # GRID SEQUENCER — systematic coverage collection
     # DATA_STANDARD.md steps 1+3: 5x5 grid @3cm (±6cm) x 7 angles (0-90° per 15°), jitter
     # ±1cm/±5°, +edge reps, +recovery episodes. The robot walks the grid itself: each episode
     # picks at combo[i] (placed there by the previous episode) and places at combo[i+1].
@@ -151,7 +151,7 @@ def _run_stage():
     SHOW_VIZ = False
     _sq_rng_rec = np.random.default_rng()
 
-    # ── bootstrap: put the block at the FIRST todo combo (unrecorded positioning pass) ──
+    # bootstrap: put the block at the FIRST todo combo (unrecorded positioning pass)
     if _sq_todo:
         print(f'[grid] bootstrap: positioning block at combo #{_sq_todo[0]["id"]} (unrecorded)...')
         AUTO_RECORD = False; AUTO_PLACE_RANDOM = False

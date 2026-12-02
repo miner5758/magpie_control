@@ -17,7 +17,7 @@ def _run_stage():
     global _, _DG_SYS, _NUM, _active_dg, _cx, _cy, _dg_bytes, _dg_raw_buf, _dg_result
     global _dg_thread, _dg_worker, _fast_prior, _fx, _fy, _mf, _parse_dg
     global _skip_deligrasp, _threading
-    # ── DeliGrasp: fire in background so it overlaps GraspGenX + arbiter + moves ─
+    # DeliGrasp: fire in background so it overlaps GraspGenX + arbiter + moves
     # It only needs the detection image and object name — no angle, no arm state.
     # By the time we need force params (right before grip), it's already done.
     import threading as _threading

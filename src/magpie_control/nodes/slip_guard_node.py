@@ -63,7 +63,7 @@ class SlipGuardNode(Node):
         super().__init__('slip_guard_node')
         self.cbg = ReentrantCallbackGroup()
 
-        # ── State ──────────────────────────────────────────────────────────────
+        # State
         self._active       = False
         self._capture_ref  = False   # True right after enable, cleared after first depth frame
         self._target_force = 5.0
@@ -76,7 +76,7 @@ class SlipGuardNode(Node):
         self._obj_u        = -1      # object pixel col from notebook
         self._obj_v        = -1      # object pixel row from notebook
 
-        # ── Subscribers ────────────────────────────────────────────────────────
+        # Subscribers
         self.create_subscription(
             Image, CAM_DEPTH_TOPIC, self._depth_cb, 10,
             callback_group=self.cbg)
@@ -87,23 +87,23 @@ class SlipGuardNode(Node):
             Float32MultiArray, 'slip_guard/config', self._config_cb, 1,
             callback_group=self.cbg)
 
-        # ── Gripper service clients ────────────────────────────────────────────
+        # Gripper service clients
         self._clr = self.create_client(Trigger,         '/gripper/clear_error')
         self._frc = self.create_client(SetGripperForce, '/gripper/set_force')
         self._cls = self.create_client(Trigger,         '/gripper/close')
 
-        # ── Service servers ────────────────────────────────────────────────────
+        # Service servers
         self.create_service(Trigger, 'slip_guard/enable',  self._enable_cb,
                             callback_group=self.cbg)
         self.create_service(Trigger, 'slip_guard/disable', self._disable_cb,
                             callback_group=self.cbg)
 
-        # ── Publisher ──────────────────────────────────────────────────────────
+        # Publisher
         self._pub = self.create_publisher(String, '/slip_guard/events', 10)
 
         self.get_logger().info('SlipGuardNode ready — depth-primary slip detection')
 
-    # ── Config callback ────────────────────────────────────────────────────────
+    # Config callback
 
     def _config_cb(self, msg: Float32MultiArray):
         """Receive [force, thresh, obj_u, obj_v, force_step] from notebook."""
@@ -122,7 +122,7 @@ class SlipGuardNode(Node):
             f'Config: force={self._target_force:.1f}N thresh={self._slip_thresh:.2f}N '
             f'obj_px=({self._obj_u},{self._obj_v}) step={self._force_step:.2f}N')
 
-    # ── Enable / Disable ───────────────────────────────────────────────────────
+    # Enable / Disable
 
     def _enable_cb(self, req, res):
         self._ref_depth_mm = None
@@ -143,7 +143,7 @@ class SlipGuardNode(Node):
         res.success = True; res.message = 'slip guard disabled'
         return res
 
-    # ── Depth callback — PRIMARY slip detector ─────────────────────────────────
+    # Depth callback — PRIMARY slip detector
 
     def _depth_cb(self, msg: Image):
         if not self._active:
@@ -184,7 +184,7 @@ class SlipGuardNode(Node):
             # Shift reference forward so we don't keep triggering on accumulated slip
             self._ref_depth_mm = current_mm
 
-    # ── Force callback — SECONDARY slip detector ───────────────────────────────
+    # Force callback — SECONDARY slip detector
 
     def _force_cb(self, msg: GripperState):
         if not self._active or self._capture_ref:
@@ -193,7 +193,7 @@ class SlipGuardNode(Node):
         if msg.force < threshold:
             self._reclamp(f'force_drop F={msg.force:.3f}N<{threshold:.3f}N')
 
-    # ── Re-clamp ───────────────────────────────────────────────────────────────
+    # Re-clamp
 
     def _reclamp(self, reason: str):
         now = time.monotonic()

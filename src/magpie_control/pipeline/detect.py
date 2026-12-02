@@ -23,7 +23,7 @@ def _run_stage():
     global _tbl, _valid, _vd_chk, _why, _xs_r, _xx, _ys_r, _yy, _zz, ax1, ax2, best_i
     global d0, fig, fp_boxes, fp_ci, fp_color, fp_depth, fp_mask, fp_scores, fp_tcp
     global home_pick, r_auto, vis0, x1b, x2b, y1b, y2b
-    # ── 1. Snapshot + Gemini detect ───────────────────────────────────────────────
+    # 1. Snapshot + Gemini detect
     node.spin(8)
     fp_color  = node.color.copy()
     fp_depth  = node.depth.copy()
@@ -59,7 +59,7 @@ def _run_stage():
         ACTIVE = ' '.join(r_auto.text.strip().lower().split()[:4])
         print(f'Gemini detected: "{ACTIVE}"  (set ACTIVE_OVERRIDE="name" to change)')
 
-    # ── 2. SAM3 with close-up retry ──────────────────────────────────────────────
+    # 2. SAM3 with close-up retry
     MAX_DET_RETRIES = 3
     CLOSE_STEP_M    = 0.02
     _det_tcp = fp_tcp.copy()
@@ -143,7 +143,7 @@ def _run_stage():
             raise RuntimeError(f'no detection for "{ACTIVE}": SAM3 + description + DBSCAN all failed')
 
 
-    # ── Depth validity check ──────────────────────────────────────────────────────
+    # Depth validity check
     # Detection succeeding doesn't guarantee usable depth under the mask — reflective
     # surfaces (e.g. red plastic) or distance can wipe out IR depth return. If that
     # happens, the rough-position calc below would silently zero out and the arm
@@ -174,7 +174,7 @@ def _run_stage():
         else:
             print('  SAM3 lost the object after moving closer — retrying depth check on same mask')
 
-    # ── Auto TABLE_Z from ring around detected object ─────────────────────────────
+    # Auto TABLE_Z from ring around detected object
     # Dilate the SAM3 mask and sample depth from the ring outside it — pure table.
     # This replaces the separate clear-table TABLE_Z cell.
     if TABLE_Z is None:
@@ -201,7 +201,7 @@ def _run_stage():
     else:
         print(f'  [TABLE_Z] using pre-measured {TABLE_Z*1000:.1f}mm')
 
-    # ── Show: detection ───────────────────────────────────────────────────────────
+    # Show: detection
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5))
     vis0 = fp_color.copy()
     vis0[fp_mask] = (vis0[fp_mask]*.4 + np.array([0,200,0])*.6).astype(np.uint8)

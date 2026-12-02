@@ -13,7 +13,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'src'))
 from magpie_control import config as robot_config  # noqa: E402
 
-# ============ V1 PRE-TRAINING AUDIT — run BEFORE pushing to the cluster ============
+# V1 PRE-TRAINING AUDIT — run BEFORE pushing to the cluster
 # DATA_STANDARD step 4: three checks that catch dataset poisoning in 10 minutes.
 # V0's 42/62-at-90° would have failed check (1) instantly.
 import json as _aj, glob as _ag, numpy as _anp, pathlib as _apl

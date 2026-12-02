@@ -17,7 +17,7 @@ def _run_stage():
     global _adev, _angle_reject, _centering_bad, _ds_root, _ep_files, _ep_idx, _pp, _q
     global _rr_cmd, _sp, _dataset_episode_count, _assess_deformation, _gentleness, _shape_method, _deformation, _deformation_error
     global _vla_saved
-    # ── Commit the VLA episode through the reward gate ──────────────────────────
+    # Commit the VLA episode through the reward gate
     # Saved to the trainable LeRobot dataset ONLY if held AND quality >= 0.6.
     # Failed/low-quality grasps are logged to attempts_log but never imitated.
     if 'vla_rec' in globals() and (AUTO_RECORD if 'AUTO_RECORD' in globals() else True):
@@ -46,7 +46,7 @@ def _run_stage():
         _angle_reject = ('_issue' in globals() and _issue == 'angle')
         if _angle_reject:
             print('  [reward gate] HARD REJECT: quality_issue=angle (action-divergent supervision)')
-        # ── V2 DECISION LAYER — deformation gate + full V2 metadata ─────────────────
+        # V2 DECISION LAYER — deformation gate + full V2 metadata
         # Deformation (squish) gate. GEOMETRIC ONLY, so it works WITHOUT the FT sensor:
         # did the aperture close far past the measured object width = crushed. LENIENT
         # (max_deform_ratio 0.6) so a normal firm rigid grip never false-rejects; only

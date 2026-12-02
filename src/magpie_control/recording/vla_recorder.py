@@ -157,7 +157,7 @@ class VLARecorder:
         # root to not exist yet. Keep the attempts log OUTSIDE the dataset root.
         self._attempts_log = self.root.parent / f'{self.root.name}_attempts.jsonl'
 
-    # ── dataset lazy init (needs image H,W from a live frame) ────────────────
+    # dataset lazy init (needs image H,W from a live frame)
     def _ensure_ds(self, h, w):
         if self._ds is not None:
             return
@@ -219,7 +219,7 @@ class VLARecorder:
             image_writer_threads=4)
         print(f'  [VLA] created new dataset at {self.root}')
 
-    # ── snapshots ────────────────────────────────────────────────────────────
+    # snapshots
     def _read(self):
         """Latest (color, tcp, grip_mm, grip_force, wrist_fz) from the dedicated
         recorder node if active, else the kernel node's cached attributes."""
@@ -252,7 +252,7 @@ class VLARecorder:
         m = np.asarray(mat, dtype=float)
         return np.array([*m[:3, 3], *_rotvec(m[:3, :3]), float(grip)], dtype=np.float32)
 
-    # ── public API ────────────────────────────────────────────────────────────
+    # public API
     def set_action(self, target_mat, grip):
         """Declare the action the pickup is commanding: target EE pose (4x4) and
         gripper command (0=open, 1=closed). The recorder logs it alongside state."""

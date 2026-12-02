@@ -111,7 +111,7 @@ from magpie_control.prompts.dg_grasp_descriptor import DG_DESCRIPTOR_PROMPT  # n
 
 
 
-# ── Node ───────────────────────────────────────────────────────────────────────
+# Node
 
 class DeliGraspNode(Node):
 
@@ -122,7 +122,7 @@ class DeliGraspNode(Node):
         # services without deadlocking the single ROS executor thread.
         self.cbg = ReentrantCallbackGroup()
 
-        # ── Parameters ──────────────────────────────────────────────────────
+        # Parameters
         self.declare_parameter('object_query', 'object')
         self.declare_parameter('detection_confidence', 0.3)
         self.declare_parameter('approach_height', 0.10)   # m above object
@@ -138,7 +138,7 @@ class DeliGraspNode(Node):
         # Gemini: set use_gemini=true to call Gemini with DeliGrasp descriptor prompt (text-only)
         self.declare_parameter('use_gemini', True)
 
-        # ── State ───────────────────────────────────────────────────────────
+        # State
         self.bridge = CvBridge()
         self.color_image = None   # latest RGB frame (numpy HxWx3)
         self.depth_image = None   # latest depth frame (numpy HxW, mm uint16)
@@ -147,7 +147,7 @@ class DeliGraspNode(Node):
         self._sam3_proc      = None   # persistent SAM3 server subprocess (Python 3.12)
         self._sam3_sock_path = None   # Unix socket path if background server is running
 
-        # ── Subscriptions ───────────────────────────────────────────────────
+        # Subscriptions
         self.create_subscription(
             Image, '/camera/gripper_camera/color/image_raw', self._color_cb, 10,
             callback_group=self.cbg)
@@ -161,7 +161,7 @@ class DeliGraspNode(Node):
             PoseStamped, '/arm/tcp_pose', self._tcp_cb, 10,
             callback_group=self.cbg)
 
-        # ── Service clients ──────────────────────────────────────────────────
+        # Service clients
         self.cli_move_l    = self.create_client(
             MoveLinear, '/arm/move_l', callback_group=self.cbg)
         self.cli_move_safe = self.create_client(
@@ -171,21 +171,21 @@ class DeliGraspNode(Node):
         self.cli_open      = self.create_client(
             Trigger, '/gripper/open', callback_group=self.cbg)
 
-        # ── Action client ────────────────────────────────────────────────────
+        # Action client
         self.ac_deligrasp = ActionClient(
             self, DeliGrasp, '/gripper/deligrasp', callback_group=self.cbg)
 
-        # ── Service server ───────────────────────────────────────────────────
+        # Service server
         self.create_service(
             Trigger, 'grasp/execute', self._grasp_cb, callback_group=self.cbg)
 
-        # ── Perception models ────────────────────────────────────────────────
+        # Perception models
         self._load_perception()
         self._check_realsense_usb_speed()
 
         self.get_logger().info('DeliGrasp Node ready')
 
-    # ── Callbacks ──────────────────────────────────────────────────────────────
+    # Callbacks
 
     def _color_cb(self, msg):
         self.color_image = self.bridge.imgmsg_to_cv2(msg, desired_encoding='rgb8')
@@ -199,7 +199,7 @@ class DeliGraspNode(Node):
     def _tcp_cb(self, msg):
         self.tcp_matrix = _pose_msg_to_matrix(msg.pose)
 
-    # ── Perception ─────────────────────────────────────────────────────────────
+    # Perception
 
     def _check_realsense_usb_speed(self):
         """Warn if the RealSense D405 is connected to a USB <3.0 port (limits FPS to ~10)."""
@@ -557,7 +557,7 @@ class DeliGraspNode(Node):
         labels = np.array([query])
         return boxes, labels, scores, None
 
-    # ── Geometry helpers ───────────────────────────────────────────────────────
+    # Geometry helpers
 
     def _pixel_to_3d(self, u, v, depth_m):
         """Back-project pixel (u, v) at depth_m to camera-frame 3D point."""
@@ -597,7 +597,7 @@ class DeliGraspNode(Node):
             self.get_logger().warning(f'PCA grasp angle failed: {e} — using default orientation')
             return None
 
-    # ── Service helpers ────────────────────────────────────────────────────────
+    # Service helpers
 
     def _call(self, client, request, timeout=5.0):
         """Synchronous service call safe to use inside a ReentrantCallbackGroup."""
@@ -619,7 +619,7 @@ class DeliGraspNode(Node):
         if not resp.success:
             raise RuntimeError(f'MoveL failed: {resp.message}')
 
-    # ── Main grasp pipeline ────────────────────────────────────────────────────
+    # Main grasp pipeline
 
     def _grasp_cb(self, request, response):
         try:
@@ -647,7 +647,7 @@ class DeliGraspNode(Node):
         approach_h = self.get_parameter('approach_height').value
         grasp_off  = self.get_parameter('grasp_z_offset').value
 
-        # ── 1. Detect + Gemini descriptor in parallel ──────────────────────
+        # 1. Detect + Gemini descriptor in parallel
         # Gemini descriptor only needs the object name (not the image or depth),
         # so it can run concurrently with detection.
         use_gemini = self.get_parameter('use_gemini').value
@@ -668,7 +668,7 @@ class DeliGraspNode(Node):
         self.get_logger().info(
             f'Detected "{labels[best]}" (conf={scores[best]:.2f}) bbox=[{x1},{y1},{x2},{y2}]')
 
-        # ── 2. 3D localisation ─────────────────────────────────────────────
+        # 2. 3D localisation
         if seg_mask is not None and seg_mask.any():
             # SAM3: depth from all masked object pixels, centroid from mask
             valid = self.depth_image[seg_mask].astype(float)
@@ -694,17 +694,17 @@ class DeliGraspNode(Node):
         self.get_logger().info(
             f'Object world position: x={p_world[0]:.3f} y={p_world[1]:.3f} z={p_world[2]:.3f} m')
 
-        # ── 3. PCA grasp angle (SAM3 mask → point cloud → wrist rotation) ───
+        # 3. PCA grasp angle (SAM3 mask → point cloud → wrist rotation)
         grasp_angle_deg = 0.0
         if seg_mask is not None and seg_mask.any():
             grasp_angle_deg = self._analyse_grasp_angle(seg_mask) or 0.0
 
-        # ── 4. Open gripper ────────────────────────────────────────────────
+        # 4. Open gripper
         self.get_logger().info('Opening gripper')
         self._call(self.cli_open, Trigger.Request())
         time.sleep(0.3)
 
-        # ── 4.5 Collect descriptor (needed for goal aperture in safety check) ─
+        # 4.5 Collect descriptor (needed for goal aperture in safety check)
         # Detection + descriptor were launched in parallel; by the time detection
         # finished and we moved to approach, the Gemini I/O call is done.
         desc_result = None
@@ -715,7 +715,7 @@ class DeliGraspNode(Node):
                 self.get_logger().error(f'Gemini descriptor failed: {e} — using defaults')
         goal_aperture_mm = float(desc_result['goal_aperture_mm']) if desc_result else 30.0
 
-        # ── 5. Move to approach pose ───────────────────────────────────────
+        # 5. Move to approach pose
         # Orientation: straight down, wrist rotated by PCA grasp angle so
         # fingers grip perpendicular to the object's major axis.
         # TCP z = object_z + approach_h + GRIPPER_LENGTH
@@ -731,7 +731,7 @@ class DeliGraspNode(Node):
             f'(fingertips at z={p_world[2]+approach_h:.3f} m)')
         self._move_l(approach, speed=0.15, accel=0.3)
 
-        # ── 6. Descend to grasp pose ───────────────────────────────────────
+        # 6. Descend to grasp pose
         # Grasp: fingertips graze_off below block top surface for a mid-block grip.
         # TCP z = block_z - grasp_off + GRIPPER_LENGTH
         grasp = approach.copy()
@@ -741,7 +741,7 @@ class DeliGraspNode(Node):
         self.get_logger().info('Descending to grasp pose')
         self._move_l(grasp, speed=0.05, accel=0.1)
 
-        # ── 7. DeliGrasp ──────────────────────────────────────────────────
+        # 7. DeliGrasp
         self.get_logger().info('Executing DeliGrasp')
         params = DeliGraspParams()
         params.goal_aperture    = 30.0
@@ -777,7 +777,7 @@ class DeliGraspNode(Node):
             f'Grasped — aperture={result.final_aperture:.1f}mm '
             f'force={result.final_force:.2f}N')
 
-        # ── 8. Retreat ────────────────────────────────────────────────────
+        # 8. Retreat
         self.get_logger().info('Retreating')
         retreat = grasp.copy()
         retreat[2, 3] = p_world[2] + approach_h + GRIPPER_LENGTH

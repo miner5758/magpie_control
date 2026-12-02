@@ -181,12 +181,12 @@ def pose_mtrx_to_vec( matrix ):
         else:
             matrix = nuMtx.copy()
     
-    ##### Position: The Easy Part ################
+    # Position: The Easy Part
     x = matrix[0, -1]
     y = matrix[1, -1]
     z = matrix[2, -1]
 
-    ##### Orientation: The Tricky Part ################
+    # Orientation: The Tricky Part
     r11 = matrix[0, 0]
     r12 = matrix[0, 1]
     r13 = matrix[0, 2]
@@ -523,7 +523,7 @@ def rotMatx_2_quat( r ):
     return Quaternion( w, [x,y,z] ).normalized()
 
 
-########## POSE ERROR ############################
+# POSE ERROR
 
 
 def translation_diff( pose1, pose2 ):

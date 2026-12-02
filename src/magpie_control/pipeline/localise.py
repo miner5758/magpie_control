@@ -22,7 +22,7 @@ def _run_stage():
     global _xs2, _ys1, _ys2, color2, depth2, fig, fp_color, fp_depth, fp_mask, fp_tcp
     global mask2, mask_use, pcd_raw2, pts_cln1, pts_cln2, pts_cln2a, pts_use, src_label
     global tcp2, vla_rec, vq2
-    # ── 3. Rough object XY — used only to position arm above object ───────────────
+    # 3. Rough object XY — used only to position arm above object
     _ys1, _xs1 = np.where(fp_mask)
     _u1, _v1   = int(_xs1.mean()), int(_ys1.mean())
     _vd1 = fp_depth[fp_mask].astype(float); _vd1 = _vd1[_vd1 > 0]
@@ -30,7 +30,7 @@ def _run_stage():
     _p_cam1   = np.array([(_u1-_cx)*_dm1/_fx, (_v1-_cy)*_dm1/_fy, _dm1])
     _p_world1 = (fp_tcp @ _TCP_TO_CAM @ np.array([*_p_cam1, 1.]))[:3]
     print(f'  Rough object position: ({_p_world1[0]:.3f}, {_p_world1[1]:.3f}, {_p_world1[2]:.3f})')
-    # ── WORKSPACE BOUNDS GUARD (safety) ─────────────────────────────────────────
+    # WORKSPACE BOUNDS GUARD (safety)
     # Refuse to move to an off-table detection. SAM3 can grab the mat EDGE or a
     # distractor (seen 2026-07-28: generic prompt detected a 'book spine' on the
     # far table edge -> arm drove off the table). The reachable pick zone is within
@@ -51,14 +51,14 @@ def _run_stage():
     _, pts_cln1  = denoise_pcd(_pcd_raw1, hint=_hint1)
     print(f'  Scan 1 (detection pos): {len(pts_cln1)} pts')
 
-    # ── 4. Move directly above object and scan from top-down ─────────────────────
+    # 4. Move directly above object and scan from top-down
     tcp2 = fp_tcp.copy()
     tcp2[0, 3] = _p_world1[0]; tcp2[1, 3] = _p_world1[1]
     tcp2[2, 3] = _p_world1[2] + APPROACH_H + GRIPPER_LEN
-    # ── Start VLA recording HERE, at the FIRST manipulation move, so the episode captures the
+    # Start VLA recording HERE, at the FIRST manipulation move, so the episode captures the
     # full reach (move-above + centering), not just the approach/descent. Perception before this
     # has no arm motion; the short model-compute gap after centering logs as stationary frames,
-    # which end_episode already flags via its 'moving' count. ────────────────────────────────
+    # which end_episode already flags via its 'moving' count.
     if 'vla_rec' not in globals():
         try:
             from magpie_control.recording.vla_recorder import VLARecorder
@@ -75,7 +75,7 @@ def _run_stage():
     vla_rec.set_action(tcp2, grip=104.)  # V1 aperture-mm action: 104 = open (reach phase)
     node.unteach(); node.move(tcp2, spd=0.08); node.spin(4)
 
-    # ── Closed-loop centering: physically move the arm to put the object under the ──
+    # Closed-loop centering: physically move the arm to put the object under the
     # camera before scanning. The per-grasp offset is random (calib drift / depth noise),
     # so servo it out instead of grasping off-centre. Damped (0.7) to avoid overshoot,
     # and divergence-guarded: if the offset stops shrinking (e.g. clocking is badly off),
@@ -138,7 +138,7 @@ def _run_stage():
     # session; no VRAM swap, so SAM3 stays available for the centering check + live
     # recalibration, and the GraspGenX server is reused (no per-grasp reload).
 
-    # ── Merge scan 1 + scan 2 for better coverage on irregular objects ────────
+    # Merge scan 1 + scan 2 for better coverage on irregular objects
     # Top-down sees the footprint; detection-side sees profile/height.
     # Merged PCA is more accurate for fruits, asymmetric shapes.
     if vq2['ok'] and len(pts_cln1) >= 10 and len(pts_cln2) >= 10:
@@ -168,7 +168,7 @@ def _run_stage():
         pts_use = pts_cln1 if len(pts_cln1) >= len(pts_cln2) else pts_cln2
         mask_use = fp_mask; src_label = 'side-only'
 
-    # ── Stray-point radius filter (catches what DBSCAN misses) ────────────────────
+    # Stray-point radius filter (catches what DBSCAN misses)
     # A few misclassified mask pixels (ruler marks, shadow) can survive denoise as a
     # small cluster that BRIDGES into the main blob via noise points — DBSCAN then sees
     # ONE connected cluster and drops nothing, letting the stray pull the centroid off.
@@ -213,7 +213,7 @@ def _run_stage():
     if len(pts_use) < 3:
         raise RuntimeError(f'Too few points after denoise: {len(pts_use)}')
 
-    # ── Show: scan 1 | scan 2 | merged comparison ───────────────────────────
+    # Show: scan 1 | scan 2 | merged comparison
     fig = plt.figure(figsize=(18, 5))
     _ax1 = fig.add_subplot(131, projection='3d')
     if len(pts_cln1) > 0:

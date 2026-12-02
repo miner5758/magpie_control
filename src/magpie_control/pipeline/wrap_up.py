@@ -19,14 +19,14 @@ def _run_stage():
     global _jcc, _lbl, _meas, _nx, _ny, _off_local, _pcc, _place, _place_tgt, _rang
     global _resid, _rx, _ry, _seg, _tang, _tdx, _tdy, _vla_frames, atts, axes, cols
     global fig, last, result
-    # ── V1: EPISODE ENDS HERE — task = reach → grasp → lift, verified. Everything below
+    # V1: EPISODE ENDS HERE — task = reach → grasp → lift, verified. Everything below
     # (offset measurement, memory, carry/place) is unrecorded reset & bookkeeping. This
     # removes the carry-tail phase ambiguity that caused V0's post-grasp dithering.
     if AUTO_RECORD:
         _vla_frames = vla_rec.end_episode()
         print(f'  [VLA] episode ended at lift: {_vla_frames} frames (commit decided by reward gate)')
 
-    # ── Gripper-offset auto-measurement (from the HELD block, in mm from depth) ──
+    # Gripper-offset auto-measurement (from the HELD block, in mm from depth)
     # Once clamped, the (symmetric) block sits at the gripper's mechanical centre, so
     # (camera-measured block XY) − (TCP XY) is the finger offset in WORLD frame at THIS
     # grasp's orientation. Rotate it into the TCP-LOCAL frame (a fixed, orientation-
@@ -99,7 +99,7 @@ def _run_stage():
         _cf = gm.record_cloud(ACTIVE, pts_use, held=held, angle_deg=ang)
         if _cf: print(f'  [model] saved cloud #{gm.count_clouds(ACTIVE)} for "{ACTIVE}" '
                       f'({len(pts_use)} pts) → fitter dataset')
-    # ── Memory write-back — THIS is what makes the system learn across episodes ──
+    # Memory write-back — THIS is what makes the system learn across episodes
     # Without these, force priors (DeliGrasp skip), angle memory (arbiter skip) and
     # embeddings (novelty guard) never build — n stays 0 forever.
     if 'gm' in globals():
@@ -119,7 +119,7 @@ def _run_stage():
             gm.record_image(ACTIVE, _det_crop, held=held)
     print(f'Post-lift: F={s_lift.force:.3f}N  ap={s_lift.position:.1f}mm  → {"HOLDING" if held else "DROPPED"}')
 
-    # ── Result dict ───────────────────────────────────────────────────────────────
+    # Result dict
     # Captures full state for VLA training data collection.
     # Policy decisions (retry? different angle? more force?) are made outside this cell.
     result = {
@@ -221,7 +221,7 @@ def _run_stage():
 
     # (V1: episode already ended at lift — nothing to do here)
 
-    # ── 10. Final summary ─────────────────────────────────────────────────────────
+    # 10. Final summary
     fig, axes = plt.subplots(1, 2, figsize=(12, 4))
     if grasp_log:
         atts = [str(x['attempt']) for x in grasp_log]
@@ -243,7 +243,7 @@ def _run_stage():
     # card), so both stay warm between grasps — the GraspGenX server is reused, no
     # per-grasp reload and no SAM3 restart needed.
 
-    # ── Timing summary ───────────────────────────────────────────────────────────
+    # Timing summary
     _tick('place + wrap-up')
     if _timings:
         print('\n──── Section timings (slowest first) ────')
