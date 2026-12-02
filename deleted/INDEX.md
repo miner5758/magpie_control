@@ -50,6 +50,7 @@ was before the restructure.
 | `deformation_check.py` | `src/magpie_control/grasping/deformation_check.py` | Merged into `grasping/grasp_checks.py` (unchanged; `assess` renamed `assess_deformation`) | P2 5.4 |
 | `state_builder.py` | `src/magpie_control/recording/state_builder.py` | Merged into `recording/episode_schema.py` (unchanged) | P2 6.1 |
 | `episode_meta.py` | `src/magpie_control/recording/episode_meta.py` | Merged into `recording/episode_schema.py` (unchanged) | P2 6.1 |
+| `lift.py` | `src/magpie_control/pipeline/lift.py` | Merged into `pipeline/grasp.py` as `lift()` / `_lift_stage()` (stage body unchanged) | P2 6.4 |
 
 ## Notes
 

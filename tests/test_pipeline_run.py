@@ -7,7 +7,7 @@ def test_stage_order_matches_the_former_cell():
     for stage in run.STAGES:
         names.append(f"{stage.__module__.rsplit('.', 1)[-1]}.{stage.__name__}")
     assert names == ["context.prepare", "detect.run", "estimate_force.run", "localise.run",
-                     "choose_angle.run", "grasp.run", "lift.run", "wrap_up.run"]
+                     "choose_angle.run", "grasp.run", "grasp.lift", "wrap_up.run"]
 
 
 def test_run_pickup_passes_the_namespace_to_every_stage_in_order(monkeypatch):

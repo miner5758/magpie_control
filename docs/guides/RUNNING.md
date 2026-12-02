@@ -122,7 +122,7 @@ grasp  (pipeline/grasp.py)
    - Up to 4 close attempts, 2.5 s each; force < slip_thresh → cf += 1.0 N (capped), retry
      ("slip" here means force below threshold; the slip guard handles real slips in lift)
 
-lift  (pipeline/lift.py)
+lift  (pipeline/grasp.py, lift())
    - lift_force = min(force_cap, cf + 0.5), set before the arm moves
    - force_step = clip(k/2000, 0.15, 1.0) N (0.5 N without k): soft objects get smaller steps
    - Slip guard on during the rise, off at the top; snapshot snap_held

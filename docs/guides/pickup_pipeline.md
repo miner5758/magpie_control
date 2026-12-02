@@ -138,7 +138,7 @@ open gripper
 
 ![Grasp](../../data/grasp_log/20260629_143039_image_grasp.jpg)
 
-### 6. Lift: `lift.py`
+### 6. Lift: `grasp.py`, `lift()`
 - `lift_force = min(force_cap, cf + 0.5)` is set before the arm moves
 - The slip guard runs during the rise with `force_step = clip(k/2000, 0.15, 1.0)` N
   (0.5 N without k); it re-clamps if the object slips

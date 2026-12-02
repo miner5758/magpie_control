@@ -12,7 +12,6 @@ from magpie_control.pipeline import (
     detect,
     estimate_force,
     grasp,
-    lift,
     localise,
     wrap_up,
 )
@@ -24,7 +23,7 @@ STAGES = [
     localise.run,          # 3-4: rough position, guard, recording start, centring, scans
     choose_angle.run,      # 5-8: PCA, GraspGenX, arbiter, angle contract, offsets
     grasp.run,             # 9: await DeliGrasp, approach, descend, squeeze
-    lift.run,              # lift with slip guard, true force label, hold check
+    grasp.lift,            # lift with slip guard, true force label, hold check
     wrap_up.run,           # episode end, offsets, memory, result dict, place, summary
 ]
 

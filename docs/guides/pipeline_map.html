@@ -296,7 +296,7 @@ PHASE 4 DEPLOY (10 Hz control loop, steps 23–30)  ─▶  PHASE 5 EVAL (×100 
   </div>
 
   <div class="step gate"><span class="num">11</span>
-    <h3>Slip-guarded lift + hold check<span class="where">pipeline/lift.py</span></h3>
+    <h3>Slip-guarded lift + hold check<span class="where">pipeline/grasp.py · lift()</span></h3>
     <p>Grip tightened to <code>min(cap, cf + 0.5)</code> before the arm rises (AX-12 torque dies after
     ~1–2 s of holding). The slip-guard node watches depth for the object dropping and reclamps in
     steps of <code>clip(k/2000, 0.15, 1.0)</code> N.</p>

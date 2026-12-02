@@ -30,4 +30,4 @@ DEPTH_SAMPLE_RADIUS  = 25px    radius around object pixel for depth sampling
 ```
 [force_n, slip_thresh, obj_u, obj_v, force_step]
 ```
-Published by `node.slip_guard_enable(...)` (`MagpieClient`) in the lift stage (`pipeline/lift.py`) before the arm rises.
+Published by `node.slip_guard_enable(...)` (`MagpieClient`) in the lift stage (`pipeline/grasp.py`, `lift()`) before the arm rises.
