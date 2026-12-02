@@ -22,10 +22,7 @@ import numpy as np
 
 from magpie_control import config as robot_config
 
-try:
-    from magpie_control.perception.grasp_detectors.base import Grasp, GraspDetector
-except Exception:
-    from base import Grasp, GraspDetector
+from magpie_control.perception.grasp_detectors.base import Grasp, GraspDetector
 
 
 class SocketDetector(GraspDetector):
@@ -70,28 +67,19 @@ def contact_graspnet(sock='/tmp/contact_graspnet.sock'):
 
 def graspgen(host='localhost', port=5556):
     """GraspGen talks ZMQ (not a Unix socket) — its server ships a ZMQ interface."""
-    try:
-        from magpie_control.perception.grasp_detectors.graspgen_zmq import GraspGenZMQ
-    except Exception:
-        from graspgen_zmq import GraspGenZMQ
+    from magpie_control.perception.grasp_detectors.graspgen_zmq import GraspGenZMQ
     return GraspGenZMQ(host=host, port=port)
 
 
 def graspgenx(host='localhost', port=5557, gripper_name='magpie'):
     """GraspGenX (NVlabs cross-embodiment, ICRA'26) — ONE model, any gripper. Runs the
     MAGPIE gripper zero-shot via the Correll-lab swept-volume def. ZMQ server on 5557."""
-    try:
-        from magpie_control.perception.grasp_detectors.graspgenx_zmq import GraspGenXZMQ
-    except Exception:
-        from graspgenx_zmq import GraspGenXZMQ
+    from magpie_control.perception.grasp_detectors.graspgenx_zmq import GraspGenXZMQ
     return GraspGenXZMQ(host=host, port=port, gripper_name=gripper_name)
 
 
 def gsnet(image='gsnet:latest', weights=robot_config.value('paths.gsnet_weights')):  # ~/GSNetModels/graspness_realsense.tar
     """GSNet/graspness (open core of AnyGrasp) runs COLD-START in docker — a one-shot
     `docker run --rm` per grasp, so it never shares VRAM with SAM3. See GSNetDocker."""
-    try:
-        from magpie_control.perception.grasp_detectors.gsnet_docker import GSNetDocker
-    except Exception:
-        from gsnet_docker import GSNetDocker
+    from magpie_control.perception.grasp_detectors.gsnet_docker import GSNetDocker
     return GSNetDocker(image=image, weights=weights)

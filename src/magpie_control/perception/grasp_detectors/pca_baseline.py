@@ -11,10 +11,7 @@ import sys
 
 import numpy as np
 
-try:
-    from magpie_control.perception.grasp_detectors.base import Grasp, GraspDetector
-except Exception:
-    from base import Grasp, GraspDetector          # noqa: E402  (when run from this dir)
+from magpie_control.perception.grasp_detectors.base import Grasp, GraspDetector
 
 
 class PCABaseline(GraspDetector):

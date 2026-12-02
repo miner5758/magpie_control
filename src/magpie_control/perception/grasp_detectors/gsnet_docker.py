@@ -23,10 +23,7 @@ import numpy as np
 
 from magpie_control import config as robot_config
 
-try:
-    from magpie_control.perception.grasp_detectors.base import Grasp, GraspDetector
-except Exception:
-    from base import Grasp, GraspDetector
+from magpie_control.perception.grasp_detectors.base import Grasp, GraspDetector
 
 
 class GSNetDocker(GraspDetector):
