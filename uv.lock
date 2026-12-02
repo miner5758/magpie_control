@@ -2859,7 +2859,7 @@ requires-dist = [
     { name = "ipykernel", marker = "extra == 'dev'" },
     { name = "lerobot", marker = "extra == 'recording'", specifier = "==0.4.4" },
     { name = "magpie-perception", marker = "extra == 'legacy'", git = "https://github.com/correlllab/magpie_perception?rev=fd6668bccfad083328497fe1debc19f6e33b1e8d" },
-    { name = "magpie-prompts", marker = "extra == 'vlm'", git = "https://github.com/correlllab/magpie_prompts?rev=9e130dae8cdfb86a03c8efb1cc7742e3b7f76c6b" },
+    { name = "magpie-prompts", marker = "extra == 'vlm'", git = "https://github.com/correlllab/magpie_prompts?rev=68bd3a616f45475ba3e693dca53b2403adc8e560" },
     { name = "matplotlib" },
     { name = "msgpack", marker = "extra == 'perception'" },
     { name = "msgpack-numpy", marker = "extra == 'perception'" },
@@ -2908,7 +2908,7 @@ dependencies = [
 [[package]]
 name = "magpie-prompts"
 version = "2025.4"
-source = { git = "https://github.com/correlllab/magpie_prompts?rev=9e130dae8cdfb86a03c8efb1cc7742e3b7f76c6b#9e130dae8cdfb86a03c8efb1cc7742e3b7f76c6b" }
+source = { git = "https://github.com/correlllab/magpie_prompts?rev=68bd3a616f45475ba3e693dca53b2403adc8e560#68bd3a616f45475ba3e693dca53b2403adc8e560" }
 dependencies = [
     { name = "absl-py" },
     { name = "colorama" },

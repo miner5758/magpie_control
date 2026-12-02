@@ -57,7 +57,7 @@ perception = [
 # change robot behaviour)
 vlm = [
   'google-genai>=1.0',
-  'magpie_prompts @ git+https://github.com/correlllab/magpie_prompts@9e130dae8cdfb86a03c8efb1cc7742e3b7f76c6b',
+  'magpie_prompts @ git+https://github.com/correlllab/magpie_prompts@68bd3a616f45475ba3e693dca53b2403adc8e560',
 ]
 # VLA recording, rerun viewer, dataset audit (cluster guide requires lerobot 0.4.4)
 recording = [

@@ -60,6 +60,14 @@ was before the restructure.
 | `nsf_push_v1.sh` | `cluster/nsf_push_v1.sh` | Merged into `cluster/nsf_push.sh` (run `bash cluster/nsf_push.sh v1`; same commands) | P2 6.7 |
 | `nsf_train_v0.slurm` | `cluster/nsf_train_v0.slurm` | Merged into `cluster/nsf_train.slurm` (run `sbatch --job-name=act_v0 --output=act_v0_%j.log nsf_train.slurm v0 100000`; same job) | P2 6.8 |
 | `nsf_train_v1.slurm` | `cluster/nsf_train_v1.slurm` | Merged into `cluster/nsf_train.slurm` (run `sbatch --job-name=act_v1 --output=act_v1_%j.log nsf_train.slurm v1 150000`; same job) | P2 6.8 |
+| `prompts__init__.py` | `src/magpie_control/prompts/__init__.py` | Package marker and notes of the interim prompts folder: not copied; it described the interim home | P2 7b |
+| `autograsp__init__.py` | `src/magpie_control/prompts/autograsp/__init__.py` | Package marker of the AutoGrasp prompts: now `magpie_prompts/prompts/autograsp/__init__.py` (byte-identical, magpie_prompts 68bd3a6) | P2 7b |
+| `force_estimation.py` | `src/magpie_control/prompts/autograsp/force_estimation.py` | DeliGrasp force-estimation prompts: now `magpie_prompts/prompts/autograsp/force_estimation.py` (byte-identical, magpie_prompts 68bd3a6) | P2 7b |
+| `grasp_angle.py` | `src/magpie_control/prompts/autograsp/grasp_angle.py` | Grasp-angle prompts: now `magpie_prompts/prompts/autograsp/grasp_angle.py` (byte-identical, magpie_prompts 68bd3a6) | P2 7b |
+| `grasp_judge.py` | `src/magpie_control/prompts/autograsp/grasp_judge.py` | Grasp-judge prompt and captions: now `magpie_prompts/prompts/autograsp/grasp_judge.py` (byte-identical, magpie_prompts 68bd3a6) | P2 7b |
+| `object_naming.py` | `src/magpie_control/prompts/autograsp/object_naming.py` | Object-naming prompts: now `magpie_prompts/prompts/autograsp/object_naming.py` (byte-identical, magpie_prompts 68bd3a6) | P2 7b |
+| `dg_bbox_detection.py` | `src/magpie_control/prompts/dg_bbox_detection.py` | Legacy DeliGrasp bounding-box prompt: now `magpie_prompts/prompts/dg_bbox_detection.py` (byte-identical, magpie_prompts 68bd3a6) | P2 7b |
+| `dg_grasp_descriptor.py` | `src/magpie_control/prompts/dg_grasp_descriptor.py` | Legacy DeliGrasp descriptor prompt: now `magpie_prompts/prompts/dg_grasp_descriptor.py` (byte-identical, magpie_prompts 68bd3a6) | P2 7b |
 
 ## Notes
 

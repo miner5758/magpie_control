@@ -1,6 +1,10 @@
 # Step 7b: move the prompts into magpie_prompts
 
-Status: **waiting on the lab.** Step 7a (done, 2026-11-16) put every Gemini prompt in
+Status: **done (2026-12-02).** The prompts were added to magpie_prompts (PR #1, merge
+commit 68bd3a6, byte-identical to the interim files); magpie_control pins that commit
+and imports `magpie_prompts.prompts...`; the interim folder is in `deleted/`.
+
+History: step 7a (done, 2026-11-16) put every Gemini prompt in
 one interim home, `src/magpie_control/prompts/`, and routed the model name and client
 through `src/magpie_control/vlm.py`. Step 7b moves that folder into the lab's shared
 `correlllab/magpie_prompts` repository. It needs pushes to that repository and

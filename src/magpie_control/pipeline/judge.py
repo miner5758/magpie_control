@@ -58,7 +58,7 @@ def _run_stage():
     if 'gc' in globals() and result.get('image_grasp') is not None:
         try:
             from google.genai import types as _gt
-            from magpie_control.prompts.autograsp import grasp_judge
+            from magpie_prompts.prompts.autograsp import grasp_judge
             from magpie_control import vlm
             import cv2 as _cv2, json as _json2, pathlib as _pl2
 

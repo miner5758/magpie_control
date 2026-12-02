@@ -1,8 +1,8 @@
 """Gemini model and client in one place: GEMINI_MODEL and make_client().
 
 Every Gemini call site uses these instead of writing out the model name or building its
-own genai.Client. Prompt text lives in magpie_control.prompts; reply parsers stay with
-their callers.
+own genai.Client. Prompt text lives in the magpie_prompts package (magpie_prompts.prompts);
+reply parsers stay with their callers.
 """
 import os
 

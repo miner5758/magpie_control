@@ -192,7 +192,7 @@ SNAPSHOT_CASES = {
     "angle_rank__4_candidates": partial(render_angle_rank, 4),
 }
 # The inline notebook / deligrasp_node prompts were captured from source before the
-# prompts moved; their callers now use magpie_control.prompts, checked by
+# prompts moved; their callers now use magpie_prompts.prompts, checked by
 # MODULE_CASES and the wiring test below.
 
 
@@ -223,10 +223,10 @@ def test_prompt_matches_snapshot(case_name):
     assert SNAPSHOT_CASES[case_name]() == load_snapshots()[case_name]
 
 
-# The same prompts rendered from magpie_control.prompts
+# The same prompts rendered from magpie_prompts.prompts
 
-from magpie_control.prompts import dg_bbox_detection, dg_grasp_descriptor  # noqa: E402
-from magpie_control.prompts.autograsp import force_estimation, grasp_angle, grasp_judge, object_naming  # noqa: E402
+from magpie_prompts.prompts import dg_bbox_detection, dg_grasp_descriptor  # noqa: E402
+from magpie_prompts.prompts.autograsp import force_estimation, grasp_angle, grasp_judge, object_naming  # noqa: E402
 
 RANK_CANDIDATES = [("PCA-short", 30.0), ("PCA-long", 120.0), ("GGX-1", 45.4), ("GGX-2", 80.6)]
 RANK_LETTERS = ["A", "B", "C", "D"]

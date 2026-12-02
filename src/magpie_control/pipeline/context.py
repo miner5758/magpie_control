@@ -54,8 +54,8 @@ def _prepare_stage():
                                   rank_grasp_angles_visual)
     import open3d as o3d
     from magpie_control import vlm
-    from magpie_control.prompts.autograsp.object_naming import OBJECT_NAMING_PROMPT, BETTER_DESCRIPTION_PROMPT
-    from magpie_control.prompts.autograsp.force_estimation import (GRASP_DESCRIPTOR_SYSTEM_PROMPT,
+    from magpie_prompts.prompts.autograsp.object_naming import OBJECT_NAMING_PROMPT, BETTER_DESCRIPTION_PROMPT
+    from magpie_prompts.prompts.autograsp.force_estimation import (GRASP_DESCRIPTOR_SYSTEM_PROMPT,
         grasp_descriptor_user_prompt, object_spec_lookup_prompt)
 
     print('=== Full Pickup ===')

@@ -9,7 +9,7 @@ References magpie_perception.pcd (correlllab/magpie_perception) for the full
 """
 
 import numpy as np
-from magpie_control.prompts.autograsp import grasp_angle as grasp_angle_prompts
+from magpie_prompts.prompts.autograsp import grasp_angle as grasp_angle_prompts
 from magpie_control import vlm
 
 

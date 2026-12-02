@@ -42,8 +42,8 @@ from magpie_control.geometry.poses import homog_xform, R_krot
 from magpie_control.geometry import poses
 from magpie_control import config as robot_config
 from magpie_control import vlm
-from magpie_control.prompts.dg_grasp_descriptor import dg_descriptor_user_prompt
-from magpie_control.prompts.dg_bbox_detection import dg_bbox_detection_prompt
+from magpie_prompts.prompts.dg_grasp_descriptor import dg_descriptor_user_prompt
+from magpie_prompts.prompts.dg_bbox_detection import dg_bbox_detection_prompt
 from magpie_control.geometry.poses import (
     pose_msg_to_matrix as _pose_msg_to_matrix,
     matrix_to_pose_msg as _matrix_to_pose_msg,
@@ -106,7 +106,7 @@ def check_pose_safe(tcp_matrix, label='pose', aperture_close_mm=None):
         )
 
 # DeliGrasp descriptor prompt — text-only, from deligrasp.github.io/assets/prompts/dg_descriptor.txt
-from magpie_control.prompts.dg_grasp_descriptor import DG_DESCRIPTOR_PROMPT  # noqa: E402
+from magpie_prompts.prompts.dg_grasp_descriptor import DG_DESCRIPTOR_PROMPT  # noqa: E402
 
 
 
