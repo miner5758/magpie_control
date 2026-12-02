@@ -1,7 +1,7 @@
-"""Unit tests for the V2 shape-gated grasp ladder (pytest or plain python)."""
+"""Unit tests for the V2 shape-gated grasp selector (pytest or plain python)."""
 import numpy as np
 import cv2
-from magpie_control.grasping.grasp_ladder import propose, RECT_GATE
+from magpie_control.grasping.grasp_shape_selector import select_grasp, RECT_GATE
 
 
 def _ang_close(a, b, tol):
@@ -39,25 +39,25 @@ def _strawberry():
 
 
 def test_square_routes_to_min_area_rect():
-    p = propose(_square(0))
+    p = select_grasp(_square(0))
     assert p.method == 'minAreaRect'
     assert p.rectangularity >= RECT_GATE
 
 
 def test_rotated_square_angle():
-    p = propose(_square(30))
+    p = select_grasp(_square(30))
     assert p.method == 'minAreaRect'
     assert _ang_close(p.axis_deg % 90, 30 % 90, 4), p.axis_deg  # square: mod-90
 
 
 def test_bar_axis_and_width():
-    p = propose(_bar(20))
+    p = select_grasp(_bar(20))
     assert p.method == 'minAreaRect'          # a bar IS a rectangle
     assert _ang_close(p.axis_deg, 20, 4), p.axis_deg
     assert 50 <= p.width_px <= 70, p.width_px  # short side ~60
 
 def test_crescent_leaves_min_area_rect():
-    p = propose(_crescent())
+    p = select_grasp(_crescent())
     assert p.method != 'minAreaRect', (p.method, p.rectangularity)
     assert p.rectangularity < RECT_GATE
     # grasp center must lie INSIDE the mask (minAreaRect's center does not!)
@@ -68,7 +68,7 @@ def test_crescent_leaves_min_area_rect():
 
 def test_strawberry_center_is_body_not_centroid():
     m = _strawberry()
-    p = propose(m)
+    p = select_grasp(m)
     ys, xs = np.nonzero(m)
     centroid_y = ys.mean()
     # centroid is dragged up by the leaves; grasp center must sit lower (body)
@@ -77,9 +77,9 @@ def test_strawberry_center_is_body_not_centroid():
     assert m[y, x] > 0
 
 
-def test_all_rungs_logged():
-    p = propose(_square(0))
-    assert set(p.all_rungs) == {'minAreaRect', 'polygon', 'skeleton'}
+def test_all_candidates_logged():
+    p = select_grasp(_square(0))
+    assert set(p.all_candidates) == {'minAreaRect', 'polygon', 'skeleton'}
     assert p.grasp_yaw_deg == (p.axis_deg + 90.0) % 180.0
 
 

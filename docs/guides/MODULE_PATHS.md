@@ -74,3 +74,4 @@ The old paths no longer work; files that were merged away are kept in `deleted/`
 | `magpie_control.perception.grasp_detectors.pca_baseline` | Retired to `deleted/pca_baseline.py` (unused) |
 | `magpie_control.perception.sam3_client` | `magpie_control.perception.server_clients` (same names) |
 | `magpie_control.perception.auto_calib` | `tools/calibration/auto_calibrate.py`, a hand-run tool (load it with `runpy.run_path`) |
+| `magpie_control.grasping.grasp_ladder` (`propose`, `GraspProposal`, `all_rungs`) | `magpie_control.grasping.grasp_shape_selector` (`select_grasp`, `ShapeGrasp`, `all_candidates`) |

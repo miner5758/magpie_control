@@ -10,7 +10,7 @@ Two independent signals, either can flag a squish:
 1. Geometric — the grasp aperture closed well past the object's own width.
    A rigid block stops the fingers at its width; a strawberry keeps yielding.
    deform_ratio = (expected_width - seated_aperture) / expected_width
-   where expected_width comes from perception (the ladder's width_px -> mm) or
+   where expected_width comes from perception (the shape selector's width_px -> mm) or
    the object's GraspMemory prior.
 
 2. Force — DeliGrasp already ramps to a target compliance-aware force. Applied

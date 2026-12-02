@@ -47,10 +47,10 @@ def test_prepos_clamped_to_max_width():
     assert p.prepos_width_mm <= 90
 
 
-def test_yaw_present_and_rungs_logged():
+def test_yaw_present_and_candidates_logged():
     p = plan(_bar(30), 0.5)
     assert 0 <= p.grasp_yaw_deg < 180
-    assert set(p.all_rungs) == {'minAreaRect', 'polygon', 'skeleton'}
+    assert set(p.all_candidates) == {'minAreaRect', 'polygon', 'skeleton'}
 
 
 if __name__ == '__main__':

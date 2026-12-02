@@ -1,7 +1,7 @@
-"""V2 grasp planner — fuse the shape-gated ladder with per-object priors into
+"""V2 grasp planner — fuse the shape selector with per-object priors into
 one plan the scripted expert executes (docs/plans/V2_AUTOGRASP_PLAN.md C1-C5, D1, D5).
 
-The ladder (perception) answers WHERE and WHICH ORIENTATION from this frame.
+The shape selector (perception) answers WHERE and WHICH ORIENTATION from this frame.
 GraspMemory (history) answers HOW HARD and roughly HOW WIDE from past grasps of
 this object. This module combines them and emits the numbers every downstream
 stage needs, so the collection loop calls one function instead of stitching
@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .grasp_ladder import propose, GraspProposal
+from .grasp_shape_selector import select_grasp, ShapeGrasp
 
 # Fallbacks for a brand-new object with no prior. The SEED is deliberately LOW:
 # DeliGrasp starts gentle (its adaptive_grasp init_force is 1.5N) and RAMPS UP
@@ -29,7 +29,7 @@ _DELICATE_FORCE_CAP_N = 12.0  # hard ceiling DeliGrasp may not exceed on delicat
 
 @dataclass
 class GraspPlan:
-    # geometry (from the ladder)
+    # geometry (from the shape selector)
     method: str
     grasp_yaw_deg: float
     center_px: tuple[float, float]
@@ -43,7 +43,7 @@ class GraspPlan:
     # bookkeeping / bake-off
     rectangularity: float
     have_prior: bool
-    all_rungs: dict
+    all_candidates: dict
 
 
 def plan(mask,
@@ -61,10 +61,10 @@ def plan(mask,
                    "strawberry" and "cup handle"
     mm_per_px    : depth-derived scale at the object
     force_prior_n / width_prior_mm : from GraspMemory, or None for a new object
-    max_width_mm : gripper max aperture (feasibility clamp for the polygon rung)
+    max_width_mm : gripper max aperture (feasibility clamp for the polygon candidate)
     """
     max_w_px = (max_width_mm / mm_per_px) if (max_width_mm and mm_per_px > 0) else None
-    prop: GraspProposal = propose(mask, max_width_px=max_w_px)
+    prop: ShapeGrasp = select_grasp(mask, max_width_px=max_w_px)
     perceived_w = prop.width_mm(mm_per_px)
 
     # expected width: trust the PRIOR once we have enough history (it's measured
@@ -101,7 +101,7 @@ def plan(mask,
         aperture_band_mm=(round(band[0], 1), round(band[1], 1)),
         rectangularity=round(prop.rectangularity, 3),
         have_prior=have_prior,
-        all_rungs=prop.all_rungs,
+        all_candidates=prop.all_candidates,
     )
 
 

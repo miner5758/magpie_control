@@ -1,4 +1,4 @@
-"""Shape-gated grasp-angle ladder for AutoGrasp V2 (docs/plans/V2_AUTOGRASP_PLAN.md, C1/C2).
+"""Shape-gated grasp selector for AutoGrasp V2 (docs/plans/V2_AUTOGRASP_PLAN.md, C1/C2).
 
 V1 used cv2.minAreaRect on the SAM3 mask. That won the live bake-off on the
 cube (4.5 deg vs mask-PCA 11.5 / depth-PCA 12.7 / fixed-90 22.5) because a
@@ -15,7 +15,7 @@ shape and routes:
                                                         near-parallel edges)
 
 Also fixes V1's centering bug for irregular objects (plan C2): V1 centered on
-the MASK CENTROID, which for a strawberry includes the leaves. Every rung here
+the MASK CENTROID, which for a strawberry includes the leaves. Every candidate here
 returns the actual GRASP CENTER (pair midpoint / thickest ridge point / rect
 center), which the expert should servo to instead of the centroid.
 
@@ -34,13 +34,13 @@ import cv2
 import numpy as np
 
 RECT_GATE = 0.88          # >= this -> the mask really is a box; keep V1's winner
-ELONG_GATE = 1.60         # aspect ratio >= this (and not a box) -> skeleton rung
-_PAR_COS = 0.94           # polygon rung: |cos| between edges to count as parallel
-_MIN_EDGE_PX = 8          # polygon rung: ignore tiny edges
+ELONG_GATE = 1.60         # aspect ratio >= this (and not a box) -> skeleton candidate
+_PAR_COS = 0.94           # polygon candidate: |cos| between edges to count as parallel
+_MIN_EDGE_PX = 8          # polygon candidate: ignore tiny edges
 
 
 @dataclass
-class GraspProposal:
+class ShapeGrasp:
     method: str                     # 'minAreaRect' | 'polygon' | 'skeleton'
     axis_deg: float                 # object axis in [0,180) — see module docstring
     grasp_yaw_deg: float            # (axis_deg + 90) % 180
@@ -48,8 +48,8 @@ class GraspProposal:
     width_px: float                 # object extent along the finger-close direction
     rectangularity: float
     aspect: float
-    # every rung's raw answer, for bake-off logging / cross-checks:
-    all_rungs: dict = field(default_factory=dict)
+    # every candidate's raw answer, for bake-off logging / cross-checks:
+    all_candidates: dict = field(default_factory=dict)
 
     def width_mm(self, mm_per_px: float) -> float:
         return self.width_px * mm_per_px
@@ -63,7 +63,7 @@ def _largest_contour(mask: np.ndarray):
     return max(cnts, key=cv2.contourArea)
 
 
-def _rung_min_area_rect(c):
+def _candidate_min_area_rect(c):
     (cx, cy), (w, h), ang = cv2.minAreaRect(c)
     # normalize: axis_deg follows the LONG side
     axis = ang if w >= h else ang + 90.0
@@ -71,7 +71,7 @@ def _rung_min_area_rect(c):
                 width_px=float(min(w, h)), long_px=float(max(w, h)))
 
 
-def _rung_polygon(c, dt, max_width_px=None):
+def _candidate_polygon(c, dt, max_width_px=None):
     """Antipodal near-parallel edge pairs on the simplified polygon.
 
     Pairs are scored by parallelism x edge support x MASK THICKNESS at the
@@ -116,7 +116,7 @@ def _rung_polygon(c, dt, max_width_px=None):
     return best  # may be None (no parallel pair found)
 
 
-def _rung_skeleton(mask):
+def _candidate_skeleton(mask):
     """Grasp at the THICKEST ridge point, perpendicular to the LOCAL spine.
 
     Distance-transform ridge stands in for the medial axis (no skimage dep).
@@ -138,18 +138,18 @@ def _rung_skeleton(mask):
                 width_px=float(2.0 * dt[peak]))
 
 
-def propose(mask: np.ndarray, max_width_px: float | None = None) -> GraspProposal:
-    """Run the gate, return the chosen rung's proposal (all rungs logged)."""
+def select_grasp(mask: np.ndarray, max_width_px: float | None = None) -> ShapeGrasp:
+    """Run the gate, return the chosen candidate's proposal (all candidates logged)."""
     c = _largest_contour(mask)
     area = cv2.contourArea(c)
     dt = cv2.distanceTransform(mask.astype(np.uint8), cv2.DIST_L2, 5)
-    r_rect = _rung_min_area_rect(c)
+    r_rect = _candidate_min_area_rect(c)
     rectangularity = float(area / max(r_rect['width_px'] * r_rect['long_px'], 1.0))
     aspect = float(r_rect['long_px'] / max(r_rect['width_px'], 1.0))
 
-    r_poly = _rung_polygon(c, dt, max_width_px)
-    r_skel = _rung_skeleton(mask)
-    rungs = dict(minAreaRect=r_rect, polygon=r_poly, skeleton=r_skel)
+    r_poly = _candidate_polygon(c, dt, max_width_px)
+    r_skel = _candidate_skeleton(mask)
+    candidates = dict(minAreaRect=r_rect, polygon=r_poly, skeleton=r_skel)
 
     if rectangularity >= RECT_GATE:
         method, r = 'minAreaRect', r_rect
@@ -160,7 +160,7 @@ def propose(mask: np.ndarray, max_width_px: float | None = None) -> GraspProposa
     else:                                   # blobby but no parallel pair: skeleton
         method, r = 'skeleton', r_skel
 
-    return GraspProposal(
+    return ShapeGrasp(
         method=method,
         axis_deg=float(r['axis_deg']) % 180.0,
         grasp_yaw_deg=(float(r['axis_deg']) + 90.0) % 180.0,
@@ -168,5 +168,5 @@ def propose(mask: np.ndarray, max_width_px: float | None = None) -> GraspProposa
         width_px=float(r['width_px']),
         rectangularity=rectangularity,
         aspect=aspect,
-        all_rungs=rungs,
+        all_candidates=candidates,
     )

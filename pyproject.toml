@@ -35,7 +35,7 @@ dependencies = [
   'psutil>=5.0',
   'scipy',
   # imported at module top level by package modules: gripper.py (matplotlib),
-  # v2/grasp_ladder.py (cv2)
+  # grasping/grasp_shape_selector.py (cv2)
   'matplotlib',  # 3.7.5 pin dropped: it requires numpy<2
   'opencv-python-headless>=4.8',
   # config/robot.yaml loader (magpie_control.config); ROS ships python3-yaml

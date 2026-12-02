@@ -16,16 +16,16 @@ recoverable at tag `v1-pipeline` ([docs/V1_FREEZE.md](../reports/V1_FREEZE.md)).
   (every stage, chosen/rejected/why)
 - **Collection notebook (object-agnostic):** [notebooks/v2_collect.ipynb](../../notebooks/v2_collect.ipynb)
   — set `OBJECT_NAME`, run the no-motion perception dry-run, collect
-- **Modules** (`src/magpie_control/v2/`, 30 unit tests + a 60-check offline self-test):
-  shape-gated grasp **ladder** (routes minAreaRect / polygon / skeleton *by shape*),
-  **planner** (fuses ladder + GraspMemory priors), **state_builder** (records real
+- **Modules** (`src/magpie_control/grasping/` and `recording/`, 30 unit tests + a 60-check offline self-test):
+  shape-based grasp **selector** (`grasp_shape_selector`: picks minAreaRect / polygon / skeleton *by shape*),
+  **planner** (fuses the selector + GraspMemory priors), **state_builder** (records real
   `wrist_fz` — a V1 all-zero bug), **deformation_check** + **weight_estimate** (don't crush,
   don't drop), **episode_meta** (phase labels + task strings).
 - **Offline gate:** `python3 tools/diagnostics/v2_selftest.py` → exercises the whole decision pipeline
   on six object shapes with no robot.
 
 Status: decision layer built + offline-verified against live SAM3; robot cells reuse V1's
-hardware-proven grasp cell with the object name swapped and the ladder injected.
+hardware-proven grasp cell with the object name swapped and the shape selector injected.
 
 ## Policy training pipeline (V0 → V1, July 2026)
 
@@ -89,7 +89,7 @@ on the same grid, producing a per-cell success heat-map.*
     ROS2 nodes        src/magpie_control/            data/
   ur5_node            pipeline/    the pickup        grasp_log/
   gripper_node        grasping/    grasp_memory,       force_priors.json
-  ft_sensor_node                   grasp_ladder        embeddings.npz
+  ft_sensor_node                   shape selector      embeddings.npz
   realsense2          perception/  pointcloud_utils  lerobot_v2/  (episodes)
   slip_guard_node     recording/   vla_recorder,     lerobot_v2_attempts.jsonl
                                    reward_gate

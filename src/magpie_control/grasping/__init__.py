@@ -1,1 +1,1 @@
-"""Grasp decisions: angle ladder, planner, weight and deformation checks (from v2/), grasp memory."""
+"""Grasp decisions: shape-based grasp selector, planner, weight and deformation checks (from v2/), grasp memory."""
