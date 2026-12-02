@@ -85,15 +85,7 @@ class Gripper:
             'compliance_slope': 32,
         }
 
-        # Geometric parameters
-        self.Crank = 45
-        self.Finger = 80
-        self.OffsetCamera2Crank = 38
-        self.OffsetCrank2Finger = 24.32
-        self.servojoint = 84
-        self.Camera2Ref = 63
-
-        # Renamed geometric parameters (matching Stephen Otto's thesis)
+        # Linkage geometry in mm, named as in Stephen Otto's thesis
         self.crank_length = 45
         self.finger_length = 80
         self.offset_servo_x = 38
