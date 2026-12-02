@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""Measure the publish rate of the gripper, F/T, arm and camera topics with `ros2 topic hz`.
+
+Usage (with ROS and the workspace sourced):
+    python3 tools/diagnostics/measure_poll_rates.py
+The results are written to tests/poll_rates.md.
+"""
 import subprocess
 import re
 import os

@@ -1,8 +1,9 @@
-"""config/robot.yaml must hold exactly the literals it replaced (rollout step 6).
+"""config/robot.yaml must hold exactly the values the code expects; changing one changes robot behaviour.
 
-Each expected value below is copied from the code that used to hard-code it.
-If a value here changes, robot behaviour changes: that is a behaviour commit,
-not a restructure, and this test must be updated in that same commit.
+Each expected value below is the literal the code used before it moved to robot.yaml
+(the gripper angles are the new gripper's calibration). If a value here changes, robot
+behaviour changes: that is a behaviour commit, and this test must be updated in that
+same commit.
 """
 import pytest
 

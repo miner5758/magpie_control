@@ -1,4 +1,4 @@
-"""magpie_control.vlm must reproduce what each call site did before (rollout step 7.5)."""
+"""magpie_control.vlm must give every call site the same model and client it used before."""
 import inspect
 import sys
 import types

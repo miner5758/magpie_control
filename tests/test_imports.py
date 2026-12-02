@@ -1,4 +1,4 @@
-"""Import safety net for the Auto-Grasp restructure (rollout step 1).
+"""Every module under src/magpie_control must import; the hand-run scripts must compile.
 
 Every module under src/magpie_control must import. Modules are discovered from
 the file system, so files that later steps move or add are picked up with no
@@ -10,7 +10,7 @@ robot PC, set MAGPIE_IMPORT_TEST_STRICT=1 so nothing may skip:
 
     MAGPIE_IMPORT_TEST_STRICT=1 python3 -m pytest tests/test_imports.py -v -rs
 
-scripts/, tools/ and servers/ hold hand-run scripts and servers, many of which
+tools/ and servers/ hold hand-run scripts and servers, many of which
 run code at import, so their .py files are only compiled (syntax check), never
 imported or executed.
 """

@@ -1,3 +1,4 @@
+"""grasp_checks weight helpers: Fz sign convention, weight, the grip force it needs, reconcile_force()."""
 from magpie_control.grasping.grasp_checks import weight_from_fz, assess_weight, reconcile_force
 
 

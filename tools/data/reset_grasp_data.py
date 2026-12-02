@@ -1,5 +1,4 @@
-"""
-Reset grasp memory + logs to a clean, consistent baseline.
+"""Reset grasp memory and logs to a clean baseline: back up data/grasp_log, clear it, re-seed the priors.
 
 Archives the current data/grasp_log to a timestamped backup, clears it, and
 re-seeds the YCB force priors. Use this before a fresh data-collection run so

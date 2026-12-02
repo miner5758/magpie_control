@@ -1,8 +1,8 @@
-"""Equivalence gate for merging the duplicated pose conversions (rollout step 6).
+"""The pose-conversion helpers in geometry.poses must match every former duplicate bit for bit.
 
 The REFERENCE_* functions below are verbatim copies of every former duplicate,
-taken from the code as it was before the merge (deligrasp_node.py, notebook
-cell 6, vla_recorder.py). The canonical versions in
+taken from the code as it was before the merge (deligrasp_node.py, the notebook's
+old client cell, vla_recorder.py). The canonical versions in
 magpie_control.geometry.poses are the ur5_node.py copies. Each pair
 must give bitwise-identical output on random and edge-case inputs; that is the
 condition the Restructure Plan set for merging them.

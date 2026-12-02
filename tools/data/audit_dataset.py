@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""V1 pre-training dataset audit: run BEFORE pushing a dataset to the cluster.
+"""Pre-training dataset audit: run it before pushing a dataset to the cluster.
 
-Moved from notebook cell 11 in rollout step 9 (cell 11 now runs this file).
-Usage:  python3 tools/data/audit_dataset.py
-The audit code below is the cell's, unchanged apart from its three data paths,
-which now come from config/robot.yaml (paths.lerobot_v1_attempts,
-paths.v1_coverage, paths.lerobot_v1).
+Usage:  python3 tools/data/audit_dataset.py      (the notebook's audit cell runs it too)
+
+It reads the V1 dataset paths from config/robot.yaml (paths.lerobot_v1_attempts,
+paths.v1_coverage, paths.lerobot_v1); see the known-bugs list in docs/index.html.
 """
 import os
 import sys

@@ -1,7 +1,7 @@
-"""Path guard for the Auto-Grasp restructure (rollout step 4).
+"""Path guard: every hard-coded ~/magpie_control/... path in the code must exist in this checkout.
 
 Code, scripts and the notebook start servers and import modules through
-hard-coded checkout paths such as ``~/magpie_control/scripts/sam3_infer.py``.
+hard-coded checkout paths such as ``~/magpie_control/servers/sam3/sam3_infer.py``.
 When files move, those paths break silently until the robot runs them. This
 test finds every such path and fails if it does not exist in this checkout.
 

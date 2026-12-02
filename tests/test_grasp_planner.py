@@ -1,3 +1,4 @@
+"""grasp_shape_selector.plan(): the selected grasp combined with force and width priors."""
 import numpy as np, cv2
 from magpie_control.grasping.grasp_shape_selector import plan, GraspPlan
 

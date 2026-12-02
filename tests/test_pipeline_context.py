@@ -1,4 +1,4 @@
-"""run_in_namespace must behave like running the code as a notebook cell (rollout step 9)."""
+"""run_in_namespace must behave like running the code at notebook top level."""
 import threading
 
 from magpie_control.pipeline.context import run_in_namespace

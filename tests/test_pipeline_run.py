@@ -1,4 +1,4 @@
-"""run_pickup runs the former cell-8 stages in the cell's order (rollout step 9)."""
+"""run_pickup runs the pickup stages in order, each against the same namespace."""
 from magpie_control.pipeline import run
 
 

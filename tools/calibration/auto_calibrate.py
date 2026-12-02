@@ -1,5 +1,4 @@
-"""
-Automatic hand-eye clocking calibration.
+"""Hand-eye camera clocking calibration: jog the arm in X and Y and fit the camera's rotation.
 
 Moves the arm a known +X then +Y in WORLD frame (these moves do NOT use the camera
 calibration), measures how the detected object slides in the image, and picks the

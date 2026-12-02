@@ -3,7 +3,7 @@
 
 Real: the wrist camera, the gripper, SAM3, GraspGenX, Gemini (object naming,
 DeliGrasp, angle arbiter and, with --judge, the grasp judge), and every stage of
-pipeline.run.STAGES, run exactly as notebook cell 8 runs them.
+pipeline.run.STAGES, run exactly as run_pickup() runs them.
 
 Stood in for: the arm. NoArmClient reports the arm at the home pose and logs
 each move instead of sending it. The camera does not move either, so the pose
@@ -15,7 +15,7 @@ off, so the real grasp memory, camera calibration and datasets are not written.
 Figures the stages draw are saved under <scratch>/figures/.
 
 Before running:
-- start everything (notebook cell 1, or: python3 -c "from magpie_control.pipeline
+- start everything (the notebook's first cell, or: python3 -c "from magpie_control.pipeline
   import session; session.start_all()") so the camera, gripper, slip guard,
   SAM3 and GraspGenX are up;
 - export GEMINI_API_KEY;

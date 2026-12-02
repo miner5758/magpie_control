@@ -1,4 +1,4 @@
-"""Byte-for-byte snapshot of every Gemini prompt (rollout step 7).
+"""Byte-for-byte snapshot of every Gemini prompt, so moving a prompt can never change what is sent.
 
 tests/prompt_snapshots.json holds the exact text each prompt renders to with
 fixed inputs, captured from the code BEFORE the prompts moved. Every later
@@ -8,7 +8,7 @@ robot sends to Gemini.
 Two ways prompts are rendered here:
 - pointcloud_utils functions are called for real with a fake Gemini client
   that records the text it is sent (end-to-end: wiring + prompt text);
-- prompts written inline (notebook cells 8 and 9, deligrasp_node) are found
+- prompts written inline (the notebook's pickup and judge cells, deligrasp_node) are found
   in the source with the parser and evaluated with fixed inputs.
 
 To refresh a snapshot on purpose (a deliberate prompt change, i.e. a

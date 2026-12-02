@@ -1,4 +1,4 @@
-"""pipeline.session must be importable before rclpy (notebook cell 4 runs it to make rclpy importable)."""
+"""pipeline.session must be importable before rclpy (the notebook calls it to make rclpy importable)."""
 import subprocess
 import sys
 

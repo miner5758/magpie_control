@@ -1,6 +1,4 @@
-"""
-Seed GraspMemory with known object physical properties from the YCB dataset
-and common household objects.
+"""Seed GraspMemory with force priors from known object properties (YCB set and common household objects).
 
 Sources:
   - YCB object masses: Calli et al. 2015 (Yale-CMU-Berkeley Object Set)

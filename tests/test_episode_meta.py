@@ -1,3 +1,4 @@
+"""EpisodeMeta (recording.episode_schema): phase labels per frame and the task string per episode."""
 from magpie_control.recording.episode_schema import EpisodeMeta, PHASES
 
 

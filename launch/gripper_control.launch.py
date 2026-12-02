@@ -1,6 +1,4 @@
-"""
-Launch file for gripper and sensor nodes
-"""
+"""Launch the gripper, F/T sensor, UR5 and legacy DeliGrasp ROS 2 nodes."""
 
 from launch import LaunchDescription
 from launch_ros.actions import Node

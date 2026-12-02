@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""
-SAM3 inference helper — must run in sam3_env (Python 3.12).
-Called as a subprocess from the main ROS stack (Python 3.10).
+"""SAM3 segmentation server and command-line tool; runs in its own Python 3.12 environment (sam3_env).
+
+The main stack (Python 3.10) reaches it as a subprocess or over its Unix socket.
 
 Modes:
   Single-shot:
