@@ -56,6 +56,8 @@ was before the restructure.
 | `smoke_test_graspgen.py` | `tools/diagnostics/smoke_test_graspgen.py` | Merged into `tools/diagnostics/smoke_test_detector.py` (run `... graspgen`); its `get_scene` and `main` are now `get_graspgen_scene` and `run_graspgen`, unchanged | P2 6.6 |
 | `smoke_test_graspgenx.py` | `tools/diagnostics/smoke_test_graspgenx.py` | Merged into `tools/diagnostics/smoke_test_detector.py` (run `... graspgenx`); its `get_scene` and `main` are now `get_graspgenx_scene` and `run_graspgenx`, unchanged | P2 6.6 |
 | `smoke_test_gsnet.py` | `tools/diagnostics/smoke_test_gsnet.py` | Merged into `tools/diagnostics/smoke_test_detector.py` (run `... gsnet`); its `get_scene` and `main` are now `get_gsnet_scene` and `run_gsnet`, unchanged | P2 6.6 |
+| `nsf_push_v0.sh` | `cluster/nsf_push_v0.sh` | Merged into `cluster/nsf_push.sh` (run `bash cluster/nsf_push.sh v0`; same commands) | P2 6.7 |
+| `nsf_push_v1.sh` | `cluster/nsf_push_v1.sh` | Merged into `cluster/nsf_push.sh` (run `bash cluster/nsf_push.sh v1`; same commands) | P2 6.7 |
 
 ## Notes
 

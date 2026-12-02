@@ -20,7 +20,7 @@ where you substitute your own values; everything else is the lab's real setup.*
 | Account string | run `accounts` on DeltaAI (looks like `abcd-dtai-gh`; ours: `bgcd-dtai-gh`) |
 | Dataset (local) | `~/magpie_control/data/lerobot_v0` for V0 (LeRobot v0.4.4 format; V1: `lerobot_v1`) |
 | lerobot version | **must be `0.4.4` on the cluster**: the same version that wrote the dataset |
-| Scripts in this repo | `cluster/nsf_push_v0.sh` / `nsf_push_v1.sh`, `cluster/nsf_train_v0.slurm` / `nsf_train_v1.slurm`, `cluster/auto_train_cycle.sh` |
+| Scripts in this repo | `cluster/nsf_push.sh <v0|v1>`, `cluster/nsf_train_v0.slurm` / `nsf_train_v1.slurm`, `cluster/auto_train_cycle.sh` |
 
 ---
 
@@ -113,11 +113,11 @@ session — the tunnel stays).
 
 ## Step 4 — Push the dataset (lab PC, normal terminal)
 
-Always transfer from the machine that owns the data. The repo's push script does it for V0
-(`nsf_push_v1.sh` for V1):
+Always transfer from the machine that owns the data. The repo's push script takes the dataset
+version (`v0` or `v1`):
 
 ```bash
-bash ~/magpie_control/cluster/nsf_push_v0.sh
+bash ~/magpie_control/cluster/nsf_push.sh v0
 ```
 
 - First time: answer `yes` to the host-key prompt, then password + Duo.
