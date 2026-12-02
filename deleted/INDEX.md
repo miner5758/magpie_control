@@ -36,6 +36,7 @@ was before the restructure.
 | `ros_conversions.py` | `src/magpie_control/geometry/ros_conversions.py` | Merged into `geometry/poses.py` (all five functions, unchanged except `poses.` prefixes) | P2 2.1 |
 | `utils.py` | `src/magpie_control/geometry/utils.py` | 2019 general helper collection; only `transform_6d`, `skew_sym` and `vec_unit` were used (by poses.py and ur5.py) and moved to `geometry/poses.py`. The rest (timers, a duplicate `HeartRate`, ping, CPU temperature, ...) was unused | P2 2.2 |
 | `homog_utils.py` | `src/magpie_control/geometry/homog_utils.py` | Only `homog_xform` and `R_krot` were used; they moved to `geometry/poses.py` with their helpers `ver` and the zero-safe `vec_unit` (renamed `_unit_vector_or_zeros`, it differs from poses' `vec_unit`), plus the import-time `np.set_printoptions(precision=3)`. The other ~28 helpers were unused | P2 2.3 |
+| `arm_utils.py` | `src/magpie_control/hardware/arm_utils.py` | Merged into `hardware/ur5.py`, its only importer (`_NETPAUSE_S`, `HeartRate`, `RunUntilAnyT`, `Runner`, `FTCondition`, unchanged) | P2 3.1 |
 
 ## Notes
 
