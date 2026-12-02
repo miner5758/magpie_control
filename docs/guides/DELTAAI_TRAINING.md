@@ -20,7 +20,7 @@ where you substitute your own values; everything else is the lab's real setup.*
 | Account string | run `accounts` on DeltaAI (looks like `abcd-dtai-gh`; ours: `bgcd-dtai-gh`) |
 | Dataset (local) | `~/magpie_control/data/lerobot_v0` for V0 (LeRobot v0.4.4 format; V1: `lerobot_v1`) |
 | lerobot version | **must be `0.4.4` on the cluster**: the same version that wrote the dataset |
-| Scripts in this repo | `cluster/nsf_push.sh <v0|v1>`, `cluster/nsf_train_v0.slurm` / `nsf_train_v1.slurm`, `cluster/auto_train_cycle.sh` |
+| Scripts in this repo | `cluster/nsf_push.sh <v0|v1>`, `cluster/nsf_train.slurm <tag> <steps>`, `cluster/auto_train_cycle.sh` |
 
 ---
 
@@ -209,12 +209,13 @@ s = ds[0]; print('sample OK')"
 
 ## Step 7 — Write the job script
 
-Copy `~/magpie_control/cluster/nsf_train_v0.slurm` (or `nsf_train_v1.slurm`) from the lab PC
-to DeltaAI (`scp` it, or nano + paste) and edit its `#SBATCH --account=` line with your
-string from Step 2.
+Copy `~/magpie_control/cluster/nsf_train.slurm` from the lab PC to DeltaAI as
+`~/nsf_train.slurm` (`scp` it, or nano + paste) and edit its `#SBATCH --account=` line with
+your string from Step 2. It takes the dataset tag and the number of steps as arguments.
 
-This is the **exact job that worked** (2026-07-07, job 2621694 — 100k steps in ~62 min on
-one GH200, loss converged to ~0.043). Write it on DeltaAI as `~/nsf_train_v0.slurm`:
+The **exact job that worked** (2026-07-07, job 2621694 — 100k steps in ~62 min on one GH200,
+loss converged to ~0.043) is `nsf_train.slurm` with tag `v0` and 100000 steps. Spelled out,
+it ran:
 
 ```bash
 #!/usr/bin/env bash
@@ -288,7 +289,7 @@ episodes), 150k ≈ 1.5 h. The V0 run cost ~1 GPU-hour of the 100-hour allocatio
 ## Step 8 — Submit, then babysit for exactly 2 minutes
 
 ```bash
-sbatch nsf_train_v0.slurm
+sbatch --job-name=act_v0 --output=act_v0_%j.log nsf_train.slurm v0 100000
 squeue -u $USER               # want state "R" (running). "PD" = queued.
 tail -f act_v0_*.log          # healthy = loss lines every 200 steps
 ```

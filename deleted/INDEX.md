@@ -58,6 +58,8 @@ was before the restructure.
 | `smoke_test_gsnet.py` | `tools/diagnostics/smoke_test_gsnet.py` | Merged into `tools/diagnostics/smoke_test_detector.py` (run `... gsnet`); its `get_scene` and `main` are now `get_gsnet_scene` and `run_gsnet`, unchanged | P2 6.6 |
 | `nsf_push_v0.sh` | `cluster/nsf_push_v0.sh` | Merged into `cluster/nsf_push.sh` (run `bash cluster/nsf_push.sh v0`; same commands) | P2 6.7 |
 | `nsf_push_v1.sh` | `cluster/nsf_push_v1.sh` | Merged into `cluster/nsf_push.sh` (run `bash cluster/nsf_push.sh v1`; same commands) | P2 6.7 |
+| `nsf_train_v0.slurm` | `cluster/nsf_train_v0.slurm` | Merged into `cluster/nsf_train.slurm` (run `sbatch --job-name=act_v0 --output=act_v0_%j.log nsf_train.slurm v0 100000`; same job) | P2 6.8 |
+| `nsf_train_v1.slurm` | `cluster/nsf_train_v1.slurm` | Merged into `cluster/nsf_train.slurm` (run `sbatch --job-name=act_v1 --output=act_v1_%j.log nsf_train.slurm v1 150000`; same job) | P2 6.8 |
 
 ## Notes
 

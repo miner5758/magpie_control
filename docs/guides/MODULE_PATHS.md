@@ -84,3 +84,4 @@ The old paths no longer work; files that were merged away are kept in `deleted/`
 | `magpie_control.pipeline.services`, `magpie_control.pipeline.recover` | `magpie_control.pipeline.session` (same names) |
 | `tools/diagnostics/smoke_test_graspgen.py`, `smoke_test_graspgenx.py`, `smoke_test_gsnet.py` | `tools/diagnostics/smoke_test_detector.py <graspgen|graspgenx|gsnet> [scene.npy]` |
 | `cluster/nsf_push_v0.sh`, `cluster/nsf_push_v1.sh` | `cluster/nsf_push.sh <v0|v1>` |
+| `cluster/nsf_train_v0.slurm`, `cluster/nsf_train_v1.slurm` | `cluster/nsf_train.slurm <tag> <steps>` |

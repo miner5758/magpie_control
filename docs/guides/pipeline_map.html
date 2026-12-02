@@ -396,7 +396,7 @@ PHASE 4 DEPLOY (10 Hz control loop, steps 23–30)  ─▶  PHASE 5 EVAL (×100 
   </div>
 
   <div class="step"><span class="num">20</span>
-    <h3>Submit + babysit for 2 minutes<span class="where">cluster/nsf_train_v1.slurm</span></h3>
+    <h3>Submit + babysit for 2 minutes<span class="where">cluster/nsf_train.slurm v1 150000</span></h3>
     <p>sbatch on one GH200 · ~0.037 s/step → 150k steps ≈ 1.5 h. Watch the first loss lines, then leave.
     ARM gotchas baked into the job: site pytorch module 2.7.0 (newest removed VideoReader),
     <code>--policy.push_to_hub=false</code> (job dies in 33 s without it), lerobot==0.4.4 pinned.</p>
