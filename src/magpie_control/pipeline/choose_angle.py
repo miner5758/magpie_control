@@ -1,15 +1,17 @@
-"""Pickup angle choice: PCA, shape model, GraspGenX, feedback loops, width, Gemini arbiter, angle contract, canonicalisation, safety net, offsets.
+"""Pickup angle choice: PCA, GraspGenX, Gemini arbiter and the flat-face angle contract, then the poses.
 
-Moved verbatim from notebook cell 8 in rollout step 9. The code runs with
-the notebook's namespace as its globals (see pipeline/context.py); the names it
-assigns are declared `global` so they land in that namespace, exactly as when this
-was part of the cell.
+Also: the shape model and orientation/angle feedback from grasp memory, the grasp width,
+the shape-selector log, boundary canonicalisation, the elongated-object safety net, and the
+position and gripper offsets.
+
+Runs with the notebook's namespace as its globals (see pipeline/context.py): the names the
+stage assigns are declared `global`, so later stages, the judge and the notebook can read them.
 """
 from magpie_control.pipeline.context import run_in_namespace
 
 
 def run(ns):
-    """Pickup angle choice: PCA, shape model, GraspGenX, feedback loops, width, Gemini arbiter, angle contract, canonicalisation, safety net, offsets: run against the notebook namespace ``ns`` (the notebook passes globals())."""
+    """Run the angle-choice stage against the notebook namespace ``ns`` (the notebook passes globals())."""
     run_in_namespace(_run_stage, ns)
 
 

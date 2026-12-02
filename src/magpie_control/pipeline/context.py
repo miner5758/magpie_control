@@ -1,13 +1,13 @@
-"""The pickup's shared context: the notebook namespace, and the code that sets it up.
+"""The pickup's shared context: run stages in the notebook namespace, and the setup stage prepare().
 
-Rollout step 9 moves notebook cell 8 (the pickup, ~1,700 lines sharing ~520 names)
-into one module per stage. As a first pass the shared state is not untangled: the
-"PickupContext" is the notebook's globals dict itself. Each stage keeps the cell's
-code verbatim in a function `_stage()` that is run with that dict as its global
-namespace (run_in_namespace), so every read, every write (declared `global` at the
-top of the stage), every `'X' in globals()` check, every nested function and every
-background thread behaves exactly as when the code was a notebook cell. Tight
-per-stage inputs and outputs come in a later pass, as the Restructure Plan says.
+The stages share state through the notebook's globals dict itself, not through explicit
+inputs and outputs. Each stage keeps its code in a no-argument `_*_stage()` function that
+run_in_namespace() runs with that dict as its globals, so every read, every write (declared
+`global` at the top of the stage), every `'X' in globals()` check, every nested function
+and every background thread behaves as it would at notebook top level.
+
+prepare() sets up one pickup: build banner, section timer, saved camera calibration,
+gripper pre-flight, move speed-up, plot toggle and recording counters.
 """
 import builtins
 import types
@@ -30,7 +30,7 @@ def run_in_namespace(stage_function, namespace):
 # Moved verbatim from notebook cell 8 in rollout step 9.
 
 def prepare(ns):
-    """Pickup setup: build banner, section timer, calibration load, gripper pre-flight, move speed-up, plot toggle, recording counters: run against the notebook namespace ``ns`` (the notebook passes globals())."""
+    """Run the pickup setup stage against the notebook namespace ``ns`` (the notebook passes globals())."""
     run_in_namespace(_prepare_stage, ns)
 
 

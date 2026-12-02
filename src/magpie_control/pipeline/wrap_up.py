@@ -1,15 +1,13 @@
 """Pickup wrap-up: gripper-offset measurement, memory write-back, result dict, place-down, summary, timing.
 
-Moved verbatim from notebook cell 8 in rollout step 9. The code runs with
-the notebook's namespace as its globals (see pipeline/context.py); the names it
-assigns are declared `global` so they land in that namespace, exactly as when this
-was part of the cell.
+Runs with the notebook's namespace as its globals (see pipeline/context.py): the names the
+stage assigns are declared `global`, so later stages, the judge and the notebook can read them.
 """
 from magpie_control.pipeline.context import run_in_namespace
 
 
 def run(ns):
-    """Pickup wrap-up: gripper-offset measurement, memory write-back, result dict, place-down, summary, timing: run against the notebook namespace ``ns`` (the notebook passes globals())."""
+    """Run the wrap-up stage against the notebook namespace ``ns`` (the notebook passes globals())."""
     run_in_namespace(_run_stage, ns)
 
 

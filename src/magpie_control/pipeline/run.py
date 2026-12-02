@@ -1,10 +1,9 @@
-"""run_pickup(): one full V2 pickup, the stages of former notebook cell 8 in order.
+"""run_pickup(): one full pickup, every stage in order against the notebook namespace.
 
-Rollout step 9. Each stage's code is the cell's, verbatim, and runs with the
-notebook namespace as its globals (see pipeline/context.py), so state flows
-between stages, and on to the judge (cell 9) and the grid sequencer, exactly as
-it did inside the single cell. The `result` dict and every other value the cell
-set end up in the namespace passed in.
+STAGES lists them: context.prepare, detect.run, estimate_force.run, localise.run,
+choose_angle.run, grasp.run, grasp.lift, wrap_up.run. They share state through the
+namespace (see pipeline/context.py), so the `result` dict and every other value they set
+end up in the namespace passed in, for the judge, the reward gate and the grid sequencer.
 """
 from magpie_control.pipeline import (
     choose_angle,

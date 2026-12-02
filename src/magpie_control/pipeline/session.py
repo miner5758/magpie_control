@@ -1,11 +1,10 @@
 """Running a robot session: start and stop every process, load libraries, go home, reset the gripper.
 
 - start_all() / stop_all(): the ROS nodes (UR5, gripper, F/T, camera, slip guard), the SAM3
-  server and the GraspGenX server; start_all() also loads grasp memory (notebook cells 1, 12).
-- load_ros_libraries(): makes rclpy importable in the notebook kernel (cell 4).
+  server and the GraspGenX server; start_all() also loads grasp memory.
+- load_ros_libraries(): makes rclpy importable in the notebook kernel.
 - load_grasp_memory(): GraspMemory on the configured grasp_log directory.
-- go_home(), reboot_gripper_driver(), reset_gripper_verified(): recovery (cell 7).
-Formerly pipeline/services.py and pipeline/recover.py.
+- go_home(), reboot_gripper_driver(), reset_gripper_verified(): recovery when things go wrong.
 """
 import ctypes
 import glob
@@ -55,7 +54,7 @@ def load_grasp_memory(announce=True):
 
 
 def start_all():
-    """Notebook cell 1: (re)start everything the pickup needs. Returns (PROCS, gm)."""
+    """(Re)start everything the pickup needs. Returns (PROCS, gm)."""
     SAM3_PY  = os.path.expanduser(robot_config.value('sam3.python'))   # ~/sam3_env/bin/python3
     SAM3_SCR = os.path.expanduser(robot_config.value('sam3.script'))   # ~/magpie_control/servers/sam3/sam3_infer.py
     sam3_socket = robot_config.value('sam3.socket')                    # /tmp/sam3.sock
@@ -122,7 +121,7 @@ def start_all():
 
 
 def load_ros_libraries():
-    """Notebook cell 4: load ROS shared libraries so rclpy imports in any VS Code kernel."""
+    """Load ROS shared libraries so rclpy imports in any VS Code kernel."""
     for _d in robot_config.value('ros.shared_library_dirs'):
         for _so in sorted(glob.glob(_d + '/*.so*')):
             try:

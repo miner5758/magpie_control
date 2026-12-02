@@ -1,15 +1,13 @@
 """Grasp judge: DeliGrasp summary, Gemini grasp-quality score (the reward), camera-decided held/dropped.
 
-Moved verbatim from notebook cell 9 in rollout step 9. The code runs with
-the notebook's namespace as its globals (see pipeline/context.py); the names it
-assigns are declared `global` so they land in that namespace, exactly as when this
-was part of the cell.
+Runs with the notebook's namespace as its globals (see pipeline/context.py): the names the
+stage assigns are declared `global`, so later stages, the judge and the notebook can read them.
 """
 from magpie_control.pipeline.context import run_in_namespace
 
 
 def run(ns):
-    """Grasp judge: DeliGrasp summary, Gemini grasp-quality score (the reward), camera-decided held/dropped: run against the notebook namespace ``ns`` (the notebook passes globals())."""
+    """Run the grasp judge against the notebook namespace ``ns`` (the notebook passes globals())."""
     run_in_namespace(_run_stage, ns)
 
 

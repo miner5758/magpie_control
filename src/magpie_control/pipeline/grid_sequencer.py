@@ -1,20 +1,18 @@
 """Grid sequencer: walk a 5x5 x 7-angle grid of pickups with a resumable ledger.
 
-Moved verbatim from notebook cell 10 in rollout step 9. The code runs with
-the notebook's namespace as its globals (see pipeline/context.py); the names it
-assigns are declared `global` so they land in that namespace, exactly as when this
-was part of the cell.
+Runs with the notebook's namespace as its globals (see pipeline/context.py): the names the
+stage assigns are declared `global`, so later stages, the judge and the notebook can read them.
 
 Settings: PROBE, MAX_RETRIES, GRID_N, GRID_STEP, ANGLES, JIT_POS, JIT_ANG,
 N_EDGE_REPS and N_RECOVERY are assigned near the top of _run_stage() below, every
-run, exactly as the cell did. To flip PROBE (or change any of them), edit those
-lines here; setting them in the notebook beforehand has no effect.
+run. To flip PROBE (or change any of them), edit those lines here; setting them in
+the notebook beforehand has no effect.
 """
 from magpie_control.pipeline.context import run_in_namespace
 
 
 def run(ns):
-    """Grid sequencer: walk a 5x5 x 7-angle grid of pickups with a resumable ledger: run against the notebook namespace ``ns`` (the notebook passes globals())."""
+    """Run the grid sequencer against the notebook namespace ``ns`` (the notebook passes globals())."""
     run_in_namespace(_run_stage, ns)
 
 
