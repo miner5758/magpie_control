@@ -327,7 +327,7 @@ def _run_stage():
     # Set the pre-close descent so that deepest point lands exactly on the table surface:
     # the tips skim the table at the bottom of the arc (scooping a small item), then rise
     # as they close on it. NO tuning constant — it's the geometric lowest reach, derived
-    # from the measured linkage (gripper_arc.py).
+    # from the measured linkage (fingertip_geometry.py).
     _arc_low_m = max(fingertip_drop(105., _a) for _a in np.linspace(_grip_ap_mm, 105., 40))
     # The arc SHAPE above is exact (from the linkage). The one physical offset left is the
     # fingertip PAD thickness: fingertip_drop tracks the linkage point, but the pad's contact

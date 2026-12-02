@@ -68,3 +68,4 @@ The old paths no longer work; files that were merged away are kept in `deleted/`
 | `magpie_control.geometry.utils` (`transform_6d`, `skew_sym`, `vec_unit`) | `magpie_control.geometry.poses`; the rest of utils.py is in `deleted/utils.py` |
 | `magpie_control.geometry.homog_utils` (`homog_xform`, `R_krot`) | `magpie_control.geometry.poses`; the rest of homog_utils.py is in `deleted/homog_utils.py` |
 | `magpie_control.hardware.arm_utils` | `magpie_control.hardware.ur5` (same names) |
+| `magpie_control.hardware.gripper_arc` | `magpie_control.hardware.fingertip_geometry` (same names) |

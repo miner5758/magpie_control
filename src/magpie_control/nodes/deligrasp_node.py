@@ -49,7 +49,7 @@ from magpie_control.geometry.poses import (
     pose_msg_to_matrix as _pose_msg_to_matrix,
     matrix_to_pose_msg as _matrix_to_pose_msg,
 )
-from magpie_control.hardware.gripper_arc import fingertip_drop as _gripper_drop
+from magpie_control.hardware.fingertip_geometry import fingertip_drop as _gripper_drop
 
 # TCP-to-camera transform — matches _CAMERA_XFORM in ur5.py
 _TCP_TO_CAM = homog_xform(
