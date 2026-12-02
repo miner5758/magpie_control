@@ -18,9 +18,9 @@ recoverable at tag `v1-pipeline` ([docs/V1_FREEZE.md](../reports/V1_FREEZE.md)).
   — set `OBJECT_NAME`, run the no-motion perception dry-run, collect
 - **Modules** (`src/magpie_control/grasping/` and `recording/`, 30 unit tests + a 60-check offline self-test):
   shape-based grasp **selector** (`grasp_shape_selector`: picks minAreaRect / polygon / skeleton *by shape*),
-  **planner** (fuses the selector + GraspMemory priors), **state_builder** (records real
-  `wrist_fz` — a V1 all-zero bug), **grasp_checks** (deformation + weight: don't crush,
-  don't drop), **episode_meta** (phase labels + task strings).
+  **planner** (fuses the selector + GraspMemory priors), **episode_schema** (state vector with
+  a real `wrist_fz` — a V1 all-zero bug — plus phase labels and task strings), **grasp_checks**
+  (deformation + weight: don't crush, don't drop).
 - **Offline gate:** `python3 tools/diagnostics/v2_selftest.py` → exercises the whole decision pipeline
   on six object shapes with no robot.
 

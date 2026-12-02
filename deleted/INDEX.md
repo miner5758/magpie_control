@@ -48,6 +48,8 @@ was before the restructure.
 | `grasp_planner.py` | `src/magpie_control/grasping/grasp_planner.py` | Merged into `grasping/grasp_shape_selector.py` (`GraspPlan`, `plan`, `priors_from_memory` and its two constants, unchanged); it was the selector's only wrapper | P2 5.3 |
 | `weight_estimate.py` | `src/magpie_control/grasping/weight_estimate.py` | Merged into `grasping/grasp_checks.py` (unchanged; `assess` renamed `assess_weight`) | P2 5.4 |
 | `deformation_check.py` | `src/magpie_control/grasping/deformation_check.py` | Merged into `grasping/grasp_checks.py` (unchanged; `assess` renamed `assess_deformation`) | P2 5.4 |
+| `state_builder.py` | `src/magpie_control/recording/state_builder.py` | Merged into `recording/episode_schema.py` (unchanged) | P2 6.1 |
+| `episode_meta.py` | `src/magpie_control/recording/episode_meta.py` | Merged into `recording/episode_schema.py` (unchanged) | P2 6.1 |
 
 ## Notes
 

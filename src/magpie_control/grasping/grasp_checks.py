@@ -30,7 +30,7 @@ class WeightEstimate:
 def weight_from_fz(fz_baseline: float, fz_holding: float) -> float:
     """Object weight (N) from empty vs holding wrist-z force.
 
-    Sign convention: downward load is NEGATIVE (state_builder keeps it raw), so
+    Sign convention: downward load is NEGATIVE (episode_schema keeps it raw), so
     holding is more negative than baseline and weight = baseline - holding.
     Clipped at 0 (noise / mis-measure never yields a negative weight)."""
     return max(0.0, float(fz_baseline) - float(fz_holding))

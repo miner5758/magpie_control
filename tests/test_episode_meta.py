@@ -1,4 +1,4 @@
-from magpie_control.recording.episode_meta import EpisodeMeta, PHASES
+from magpie_control.recording.episode_schema import EpisodeMeta, PHASES
 
 
 def test_phase_flow():

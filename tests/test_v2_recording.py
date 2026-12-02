@@ -1,6 +1,6 @@
-"""Tests for V2 state_builder (wrist_fz fix) + grasp_checks.assess_deformation."""
+"""Tests for the V2 state vector (episode_schema, wrist_fz fix) + grasp_checks.assess_deformation."""
 import numpy as np
-from magpie_control.recording.state_builder import (
+from magpie_control.recording.episode_schema import (
     build_state, wrist_fz_from_wrench, fz_is_live, STATE_DIM, STATE_NAMES)
 from magpie_control.grasping.grasp_checks import assess_deformation
 
