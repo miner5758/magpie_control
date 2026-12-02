@@ -24,7 +24,7 @@ import rtde_receive
 import serial.tools.list_ports
 # from magpie.motor_code import Motors
 from magpie_control.hardware.gripper import Gripper
-from magpie_control.geometry.utils import transform_6d
+from magpie_control.geometry.poses import transform_6d
 # Poses is from rmlib and used for converting between 4 x 4 homogenous pose and 6 element vector representation (x,y,z,rx,ry,rz)
 from magpie_control.geometry import poses
 

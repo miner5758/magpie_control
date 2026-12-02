@@ -65,3 +65,4 @@ The old paths no longer work; files that were merged away are kept in `deleted/`
 | Old | New |
 |---|---|
 | `magpie_control.geometry.ros_conversions` | `magpie_control.geometry.poses` (same function names) |
+| `magpie_control.geometry.utils` (`transform_6d`, `skew_sym`, `vec_unit`) | `magpie_control.geometry.poses`; the rest of utils.py is in `deleted/utils.py` |

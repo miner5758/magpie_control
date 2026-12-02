@@ -34,6 +34,7 @@ was before the restructure.
 | `compare_grasp_angles_visual.py` | function in `src/magpie_control/perception/pointcloud_utils.py` | Uncalled A-vs-B grasp-angle arbiter and its Gemini prompt; retired instead of moving its prompt | 7.2 |
 | `cell09_grip_summary_disabled.py` | last block of notebook cell 9 | Disabled (`and False`) one-sentence grip description and its Gemini prompt; never ran | 7.2 |
 | `ros_conversions.py` | `src/magpie_control/geometry/ros_conversions.py` | Merged into `geometry/poses.py` (all five functions, unchanged except `poses.` prefixes) | P2 2.1 |
+| `utils.py` | `src/magpie_control/geometry/utils.py` | 2019 general helper collection; only `transform_6d`, `skew_sym` and `vec_unit` were used (by poses.py and ur5.py) and moved to `geometry/poses.py`. The rest (timers, a duplicate `HeartRate`, ping, CPU temperature, ...) was unused | P2 2.2 |
 
 ## Notes
 
