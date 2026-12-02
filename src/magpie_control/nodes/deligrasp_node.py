@@ -39,7 +39,7 @@ from magpie_msgs.srv import MoveLinear
 from magpie_msgs.action import DeliGrasp
 from magpie_msgs.msg import DeliGraspParams
 
-from magpie_control.geometry.homog_utils import homog_xform, R_krot
+from magpie_control.geometry.poses import homog_xform, R_krot
 from magpie_control.geometry import poses
 from magpie_control import config as robot_config
 from magpie_control import vlm

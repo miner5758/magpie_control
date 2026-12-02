@@ -66,3 +66,4 @@ The old paths no longer work; files that were merged away are kept in `deleted/`
 |---|---|
 | `magpie_control.geometry.ros_conversions` | `magpie_control.geometry.poses` (same function names) |
 | `magpie_control.geometry.utils` (`transform_6d`, `skew_sym`, `vec_unit`) | `magpie_control.geometry.poses`; the rest of utils.py is in `deleted/utils.py` |
+| `magpie_control.geometry.homog_utils` (`homog_xform`, `R_krot`) | `magpie_control.geometry.poses`; the rest of homog_utils.py is in `deleted/homog_utils.py` |

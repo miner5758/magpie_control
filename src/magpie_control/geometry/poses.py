@@ -1,7 +1,7 @@
 import math
 
 import numpy as np
-from numpy import sqrt
+from numpy import sqrt, sin, cos
 
 from splines.quaternion import Quaternion
 
@@ -9,6 +9,11 @@ try:
     import cv2
 except Exception:                                   # pragma: no cover
     cv2 = None
+
+
+# Importing homog_utils used to set this; every module that imported it now imports poses,
+# so the notebook and the nodes keep printing arrays at 3 decimals.
+np.set_printoptions(precision=3)
 
 
 # Vector helpers (formerly in geometry/utils.py).
@@ -794,6 +799,44 @@ def combine_rot_and_trans_from_poses(rot_pose=None, trans_pose=None):
 #     rtn_pose[:3, 3] = pt1.T
 #     rtn_pose = rotate_pose(rtn_pose, rz=-angle_error, frame="self")
 #     return rtn_pose
+
+
+# Rotation about an axis and homogeneous transforms (formerly in geometry/homog_utils.py).
+
+
+def ver( theta ):
+    """ Versine, radians """
+    return 1 - cos( theta )
+
+
+def _unit_vector_or_zeros( vec ):
+    """ Return the unit vector in the direction of `vec` """
+    mag = np.linalg.norm( vec )
+    if mag == 0.0:
+        return np.zeros( vec.shape )
+    else:
+        return np.divide( vec, mag )
+
+
+def R_krot( k, theta ):
+    """ Return the 3x3 rotation matrix for the given angle 'theta' and axis 'k' """
+    k = _unit_vector_or_zeros( k )
+    # ver = marchhare.marchhare.ver
+    return np.array( [ 
+        [ k[0]*k[0]*ver(theta) + cos(theta)      , k[0]*k[1]*ver(theta) - k[2]*sin(theta) , k[0]*k[2]*ver(theta) + k[1]*sin(theta) ] , 
+        [ k[1]*k[0]*ver(theta) + k[2]*sin(theta) , k[1]*k[1]*ver(theta) + cos(theta)      , k[1]*k[2]*ver(theta) - k[0]*sin(theta) ] , 
+        [ k[2]*k[0]*ver(theta) - k[1]*sin(theta) , k[2]*k[1]*ver(theta) + k[0]*sin(theta) , k[2]*k[2]*ver(theta) + cos(theta)      ] 
+    ] )
+
+
+def homog_xform( rotnMatx = None, posnVctr = None ): 
+    """ Return the combination of rotation matrix and displacement vector as a 4x4 homogeneous transformation matrix """
+    xform = np.eye(4)
+    if rotnMatx is not None:
+        xform[0:3,0:3] = rotnMatx
+    if posnVctr is not None:
+        xform[0:3,3] = posnVctr
+    return xform
 
 
 # Conversions between rotation representations and ROS geometry_msgs/Pose.

@@ -33,7 +33,7 @@ from magpie_control.hardware.ft_sensor import OptoForceCmd, OptoForce
 from magpie_control.hardware.arm_utils import RunUntilAnyT, FTCondition
 
 ##### Constants ##################################
-from magpie_control.geometry.homog_utils import homog_xform, R_krot
+from magpie_control.geometry.poses import homog_xform, R_krot
 from magpie_control import config as robot_config
 
 _CAMERA_XFORM = homog_xform( # TCP --to-> Camera is a rotation of -90 degrees about the z-axis

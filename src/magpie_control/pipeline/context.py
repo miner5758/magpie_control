@@ -104,7 +104,7 @@ def _prepare_stage():
             import json as _jj
             _c = _jj.load(open(_calib_path))
             if _c.get('clocking_deg') is not None:
-                from magpie_control.geometry.homog_utils import homog_xform, R_krot
+                from magpie_control.geometry.poses import homog_xform, R_krot
                 _zoff = float(_c.get('z_off', _TCP_TO_CAM[2, 3]))
                 _cxy  = _c.get('cam_xy_offset', [_CAM_XY_OFFSET_M[0], _CAM_XY_OFFSET_M[1]])
                 _TCP_TO_CAM = homog_xform(R_krot([0, 0, 1], np.radians(_c['clocking_deg'])),
