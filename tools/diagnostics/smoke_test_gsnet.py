@@ -19,7 +19,7 @@ import time
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'src'))
-from magpie_control.perception.grasp_detectors.gsnet_docker import GSNetDocker
+from magpie_control.perception.server_clients import GSNetDocker
 from magpie_control import config as robot_config
 
 

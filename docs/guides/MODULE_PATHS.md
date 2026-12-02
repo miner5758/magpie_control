@@ -69,3 +69,6 @@ The old paths no longer work; files that were merged away are kept in `deleted/`
 | `magpie_control.geometry.homog_utils` (`homog_xform`, `R_krot`) | `magpie_control.geometry.poses`; the rest of homog_utils.py is in `deleted/homog_utils.py` |
 | `magpie_control.hardware.arm_utils` | `magpie_control.hardware.ur5` (same names) |
 | `magpie_control.hardware.gripper_arc` | `magpie_control.hardware.fingertip_geometry` (same names) |
+| `magpie_control.perception.grasp_detectors.base`, `.socket_detector` | `magpie_control.perception.grasp_detection` (same names) |
+| `magpie_control.perception.grasp_detectors.graspgen_zmq`, `.graspgenx_zmq`, `.gsnet_docker` | `magpie_control.perception.server_clients` (same names) |
+| `magpie_control.perception.grasp_detectors.pca_baseline` | Retired to `deleted/pca_baseline.py` (unused) |

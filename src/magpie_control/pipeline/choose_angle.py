@@ -87,7 +87,7 @@ def _run_stage():
                     _tz=TABLE_Z, _cam_h=CAMERA_MOUNT_Z_OFFSET_M, _strat=strategy,
                     _res=_ggx_result):
         try:
-            from magpie_control.perception.grasp_detectors import socket_detector as _sdc
+            from magpie_control.perception import grasp_detection as _sdc
             _det = {'graspgen': _sdc.graspgen,
                     'graspgenx': _sdc.graspgenx}[_GMETHOD_raw]()
             if not _det.available():

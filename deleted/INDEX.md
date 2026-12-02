@@ -37,6 +37,13 @@ was before the restructure.
 | `utils.py` | `src/magpie_control/geometry/utils.py` | 2019 general helper collection; only `transform_6d`, `skew_sym` and `vec_unit` were used (by poses.py and ur5.py) and moved to `geometry/poses.py`. The rest (timers, a duplicate `HeartRate`, ping, CPU temperature, ...) was unused | P2 2.2 |
 | `homog_utils.py` | `src/magpie_control/geometry/homog_utils.py` | Only `homog_xform` and `R_krot` were used; they moved to `geometry/poses.py` with their helpers `ver` and the zero-safe `vec_unit` (renamed `_unit_vector_or_zeros`, it differs from poses' `vec_unit`), plus the import-time `np.set_printoptions(precision=3)`. The other ~28 helpers were unused | P2 2.3 |
 | `arm_utils.py` | `src/magpie_control/hardware/arm_utils.py` | Merged into `hardware/ur5.py`, its only importer (`_NETPAUSE_S`, `HeartRate`, `RunUntilAnyT`, `Runner`, `FTCondition`, unchanged) | P2 3.1 |
+| `base.py` | `src/magpie_control/perception/grasp_detectors/base.py` | Merged into `perception/grasp_detection.py` (detector interface, unchanged) | P2 4.2 |
+| `socket_detector.py` | `src/magpie_control/perception/grasp_detectors/socket_detector.py` | Merged into `perception/grasp_detection.py` (SocketDetector and factories; factories now import the clients from `perception/server_clients.py`) | P2 4.2 |
+| `graspgen_zmq.py` | `src/magpie_control/perception/grasp_detectors/graspgen_zmq.py` | Merged into `perception/server_clients.py` (unchanged) | P2 4.2 |
+| `graspgenx_zmq.py` | `src/magpie_control/perception/grasp_detectors/graspgenx_zmq.py` | Merged into `perception/server_clients.py` (unchanged) | P2 4.2 |
+| `gsnet_docker.py` | `src/magpie_control/perception/grasp_detectors/gsnet_docker.py` | Merged into `perception/server_clients.py` (unchanged) | P2 4.2 |
+| `pca_baseline.py` | `src/magpie_control/perception/grasp_detectors/pca_baseline.py` | PCA method wrapped in the detector interface; imported by nothing | P2 4.2 |
+| `grasp_detectors__init__.py` | `src/magpie_control/perception/grasp_detectors/__init__.py` | Package marker of the merged `grasp_detectors/` package | P2 4.2 |
 
 ## Notes
 
