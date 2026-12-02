@@ -46,8 +46,8 @@ from magpie_control.geometry.poses import (
     rotvec_from_matrix as _rotvec,
     quat_to_axisangle as _quat_to_rotvec,
 )
+from magpie_control.recording.episode_schema import STATE_NAMES
 
-STATE_NAMES  = ['x', 'y', 'z', 'rx', 'ry', 'rz', 'grip_mm', 'grip_force', 'wrist_fz']
 ACTION_NAMES = ['x', 'y', 'z', 'rx', 'ry', 'rz', 'grip_cmd']
 
 # Topics (match c04 / the RealSense + MAGPIE publishers)
