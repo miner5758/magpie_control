@@ -13,7 +13,7 @@ import cv2
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'src'))
-from magpie_control.grasping.grasp_planner import plan
+from magpie_control.grasping.grasp_shape_selector import plan
 from magpie_control.recording.state_builder import build_state, fz_is_live, STATE_DIM
 from magpie_control.grasping.deformation_check import assess as deform_assess
 from magpie_control.grasping.weight_estimate import assess as weigh, reconcile_force

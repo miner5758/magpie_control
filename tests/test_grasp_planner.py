@@ -1,5 +1,5 @@
 import numpy as np, cv2
-from magpie_control.grasping.grasp_planner import plan, GraspPlan
+from magpie_control.grasping.grasp_shape_selector import plan, GraspPlan
 
 
 def _bar(angle=0, long=200, short=50):
