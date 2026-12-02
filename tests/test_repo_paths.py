@@ -25,9 +25,7 @@ GITIGNORED_TOP_LEVEL = {"data", "models"}
 RUNTIME_MARKERS = ("{", "$", "*")
 
 # Paths referenced today that are known not to exist. Recorded here, not fixed.
-# Currently none: the last one, notebooks/v1_collect.ipynb (read by the grid
-# sequencer in notebook cell 10), went when the sequencer was rewritten to call
-# run_pickup() in rollout step 9.13.
+# Currently none.
 KNOWN_MISSING_PATHS = {}
 
 

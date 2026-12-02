@@ -45,7 +45,7 @@ EXPECTED_VALUES = {
     "paths.lerobot_magpie": "~/magpie_control/data/lerobot_magpie",
     "paths.lerobot_v1": "~/magpie_control/data/lerobot_v1",
     "paths.scenes": "~/magpie_control/data/scenes",
-    # notebook cells 8-11 (moved in rollout step 9)
+    # pickup, judge, grid sequencer and audit tool data paths
     "paths.lerobot_v2": "~/magpie_control/data/lerobot_v2",
     "paths.last_calibration": "~/magpie_control/data/last_calibration.json",
     "paths.v1_coverage": "~/magpie_control/data/v1_coverage.json",

@@ -53,8 +53,8 @@ ENVIRONMENT_PROVIDED_MODULES = {
 
 # Modules whose import is known to be broken, recorded here instead of fixed:
 # {module name: reason}. Each becomes a strict xfail, so the test fails if one
-# starts importing. Currently none: the two broken on v2-dev (grasp,
-# motor_code) were retired to deleted/ in rollout step 2.4.
+# starts importing. Currently none (the two broken on v2-dev, grasp and
+# motor_code, are retired in deleted/).
 KNOWN_IMPORT_FAILURES = {}
 
 

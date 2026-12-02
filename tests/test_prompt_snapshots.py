@@ -191,9 +191,9 @@ SNAPSHOT_CASES = {
     "angle_rank__3_candidates": partial(render_angle_rank, 3),
     "angle_rank__4_candidates": partial(render_angle_rank, 4),
 }
-# The inline notebook / deligrasp_node prompts were captured from source in
-# rollout step 7.1 (see that commit); since 7.4 their callers use
-# magpie_control.prompts, checked by MODULE_CASES and the wiring test below.
+# The inline notebook / deligrasp_node prompts were captured from source before the
+# prompts moved; their callers now use magpie_control.prompts, checked by
+# MODULE_CASES and the wiring test below.
 
 
 def load_snapshots():
@@ -223,7 +223,7 @@ def test_prompt_matches_snapshot(case_name):
     assert SNAPSHOT_CASES[case_name]() == load_snapshots()[case_name]
 
 
-# The same prompts rendered from magpie_control.prompts (rollout step 7.3)
+# The same prompts rendered from magpie_control.prompts
 
 from magpie_control.prompts import dg_bbox_detection, dg_grasp_descriptor  # noqa: E402
 from magpie_control.prompts.autograsp import force_estimation, grasp_angle, grasp_judge, object_naming  # noqa: E402

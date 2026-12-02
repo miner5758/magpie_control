@@ -98,9 +98,8 @@ def _run_stage():
                 # the arm staged over the object. If it doesn't come up, fall back to PCA.
                 print(f'  [{_GMETHOD_raw}] server not up — starting (≤15s, else PCA fallback)...')
                 _ggx_sh = os.path.expanduser(robot_config.value('graspgenx.launcher'))  # ~/magpie_control/servers/graspgenx/run_graspgenx_server.sh
-                # PROCS is cell 1's process registry. Fixed in rollout step 8: this used dir(),
-                # which inside a function lists only its locals, so the server was never started
-                # here (it waited 15 s, then fell back to PCA).
+                # PROCS is the process registry from start_all(). Check globals(), not dir():
+                # inside a function dir() lists only its locals, so the server would never start.
                 if 'PROCS' in globals():
                     PROCS['graspgenx'] = subprocess.Popen(
                         ['bash', _ggx_sh],

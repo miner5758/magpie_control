@@ -158,7 +158,7 @@ def _run_stage():
                 print(f'  [anglecal] judge: closing axis {_angle_off:+.0f}° off square -> '
                       f'angle bias now {GRASP_ANGLE_OFFSET:+.1f}° '
                       + ('✓ square' if abs(_angle_off) < 4. else '(bit squarer next grasp)'))
-    # KNOWN-BUG (found in rollout step 10, not in the Oct 28 catalogue): nothing in V2
+    # KNOWN-BUG (listed in docs/index.html): nothing in V2
     # appends a record to grasps_<date>.jsonl any more (the old vla_logger cell did), so
     # this patches whatever line happens to be last in today's file, if any. Left as is.
     # Update last JSONL record with quality score

@@ -551,7 +551,7 @@ class GraspMemory:
                  names=store['names'])
 
 
-# Listing (moved from notebook cell 2, rollout step 8)
+# Listing
 
 def _most_grasps_first(prior_item):
     """Sort key: objects with the most real grasps first (was `lambda x: -x[1]['n']`)."""

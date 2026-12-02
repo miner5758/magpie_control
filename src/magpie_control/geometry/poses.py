@@ -21,12 +21,11 @@ except Exception:                                   # pragma: no cover
     cv2 = None
 
 
-# Importing homog_utils used to set this; every module that imported it now imports poses,
-# so the notebook and the nodes keep printing arrays at 3 decimals.
+# The notebook and the nodes print arrays at 3 decimals.
 np.set_printoptions(precision=3)
 
 
-# Vector helpers (formerly in geometry/utils.py).
+# Vector helpers.
 
 
 def transform_6d(vec, pose, pose_to_origin=True, is_wrench=True, pre_rotation: np.ndarray = None, preserve_norm_only = True):
@@ -811,7 +810,7 @@ def combine_rot_and_trans_from_poses(rot_pose=None, trans_pose=None):
 #     return rtn_pose
 
 
-# Rotation about an axis and homogeneous transforms (formerly in geometry/homog_utils.py).
+# Rotation about an axis and homogeneous transforms.
 
 
 def ver( theta ):

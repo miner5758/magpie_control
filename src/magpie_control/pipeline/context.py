@@ -27,7 +27,6 @@ def run_in_namespace(stage_function, namespace):
 
 
 # Pickup setup: build banner, section timer, calibration load, gripper pre-flight, move speed-up, plot toggle, recording counters
-# Moved verbatim from notebook cell 8 in rollout step 9.
 
 def prepare(ns):
     """Run the pickup setup stage against the notebook namespace ``ns`` (the notebook passes globals())."""
@@ -137,7 +136,7 @@ def _prepare_stage():
 
     if 'sam3_query' not in globals():
         import socket as _sock, json, base64, tempfile
-        from magpie_control.perception.server_clients import sam3_query  # shared copy (was defined here)
+        from magpie_control.perception.server_clients import sam3_query
 
     # ~1.35x speedup on all UR5 moves (velocity + acceleration)
     # Scale every moveL's speed & accel without touching each call site or re-creating the
