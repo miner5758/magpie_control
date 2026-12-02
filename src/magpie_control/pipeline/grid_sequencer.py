@@ -113,7 +113,7 @@ def _run_stage():
     # notebooks/v1_collect.ipynb, which is not on this branch.)
     from magpie_control.pipeline.run import run_pickup as _sq_run_pickup
     from magpie_control.pipeline import judge as _sq_judge
-    from magpie_control.recording import reward_gate as _sq_reward_gate
+    from magpie_control.pipeline import reward_gate as _sq_reward_gate
 
     def _sq_pickup():
         _sq_run_pickup(globals())

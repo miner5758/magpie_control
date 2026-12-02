@@ -155,7 +155,7 @@ judge  (pipeline/judge.py)
     (known bug: nothing in V2 appends to that file any more, so this patches whatever
      line is last; see the comment in judge.py)
 
-reward gate  (recording/reward_gate.py)
+reward gate  (pipeline/reward_gate.py)
   - Commits the VLA episode to the trainable LeRobot dataset only if held AND
     quality ≥ 0.6 and the geometric checks pass (angle deviation ≤ 10°, deformation;
     a centring flag is also checked, but nothing sets it today); everything else goes

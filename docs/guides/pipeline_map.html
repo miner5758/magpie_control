@@ -317,7 +317,7 @@ PHASE 4 DEPLOY (10 Hz control loop, steps 23–30)  ─▶  PHASE 5 EVAL (×100 
   </div>
 
   <div class="step gate"><span class="num">13</span>
-    <h3>THE REWARD GATE — the robot judges itself<span class="where">cell 9 · pipeline/judge.py + recording/reward_gate.py</span></h3>
+    <h3>THE REWARD GATE — the robot judges itself<span class="where">cell 9 · pipeline/judge.py + pipeline/reward_gate.py</span></h3>
     <p>Commit only if <b>physically held</b> AND the <b>Gemini quality judge scores ≥ 0.6</b> (grasp and
     held images, temperature 0, deterministic rubric), and the geometric checks pass: angle within 10°
     of the flat face, deformation check. (A centring flag is also checked, but nothing sets it, so it

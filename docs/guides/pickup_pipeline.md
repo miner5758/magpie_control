@@ -15,7 +15,7 @@ run_pickup(globals())     # pipeline/run.py
 runs with the notebook's namespace as its globals (`pipeline/context.py`), so the values
 one stage sets are what the next one reads, and all of them can be inspected in the
 notebook afterwards. Cell 9 then runs the judge (`pipeline/judge.py`) and the reward gate
-(`recording/reward_gate.py`).
+(`pipeline/reward_gate.py`).
 
 ```
 context.prepare → detect → estimate_force → localise → choose_angle → grasp → lift → wrap_up
@@ -159,7 +159,7 @@ open gripper
 ### 8. Judge and reward gate (cell 9)
 - **Judge** (`pipeline/judge.py`): Gemini at temperature 0 scores the grasp from 0 to 1
   using `snap_grasp`, `snap_held` and the PCA plot
-- **Reward gate** (`recording/reward_gate.py`): the episode is committed to the LeRobot
+- **Reward gate** (`pipeline/reward_gate.py`): the episode is committed to the LeRobot
   dataset only if the object is held, quality ≥ 0.6, the measured angle deviation from the
   flat face is ≤ 10° and the deformation check passes. (The gate also rejects episodes whose
   centring flag is `unreliable`, but nothing sets that flag today, so it is always `ok`.)

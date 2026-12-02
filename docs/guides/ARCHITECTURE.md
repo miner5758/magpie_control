@@ -87,12 +87,13 @@ on the same grid, producing a per-cell success heat-map.*
 └──────────────────────────────────────────────────────────────────────┘
          │                    │                         │
     ROS2 nodes        src/magpie_control/            data/
-  ur5_node            pipeline/    the pickup        grasp_log/
+  ur5_node            pipeline/    pickup, judge,    grasp_log/
+                                   reward gate
   gripper_node        grasping/    grasp_memory,       force_priors.json
   ft_sensor_node                   shape selector      embeddings.npz
   realsense2          perception/  pointcloud_utils  lerobot_v2/  (episodes)
   slip_guard_node     recording/   vla_recorder,     lerobot_v2_attempts.jsonl
-                                   reward_gate
+                                   episode_schema
   servers/sam3/       tools/data/seed_ycb_priors.py
   servers/graspgenx/  tools/diagnostics/measure_poll_rates.py
 ```
