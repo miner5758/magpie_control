@@ -1,14 +1,19 @@
-"""Clients for the model servers that run outside the main environment: GraspGen, GraspGenX, GSNet.
+"""Clients for the model servers that run outside the main environment: GraspGen, GraspGenX, GSNet, SAM3.
 
 - GraspGenZMQ: GraspGen over ZMQ (port 5556).
 - GraspGenXZMQ: GraspGenX over ZMQ (port 5557), MAGPIE gripper.
 - GSNetDocker: GSNet run cold-start in a one-shot docker container.
+- sam3_query: SAM3 segmentation over its Unix socket (/tmp/sam3.sock).
 """
+import base64
 import json
 import os
+import socket as _sock
 import subprocess
+import tempfile
 import time
 
+import cv2
 import numpy as np
 
 from magpie_control import config as robot_config
@@ -252,3 +257,32 @@ class GSNetDocker(GraspDetector):
                              score=float(g.get('score', 0.0)),
                              approach=np.array(g.get('approach', [0, 0, -1.]), dtype=float)))
         return out
+
+
+SAM3_SOCK = robot_config.value("sam3.socket")  # /tmp/sam3.sock
+
+
+def sam3_query(img_rgb, query, sock_path=SAM3_SOCK):
+    tmp = tempfile.mktemp(suffix='.jpg')
+    cv2.imwrite(tmp, cv2.cvtColor(img_rgb, cv2.COLOR_RGB2BGR))
+    try:
+        with _sock.socket(_sock.AF_UNIX, _sock.SOCK_STREAM) as s:
+            s.connect(sock_path)
+            s.sendall((json.dumps({'image': tmp, 'query': query}) + '\n').encode())
+            raw = b''
+            while True:
+                chunk = s.recv(65536)
+                if not chunk: break
+                raw += chunk
+        d = json.loads(raw.decode().strip())
+        if 'error' in d: raise RuntimeError(d['error'])
+        boxes  = np.array(d['boxes'],  dtype=float)
+        scores = np.array(d['scores'], dtype=float)
+        mask   = None
+        if d.get('mask_b64') and len(boxes) > 0:
+            raw2 = base64.b64decode(d['mask_b64'])
+            h, w = d['mask_shape']
+            mask = np.frombuffer(raw2, dtype=np.uint8).reshape(h, w).astype(bool)
+        return boxes, scores, mask
+    finally:
+        if os.path.exists(tmp): os.unlink(tmp)

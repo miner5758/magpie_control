@@ -44,6 +44,7 @@ was before the restructure.
 | `gsnet_docker.py` | `src/magpie_control/perception/grasp_detectors/gsnet_docker.py` | Merged into `perception/server_clients.py` (unchanged) | P2 4.2 |
 | `pca_baseline.py` | `src/magpie_control/perception/grasp_detectors/pca_baseline.py` | PCA method wrapped in the detector interface; imported by nothing | P2 4.2 |
 | `grasp_detectors__init__.py` | `src/magpie_control/perception/grasp_detectors/__init__.py` | Package marker of the merged `grasp_detectors/` package | P2 4.2 |
+| `sam3_client.py` | `src/magpie_control/perception/sam3_client.py` | Merged into `perception/server_clients.py` (`SAM3_SOCK`, `sam3_query`, unchanged) | P2 4.3 |
 
 ## Notes
 

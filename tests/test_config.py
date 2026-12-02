@@ -33,7 +33,7 @@ EXPECTED_VALUES = {
     "pickup.deligrasp_hard_floor_z_m": 0.030,
     # notebook cell 7 CANON_HOME_VEC and cell 8 _CANON_HOME_VEC
     "arm.home_pose_vec": [-0.1696, -0.5568, 0.4071, -3.1184, 0.0469, -0.0387],
-    # notebook cell 5 SAM3_SOCK, sam3_client, deligrasp_node
+    # notebook cell 5 SAM3_SOCK, server_clients.sam3_query, deligrasp_node
     "sam3.socket": "/tmp/sam3.sock",
     # deligrasp_node SAM3 launch
     "sam3.python": "~/sam3_env/bin/python3",

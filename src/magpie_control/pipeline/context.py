@@ -138,7 +138,7 @@ def _prepare_stage():
 
     if 'sam3_query' not in globals():
         import socket as _sock, json, base64, tempfile
-        from magpie_control.perception.sam3_client import sam3_query  # shared copy (was defined here)
+        from magpie_control.perception.server_clients import sam3_query  # shared copy (was defined here)
 
     # ── ~1.35x speedup on all UR5 moves (velocity + acceleration) ────────────────
     # Scale every moveL's speed & accel without touching each call site or re-creating the

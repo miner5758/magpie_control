@@ -72,3 +72,4 @@ The old paths no longer work; files that were merged away are kept in `deleted/`
 | `magpie_control.perception.grasp_detectors.base`, `.socket_detector` | `magpie_control.perception.grasp_detection` (same names) |
 | `magpie_control.perception.grasp_detectors.graspgen_zmq`, `.graspgenx_zmq`, `.gsnet_docker` | `magpie_control.perception.server_clients` (same names) |
 | `magpie_control.perception.grasp_detectors.pca_baseline` | Retired to `deleted/pca_baseline.py` (unused) |
+| `magpie_control.perception.sam3_client` | `magpie_control.perception.server_clients` (same names) |
