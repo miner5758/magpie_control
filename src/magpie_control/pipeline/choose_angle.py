@@ -485,11 +485,11 @@ def _run_stage():
                         globals()['_v2_ladder_method'] = _v2p.method
                         globals()['_v2_grasp_yaw']     = float(_v2p.grasp_yaw_deg)
                         globals()['_v2_aspect']        = float(_v2p.aspect)
-                        print(f'  [ladder] {_v2p.method} aspect={_v2p.aspect:.1f} '
+                        print(f'  [shape] {_v2p.method} aspect={_v2p.aspect:.1f} '
                               f'grasp_yaw={_v2p.grasp_yaw_deg:.0f}deg (perpendicular to long axis)')
                     except Exception as _v2e:
                         globals()['_v2_aspect'] = 1.0
-                        print(f'  [ladder] measure skipped: {_v2e}')
+                        print(f'  [shape] measure skipped: {_v2e}')
         # pick the flat-face reference: agree -> cloud; disagree >15° -> MASK wins (dropout-immune)
         _flat = _flat_cloud
         if _flat_cloud is not None and _flat_mask is not None and _angdiff90(_flat_cloud, _flat_mask) > 15.:

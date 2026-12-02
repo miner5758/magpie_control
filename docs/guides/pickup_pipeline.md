@@ -107,7 +107,7 @@ only verifies and nudges it.
 The **V1 angle contract** has the final word: the grasp angle must match the object's
 flat-face orientation from `minAreaRect`. A safety net catches elongated objects. The
 shape-gated check (box → minAreaRect, apple/lemon → polygon, banana → skeleton) runs on
-roughly square masks and logs a `[ladder]` line; its method is saved with the episode, but
+roughly square masks and logs a `[shape]` line; its method is saved with the episode, but
 it never changes the angle.
 
 The stage ends with the offsets: `grasp_off = clip(obj_height/2, 10 mm, 40 mm)`, the

@@ -59,7 +59,7 @@ def _largest_contour(mask: np.ndarray):
     cnts, _ = cv2.findContours(mask.astype(np.uint8), cv2.RETR_EXTERNAL,
                                cv2.CHAIN_APPROX_SIMPLE)
     if not cnts:
-        raise ValueError('grasp_ladder: empty mask')
+        raise ValueError('grasp_shape_selector: empty mask')
     return max(cnts, key=cv2.contourArea)
 
 

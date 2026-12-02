@@ -107,7 +107,7 @@ choose_angle  (pipeline/choose_angle.py)
    - PCA of the top layer → axes, centroid, obj_w_mm (gripper spans the minor axis)
    - Shape model, GraspGenX proposals (background thread), arbiter between methods
    - V1 angle contract (minAreaRect flat face); safety net for elongated objects
-   - Shape-gated check (roughly square masks only) logs "[ladder] ..."; the method is
+   - Shape-gated check (roughly square masks only) logs "[shape] ..."; the method is
      saved with the episode, but it never changes the angle
    - grasp_off = clip(obj_height/2, 10 mm, 40 mm); approach and grasp poses
 

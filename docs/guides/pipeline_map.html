@@ -270,7 +270,7 @@ PHASE 4 DEPLOY (10 Hz control loop, steps 23–30)  ─▶  PHASE 5 EVAL (×100 
     background thread; the <b>Gemini arbiter</b> picks between the PCA angle and up to two GraspGenX
     clusters. The <b>V1 angle contract</b> has the final word: <b>minAreaRect</b> on the mask snaps the
     grasp to the object’s flat face — this replaced the free arbiter choice that caused V0’s
-    42/62-at-90° angle collapse. For roughly square masks a shape-gated check logs <code>[ladder]</code>
+    42/62-at-90° angle collapse. For roughly square masks a shape-gated check logs <code>[shape]</code>
     and its method is saved with the episode; it never changes the angle.</p>
     <div class="branches">
       <div class="br yes"><span class="tag">ANGLE CONSISTENT</span>proceed to step 10</div>
