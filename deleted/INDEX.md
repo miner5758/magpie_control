@@ -53,6 +53,9 @@ was before the restructure.
 | `lift.py` | `src/magpie_control/pipeline/lift.py` | Merged into `pipeline/grasp.py` as `lift()` / `_lift_stage()` (stage body unchanged) | P2 6.4 |
 | `services.py` | `src/magpie_control/pipeline/services.py` | Merged into `pipeline/session.py` (unchanged) | P2 6.5 |
 | `recover.py` | `src/magpie_control/pipeline/recover.py` | Merged into `pipeline/session.py` (unchanged) | P2 6.5 |
+| `smoke_test_graspgen.py` | `tools/diagnostics/smoke_test_graspgen.py` | Merged into `tools/diagnostics/smoke_test_detector.py` (run `... graspgen`); its `get_scene` and `main` are now `get_graspgen_scene` and `run_graspgen`, unchanged | P2 6.6 |
+| `smoke_test_graspgenx.py` | `tools/diagnostics/smoke_test_graspgenx.py` | Merged into `tools/diagnostics/smoke_test_detector.py` (run `... graspgenx`); its `get_scene` and `main` are now `get_graspgenx_scene` and `run_graspgenx`, unchanged | P2 6.6 |
+| `smoke_test_gsnet.py` | `tools/diagnostics/smoke_test_gsnet.py` | Merged into `tools/diagnostics/smoke_test_detector.py` (run `... gsnet`); its `get_scene` and `main` are now `get_gsnet_scene` and `run_gsnet`, unchanged | P2 6.6 |
 
 ## Notes
 

@@ -82,3 +82,4 @@ The old paths no longer work; files that were merged away are kept in `deleted/`
 | `magpie_control.recording.reward_gate` | `magpie_control.pipeline.reward_gate` |
 | `magpie_control.pipeline.lift.run` | `magpie_control.pipeline.grasp.lift` |
 | `magpie_control.pipeline.services`, `magpie_control.pipeline.recover` | `magpie_control.pipeline.session` (same names) |
+| `tools/diagnostics/smoke_test_graspgen.py`, `smoke_test_graspgenx.py`, `smoke_test_gsnet.py` | `tools/diagnostics/smoke_test_detector.py <graspgen|graspgenx|gsnet> [scene.npy]` |
