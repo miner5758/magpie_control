@@ -12,7 +12,8 @@ Two-stage search:
 
 Returns the corrected tcp_to_cam and a diagnostic dict.
 
-    from magpie_control.perception.auto_calib import auto_calibrate
+    import runpy
+    auto_calibrate = runpy.run_path('tools/calibration/auto_calibrate.py')['auto_calibrate']
     tcp_to_cam, info = auto_calibrate(node, sam3_query, 'red cube')
 """
 

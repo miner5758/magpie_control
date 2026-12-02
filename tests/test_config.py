@@ -20,7 +20,7 @@ EXPECTED_VALUES = {
     "gripper.finger_angles_deg.right.parallel": 145.2,
     "gripper.finger_angles_deg.right.max": 211.4,
     "gripper.open_close_margin_deg": 1,
-    # ur5.py _CAMERA_XFORM, deligrasp_node _TCP_TO_CAM, auto_calib z_off default
+    # ur5.py _CAMERA_XFORM, deligrasp_node _TCP_TO_CAM, tools/calibration/auto_calibrate.py z_off default
     "camera.tcp_to_camera_z_m": 0.120,
     # notebook cell 5 _TCP_TO_CAM (0.120 + 0.024 measured mount error)
     "camera.tcp_to_camera_z_measured_m": 0.144,
