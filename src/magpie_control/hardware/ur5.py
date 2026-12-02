@@ -45,18 +45,6 @@ _CAMERA_XFORM = homog_xform( # TCP --to-> Camera is a rotation of -90 degrees ab
 ########## HELPER FUNCTIONS ########################################################################
 
 
-def pose_vector_to_homog_coord( poseVec ):
-    """ Express the pose vector in homogeneous coordinates """
-    # poseVector is a 6 element list of [x, y, z, rX, rY, rZ]
-    return poses.pose_vec_to_mtrx( poseVec )
-
-
-def homog_coord_to_pose_vector( poseMatrix ):
-    """ Converts poseMatrix into a 6 element list of [x, y, z, rX, rY, rZ] """
-    # poseMatrix is a SE3 Object (4 x 4 Homegenous Transform) or numpy array
-    return poses.pose_mtrx_to_vec( np.array( poseMatrix ) )
-
-
 def get_USB_port_with_desc( descStr ):
     """ Return the name of the first USB port that has `descStr` as a substring of its description, Otherwise return none """
     match = None
@@ -382,7 +370,7 @@ class UR5_Interface:
     def get_tcp_pose( self ) -> np.ndarray:
         """ Returns the current pose of the gripper as a SE3 Object (4 x 4 Homegenous Transform) """
         # return sm.SE3( pose_vector_to_homog_coord( self.recv.getActualTCPPose() ) )
-        return pose_vector_to_homog_coord( self.recv.getActualTCPPose() )
+        return poses.pose_vec_to_mtrx( self.recv.getActualTCPPose() )
 
 
     def getPose(self):
@@ -405,7 +393,7 @@ class UR5_Interface:
         """ Returns the current pose of the gripper as a SE3 Object (4 x 4 Homegenous Transform) """
         # return sm.SE3( pose_vector_to_homog_coord( self.recv.getActualTCPPose() ) )
         return np.dot(
-            pose_vector_to_homog_coord( self.recv.getActualTCPPose() ),
+            poses.pose_vec_to_mtrx( self.recv.getActualTCPPose() ),
             self.camXform
         )
 
@@ -437,7 +425,7 @@ class UR5_Interface:
         """
         if self.record:
             self.recv.startFileRecording(self.record_path, ["timestamp", "actual_q", "actual_TCP_pose"])
-        _ok = self.ctrl.moveL( homog_coord_to_pose_vector( poseMatrix ), linSpeed, linAccel, asynch )
+        _ok = self.ctrl.moveL( poses.pose_mtrx_to_vec( np.array( poseMatrix ) ), linSpeed, linAccel, asynch )
         # In synchronous mode RTDE returns False when the pose is unreachable / hits a
         # singularity, and the arm simply doesn't move. Don't swallow that — raise so the
         # caller (e.g. the pickup cell) sees a real failure instead of silently grasping
