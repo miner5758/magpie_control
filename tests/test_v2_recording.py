@@ -5,7 +5,7 @@ from magpie_control.recording.episode_schema import (
 from magpie_control.grasping.grasp_checks import assess_deformation
 
 
-# ---- state_builder ----
+# State vector (recording.episode_schema)
 
 def test_state_shape_and_fz_slot():
     s = build_state([0.1, -0.5, 0.3, 3.1, 0.0, 0.0], grip_mm=27.0, grip_force=8.0, wrist_fz=-2.5)
@@ -39,7 +39,7 @@ def test_bad_tcp_length_rejected():
         pass
 
 
-# ---- deformation_check ----
+# Deformation check (grasping.grasp_checks.assess_deformation)
 
 def test_rigid_block_is_gentle():
     # block 50mm, seated at 49mm, force on target -> pristine
