@@ -177,7 +177,7 @@ def _prepare_stage():
     if AUTO_RECORD:
         RUN_NUMBER = (RUN_NUMBER + 1) if 'RUN_NUMBER' in globals() else 1
         print('=' * 55)
-        print(f'  V2 RUN #{RUN_NUMBER}' + (f'   [{RUN_LABEL}]' if RUN_LABEL else '   (set V1_LABEL to tag it)'))
+        print(f'  V2 RUN #{RUN_NUMBER}' + (f'   [{RUN_LABEL}]' if RUN_LABEL else '   (set RUN_LABEL to tag it)'))
         print('=' * 55)
     else:
         print('-' * 55); print('  [auto] SCATTER pass (unrecorded reset)'); print('-' * 55)
