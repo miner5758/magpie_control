@@ -75,7 +75,7 @@ on the same grid, producing a per-cell success heat-map.*
 │  notebooks/v2_collect.ipynb  (thin driver; code is in the package)   │
 │                                                                      │
 │  1    pipeline.services.start_all(): nodes, SAM3, GraspGenX, memory  │
-│  2-3  Settings: ACTIVE_OVERRIDE, LADDER_DRIVES_ANGLE, GRASP_METHOD   │
+│  2-3  Settings: ACTIVE_OVERRIDE, GRASP_METHOD                        │
 │  4    Load ROS shared libs into the kernel                           │
 │  5    Imports + constants from config/robot.yaml                     │
 │  6    MagpieClient ROS client (arm + gripper + slip guard)           │

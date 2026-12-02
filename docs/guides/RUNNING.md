@@ -46,7 +46,7 @@ Run cells 1 to 7 in order at the start of every session:
 | Cell | What it does | Must run? |
 |---|---|---|
 | 1 | `pipeline.services.start_all()`: stops old processes; launches the UR5, gripper, F/T, camera and slip-guard nodes, the SAM3 and GraspGenX servers; creates `GraspMemory` (`gm`) | **Yes** |
-| 2 | Settings: `ACTIVE_OVERRIDE` and `LADDER_DRIVES_ANGLE`; prints every object in memory with n, force mean and std | **Yes** |
+| 2 | Settings: `ACTIVE_OVERRIDE`; prints every object in memory with n, force mean and std | **Yes** |
 | 3 | Settings: `GRASP_METHOD` (`graspgenx` / `graspgen` / `pca`), `VLA_RERUN`, the method-comparison log `CMP_RESULTS` | **Yes** |
 | 4 | `pipeline.services.load_ros_libraries()`, then `import rclpy` | **Yes** |
 | 5 | Imports, and constants read from `config/robot.yaml` (`APPROACH_H`, `GRIPPER_LEN`, `HARD_FLOOR_Z`, `_TCP_TO_CAM`, the SAM3 socket, …) | **Yes** |
@@ -107,8 +107,8 @@ choose_angle  (pipeline/choose_angle.py)
    - PCA of the top layer → axes, centroid, obj_w_mm (gripper spans the minor axis)
    - Shape model, GraspGenX proposals (background thread), arbiter between methods
    - V1 angle contract (minAreaRect flat face); safety net for elongated objects
-   - Shape ladder logs "[ladder] ..." every pickup; it only drives the angle when
-     LADDER_DRIVES_ANGLE = True (currently False)
+   - Shape-gated check (roughly square masks only) logs "[ladder] ..."; the method is
+     saved with the episode, but it never changes the angle
    - grasp_off = clip(obj_height/2, 10 mm, 40 mm); approach and grasp poses
 
 grasp  (pipeline/grasp.py)

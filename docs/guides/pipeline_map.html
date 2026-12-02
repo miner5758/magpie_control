@@ -179,7 +179,7 @@ PHASE 4 DEPLOY (10 Hz control loop, steps 23–30)  ─▶  PHASE 5 EVAL (×100 
 
   <div class="step"><span class="num">2</span>
     <h3>Settings, ROS libs, constants, client<span class="where">cells 2–6</span></h3>
-    <p>Settings (<b>ACTIVE_OVERRIDE</b>, <b>LADDER_DRIVES_ANGLE</b>, <b>GRASP_METHOD</b>), then preload the
+    <p>Settings (<b>ACTIVE_OVERRIDE</b>, <b>GRASP_METHOD</b>), then preload the
     ROS shared libraries so rclpy imports inside VS Code, read the constants from
     <b>config/robot.yaml</b>, and build the ROS client <b>node = MagpieClient()</b>: camera/depth/TCP/
     gripper-state/wrench subscriptions + service clients for arm moves and every gripper action.</p>
@@ -270,8 +270,8 @@ PHASE 4 DEPLOY (10 Hz control loop, steps 23–30)  ─▶  PHASE 5 EVAL (×100 
     background thread; the <b>Gemini arbiter</b> picks between the PCA angle and up to two GraspGenX
     clusters. The <b>V1 angle contract</b> has the final word: <b>minAreaRect</b> on the mask snaps the
     grasp to the object’s flat face — this replaced the free arbiter choice that caused V0’s
-    42/62-at-90° angle collapse. The shape ladder logs <code>[ladder]</code> but drives the angle only
-    when <b>LADDER_DRIVES_ANGLE = True</b> (currently False).</p>
+    42/62-at-90° angle collapse. For roughly square masks a shape-gated check logs <code>[ladder]</code>
+    and its method is saved with the episode; it never changes the angle.</p>
     <div class="branches">
       <div class="br yes"><span class="tag">ANGLE CONSISTENT</span>proceed to step 10</div>
       <div class="br no"><span class="tag">DEVIATION &gt; 10° FROM FLAT FACE</span>recorded in the result → the reward gate (step 13) rejects it</div>

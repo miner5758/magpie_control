@@ -478,7 +478,7 @@ def _run_stage():
                 (_mw, _mh), _mrect = _cv2ff.minAreaRect(_mpts)[1:]
                 if min(_mw, _mh) / max(_mw, _mh, 1e-6) > 0.72:
                     _flat_mask = (90. - float(_mrect)) % 90.
-                    # ── V2 ladder: measure grasp_yaw + aspect (drive happens later) ──
+                    # ── V2 ladder: measure grasp_yaw + aspect (logged and saved only; never sets the angle) ──
                     try:
                         from magpie_control.grasping.grasp_ladder import propose as _v2_propose
                         _v2p = _v2_propose((mask_use > 0).astype('uint8') * 255)
