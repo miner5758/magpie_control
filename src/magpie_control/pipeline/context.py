@@ -39,7 +39,7 @@ def _prepare_stage():
     global ANGLE_TEST_MODE, AUTO_PLACE_RANDOM, AUTO_RECORD, BETTER_DESCRIPTION_PROMPT
     global CALIB_MODE, GRASP_ANGLE_OFFSET, GRASP_DESCRIPTOR_SYSTEM_PROMPT
     global GRIPPER_OFFSET_TCP_M, MOVE_SPEEDUP, OBJECT_NAMING_PROMPT, PLACE_HALF_M
-    global R_krot, SHOW_VIZ, V1_DATASET_ROOT, V1_LABEL, V1_REPO_ID, V1_RUN
+    global R_krot, SHOW_VIZ, DATASET_ROOT, RUN_LABEL, DATASET_REPO_ID, RUN_NUMBER
     global _CAM_XY_OFFSET_M, _T0, _TCP_TO_CAM, _c, _calib_path, _ce2, _cn, _cxy, _dt
     global _fast_move, _gerr, _jj, _jn, _orig_move, _pp, _sock, _tick, _time, _timings
     global _tprev, _zoff, analyse_pcd, augment_cloud_for_graspgenx, base64
@@ -166,18 +166,18 @@ def _prepare_stage():
     # ── V1 data collection: SEPARATE LeRobot dataset + run counter ───────────────
     # This V0 run is stored in its OWN dataset (rsync just V0 to NSF), separate from the main
     # magpie/grasp set. Memory (gm) is UNCHANGED — it still learns normally. Optionally set
-    # V1_LABEL (e.g. 'tile5_45deg') before a run to tag that episode in the dataset.
-    V1_DATASET_ROOT = robot_config.value('paths.lerobot_v2')   # ~/magpie_control/data/lerobot_v2: V2 collects to its OWN dataset
-    V1_REPO_ID      = 'magpie/v1'
-    V1_LABEL        = ''
+    # RUN_LABEL (e.g. 'tile5_45deg') before a run to tag that episode in the dataset.
+    DATASET_ROOT    = robot_config.value('paths.lerobot_v2')   # ~/magpie_control/data/lerobot_v2: V2 collects to its OWN dataset
+    DATASET_REPO_ID = 'magpie/v1'
+    RUN_LABEL       = ''
     # Automation flags — set by the AUTO-COLLECT cell at the bottom; default = normal manual run.
     if 'AUTO_RECORD' not in globals(): AUTO_RECORD = True            # False = scatter/reset pass (no save)
     if 'AUTO_PLACE_RANDOM' not in globals(): AUTO_PLACE_RANDOM = False  # True = place at a random spot
     PLACE_HALF_M = 0.04            # random-placement box = 8cm x 8cm centred on the gripper
     if AUTO_RECORD:
-        V1_RUN = (V1_RUN + 1) if 'V1_RUN' in globals() else 1
+        RUN_NUMBER = (RUN_NUMBER + 1) if 'RUN_NUMBER' in globals() else 1
         print('=' * 55)
-        print(f'  V2 RUN #{V1_RUN}' + (f'   [{V1_LABEL}]' if V1_LABEL else '   (set V1_LABEL to tag it)'))
+        print(f'  V2 RUN #{RUN_NUMBER}' + (f'   [{RUN_LABEL}]' if RUN_LABEL else '   (set V1_LABEL to tag it)'))
         print('=' * 55)
     else:
         print('-' * 55); print('  [auto] SCATTER pass (unrecorded reset)'); print('-' * 55)

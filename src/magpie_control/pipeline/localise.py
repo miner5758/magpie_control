@@ -62,7 +62,7 @@ def _run_stage():
     if 'vla_rec' not in globals():
         try:
             from magpie_control.recording.vla_recorder import VLARecorder
-            vla_rec = VLARecorder(node, root=V1_DATASET_ROOT, repo_id=V1_REPO_ID, fps=10,
+            vla_rec = VLARecorder(node, root=DATASET_ROOT, repo_id=DATASET_REPO_ID, fps=10,
                                   trim_static=True,   # V1: drop arm-idle compute-gap frames
                                   rerun=(VLA_RERUN if 'VLA_RERUN' in globals() else None))
         except Exception as _vre:

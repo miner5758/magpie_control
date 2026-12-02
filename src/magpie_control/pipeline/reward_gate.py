@@ -74,17 +74,17 @@ def _run_stage():
             extra={'object': result.get('object'),
                    'grasp_angle_deg': result.get('grasp_angle_deg'),
                    'quality_issue': _issue if '_issue' in globals() else None,
-                   'combo_id': globals().get('V1_COMBO_ID'),   # grid-ledger traceability (Finding C)
+                   'combo_id': globals().get('GRID_COMBO_ID'),   # grid-ledger traceability (Finding C)
                    'centering_flag': result.get('centering_flag'),
                    'sg_fires': result.get('sg_fires'),
                    'v2_gentleness': _v2_gentle,           # V2 squish score
                    'v2_ladder_method': _v2_method,        # V2 grasp-strategy used
                    'task': f"pick up the {result.get('object','object')}",  # V2 language label
                    'wrist_fz': result.get('final_wrist_fz'),  # V2: 0 while FT down, live when it returns
-                   'v1_run': V1_RUN if 'V1_RUN' in globals() else None,
-                   'v1_label': V1_LABEL if 'V1_LABEL' in globals() else None})
+                   'v1_run': RUN_NUMBER if 'RUN_NUMBER' in globals() else None,
+                   'v1_label': RUN_LABEL if 'RUN_LABEL' in globals() else None})
         _v0_n = getattr(getattr(vla_rec, '_ds', None), 'num_episodes', '?')
-        print(f'  [V2] run #{V1_RUN if "V1_RUN" in globals() else "?"} -> '
+        print(f'  [V2] run #{RUN_NUMBER if "RUN_NUMBER" in globals() else "?"} -> '
               + ('SAVED to V2 dataset' if _vla_saved else 'NOT saved (failed reward gate)')
               + f'  |  V2 now has {_v0_n} good episodes')
         if _vla_saved:
@@ -92,11 +92,11 @@ def _run_stage():
             vla_rec.flush_episode()
             # Open Rerun to replay the saved episode
             import subprocess as _sp, pathlib as _pp
-            _ds_root = _pp.Path(V1_DATASET_ROOT if 'V1_DATASET_ROOT' in globals() else robot_config.value('paths.lerobot_magpie')).expanduser()  # ~/magpie_control/data/lerobot_magpie
+            _ds_root = _pp.Path(DATASET_ROOT if 'DATASET_ROOT' in globals() else robot_config.value('paths.lerobot_magpie')).expanduser()  # ~/magpie_control/data/lerobot_magpie
             _ep_files = sorted(_ds_root.glob('data/chunk-*/file-*.parquet'))
             _ep_idx = max(0, len(_ep_files) - 1)
             _rr_cmd = ['python3', '-m', 'lerobot.scripts.lerobot_dataset_viz',
-                       '--repo-id', (V1_REPO_ID if 'V1_REPO_ID' in globals() else 'magpie/grasp'), '--root', str(_ds_root),
+                       '--repo-id', (DATASET_REPO_ID if 'DATASET_REPO_ID' in globals() else 'magpie/grasp'), '--root', str(_ds_root),
                        '--episode-index', str(_ep_idx)]
             _sp.Popen(_rr_cmd)
             print(f'  [VLA] Rerun viewer opening for episode {_ep_idx} ...')
