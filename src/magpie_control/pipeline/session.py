@@ -11,7 +11,6 @@ import ctypes
 import glob
 import os
 import subprocess
-import subprocess as _gr_sp
 import sys
 import time
 
@@ -163,13 +162,13 @@ def go_home(node, home_pose_vec):
 # torque=200 on both servos and reopens the USB port: every bad state cleared, ~10s.
 def reboot_gripper_driver(procs=None):
     """Restart gripper_node; record the new process in ``procs`` (the notebook's PROCS) if given."""
-    _gr_sp.run('pkill -f gripper_node', shell=True); time.sleep(1.5)
-    _gr_sp.run('pkill -9 -f gripper_node', shell=True); time.sleep(1.0)
+    subprocess.run('pkill -f gripper_node', shell=True); time.sleep(1.5)
+    subprocess.run('pkill -9 -f gripper_node', shell=True); time.sleep(1.0)
     _ros = robot_config.value('ros.setup_command')  # source /opt/ros/humble/setup.bash && source ~/ws_ctrl/install/setup.bash
     open(GRIPPER_LOG, 'w').close()
-    _p = _gr_sp.Popen(f'{_ros} && ros2 run magpie_control gripper_node',
+    _p = subprocess.Popen(f'{_ros} && ros2 run magpie_control gripper_node',
                       shell=True, executable='/bin/bash',
-                      stdout=open(GRIPPER_LOG, 'a'), stderr=_gr_sp.STDOUT)
+                      stdout=open(GRIPPER_LOG, 'a'), stderr=subprocess.STDOUT)
     if procs is not None:
         procs['gripper'] = _p          # keep the driver registry accurate if it exists
     return _p

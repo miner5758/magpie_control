@@ -1,4 +1,4 @@
-"""V1 grid sequencer: walk a 5x5 x 7-angle grid of pickups with a resumable ledger.
+"""Grid sequencer: walk a 5x5 x 7-angle grid of pickups with a resumable ledger.
 
 Moved verbatim from notebook cell 10 in rollout step 9. The code runs with
 the notebook's namespace as its globals (see pipeline/context.py); the names it
@@ -14,7 +14,7 @@ from magpie_control.pipeline.context import run_in_namespace
 
 
 def run(ns):
-    """V1 grid sequencer: walk a 5x5 x 7-angle grid of pickups with a resumable ledger: run against the notebook namespace ``ns`` (the notebook passes globals())."""
+    """Grid sequencer: walk a 5x5 x 7-angle grid of pickups with a resumable ledger: run against the notebook namespace ``ns`` (the notebook passes globals())."""
     run_in_namespace(_run_stage, ns)
 
 
@@ -27,7 +27,7 @@ def _run_stage():
     global _sq_pose_of, _sq_probe_keys, _sq_q, _sq_reward_gate, _sq_rng_rec
     global _sq_run_pickup, _sq_run_quiet, _sq_save_ledger, _sq_saved_n, _sq_show_prev
     global _sq_summary, _sq_todo, _stime, np
-    # ============ V1 GRID SEQUENCER — systematic coverage collection ============
+    # ============ GRID SEQUENCER — systematic coverage collection ============
     # DATA_STANDARD.md steps 1+3: 5x5 grid @3cm (±6cm) x 7 angles (0-90° per 15°), jitter
     # ±1cm/±5°, +edge reps, +recovery episodes. The robot walks the grid itself: each episode
     # picks at combo[i] (placed there by the previous episode) and places at combo[i+1].

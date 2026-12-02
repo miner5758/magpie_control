@@ -183,7 +183,7 @@ def _run_stage():
     # If AUTO_PLACE_RANDOM (scatter pass): place at a RANDOM (x,y)+angle in the 6x6cm box centred
     # on the gripper; else place at CENTRE. Approach = above target -> rotate to place angle ->
     # lower -> release (same as the grasp, so no singularity).
-    # V1 GRID SEQUENCER: AUTO_PLACE_TARGET = (dx_m, dy_m, angle_deg) relative to home —
+    # GRID SEQUENCER: AUTO_PLACE_TARGET = (dx_m, dy_m, angle_deg) relative to home —
     # the place leg of THIS episode sets up the NEXT episode's grid cell (jitter pre-applied
     # by the sequencer). Falls back to random scatter / centre for manual runs.
     if 'AUTO_PLACE_TARGET' in globals() and AUTO_PLACE_TARGET:
